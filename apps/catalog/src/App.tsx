@@ -2,6 +2,7 @@ import { useState } from "react";
 import {isCraftThemeMode} from "@craftui/theme";
 import {readThemePreference, updateThemePreference} from "./themePreference";
 import {Foundations} from "./Foundations";
+import {FormExamples} from "./FormExamples";
 import {ActionExamples} from "./ActionExamples";
 import {LayoutExamples} from "./LayoutExamples";
 import { CraftIcon } from "@craftui/icons";
@@ -46,7 +47,7 @@ export function App() {
           <a href="#fundamentos">Fundamentos</a>
           <a href="#layout">Layout</a>
         </nav>
-        <div className="sidebar-footer">Fase C.2 · Catálogo</div>
+        <div className="sidebar-footer">Fase C.3 · Catálogo</div>
       </aside>
 
       <main id="inicio">
@@ -94,6 +95,7 @@ export function App() {
             <CraftDatePicker label="Fecha de alta" value={date} onChange={setDate}/>
             <div className="form-actions"><CraftButton type="submit">Revisar datos</CraftButton></div>
           </form>
+          <FormExamples/>
         </section>
 
         <section id="datos" className="demo-card">

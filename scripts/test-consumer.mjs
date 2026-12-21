@@ -34,7 +34,7 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
@@ -43,6 +43,10 @@ try {
     assert.match(actions,/aria-label="Crear"/);
     assert.match(actions,/aria-haspopup="(menu|true)"/);
     assert.match(actions,/role="group"/);
+    const fields = renderToStaticMarkup(createElement(CraftProvider,null,createElement(CraftTextField,{label:"Correo",value:"",onChange:()=>{}}),createElement(CraftTextArea,{label:"Notas",value:"",onChange:()=>{}}),createElement(CraftNumberField,{label:"Cantidad",value:null,onChange:()=>{}}),createElement(CraftCheckbox,{label:"Aceptar",value:false,onChange:()=>{}}),createElement(CraftRadioGroup,{label:"Canal",value:null,options:[{id:"a",label:"Correo"}],onChange:()=>{}}),createElement(CraftSwitch,{label:"Avisos",value:true,onChange:()=>{}})));
+    assert.match(fields,/<textarea/);
+    assert.match(fields,/role="radiogroup"/);
+    assert.match(fields,/role="switch"/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);

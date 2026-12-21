@@ -2,7 +2,7 @@
 
 Biblioteca independiente de componentes React para aplicaciones empresariales y futuras aplicaciones escritas en CraftScript. Identidad visual y API propias; no depende de ABSIS ni de recursos propietarios.
 
-**Estado:** C.2. Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
+**Estado:** C.3. Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
 
 ## Ejecutar en local
 
@@ -31,7 +31,7 @@ npm run dev:catalog
 
 Abre la URL que muestra Vite (habitualmente <http://localhost:5173>). Finaliza el servidor con Ctrl+C. Se requiere Node 22.12 o posterior dentro de la serie 22, o Node 24. En macOS Monterey Intel, probar primero con Node 22.x (no se garantiza soporte oficial de un sistema operativo fuera de mantenimiento).
 
-El catálogo muestra botones, grupos y menús de acción, campo de texto, selector, fecha, diálogo, tabla, fundamentos visuales y siete componentes de layout. El selector Tema permite elegir Claro, Oscuro o Sistema y guarda la preferencia en el navegador. Usa registros ficticios en memoria; no se comunica con un servicio ni persiste datos. `npm run dev` compila previamente la biblioteca. Si cambias un paquete, vuelve a compilarlo para actualizar el catálogo; las modificaciones del propio catálogo se recargan con Vite.
+El catálogo muestra botones, grupos y menús de acción, campos de texto, texto multilínea, número, checkbox, radio, switch, selector, fecha, diálogo, tabla, fundamentos visuales y siete componentes de layout. El selector Tema permite elegir Claro, Oscuro o Sistema y guarda la preferencia en el navegador. Usa registros ficticios en memoria; no se comunica con un servicio ni persiste datos. `npm run dev` compila previamente la biblioteca. Si cambias un paquete, vuelve a compilarlo para actualizar el catálogo; las modificaciones del propio catálogo se recargan con Vite.
 
 ## Paquetes
 
@@ -63,7 +63,7 @@ export function App() {
 
 - `npm run validate`: build limpio de paquetes y catálogo, TypeScript, Vitest e instalación y compilación de un consumidor de tarballs en un directorio temporal independiente (puede requerir acceso a npm).
 - `npm run test:e2e`: tests de interacción, accesibilidad automatizada y adaptación móvil. En sistemas compatibles, instalar previamente con `npx playwright install chromium`. Puede utilizarse un Chromium compatible ya instalado mediante `CRAFTUI_CHROMIUM`. Tras `validate`, `npm run test:e2e:built` evita recompilar los paquetes. En Monterey no se presupone que los navegadores actuales de Playwright sean instalables.
-- [Validación de C.2](docs/VALIDATION-C2.md).
+- [Validación de C.3](docs/VALIDATION-C3.md).
 
 ## Documentación
 
@@ -71,6 +71,7 @@ export function App() {
 - [Sistema de diseño](docs/DESIGN-SYSTEM.md).
 - [Componentes de layout](docs/LAYOUT.md).
 - [Componentes de acción](docs/ACTIONS.md).
+- [Componentes básicos de formulario](docs/FORMS.md).
 - [Catálogo y hoja de ruta](docs/ROADMAP.md).
 - [Guía de consumo](docs/CONSUMER.md).
 - [Normas de colaboración](AGENTS.md).

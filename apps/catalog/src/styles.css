@@ -64,3 +64,12 @@ h1 { margin:0; font-size:clamp(1.7rem,3vw,2.4rem); line-height:var(--craft-leadi
 .action-examples { margin-top:var(--craft-space-5); border-top:1px solid var(--craft-color-divider); padding-top:var(--craft-space-4); }
 .action-examples h3 { margin:var(--craft-space-3) 0; font-size:var(--craft-font-md); }
 .action-examples .button-row { align-items:center; }
+.form-examples { margin-top:var(--craft-space-5); border-top:1px solid var(--craft-color-divider); padding-top:var(--craft-space-4); }
+.form-examples h3 { margin:var(--craft-space-3) 0; font-size:var(--craft-font-md); }
+.form-examples-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--craft-space-4); align-items:start; }
+.form-example-wide { grid-column:1/-1; min-inline-size:0; }
+.form-example-toggles { grid-column:span 2; display:grid; gap:var(--craft-space-3); min-inline-size:0; }
+@media(max-width:850px) {
+  .form-examples-grid { grid-template-columns:minmax(0,1fr); }
+  .form-example-toggles { grid-column:1/-1; }
+}

@@ -200,3 +200,63 @@
 .craft-action-menu-item[data-focus-visible] { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:-2px; }
 .craft-action-menu-item[data-disabled] { color:var(--craft-color-disabled-ink); background:var(--craft-color-disabled-bg); cursor:not-allowed; }
 .craft-action-separator { border:0; border-block-start:1px solid var(--craft-color-divider); margin:var(--craft-space-1) var(--craft-space-2); padding:0; }
+
+/* C.3: form controls. The real inputs and all interaction remain in React Aria. */
+.craft-control { font-family:inherit; }
+.craft-field[data-readonly] .craft-control:not([data-disabled]) { background:var(--craft-color-soft); }
+.craft-textarea { display:block; line-height:var(--craft-leading-body); max-inline-size:100%; resize:vertical; }
+.craft-textarea[data-resize="none"] { resize:none; }
+.craft-number-group { display:flex; align-items:stretch; min-inline-size:0; }
+.craft-number-group > .craft-control { flex:1 1 0; min-inline-size:0; font-variant-numeric:tabular-nums; }
+.craft-number-group[data-steppers="true"] > .craft-control { border-start-end-radius:0; border-end-end-radius:0; }
+.craft-number-steppers { display:flex; flex-direction:column; flex:none; }
+.craft-number-step {
+  box-sizing:border-box; display:grid; place-items:center; flex:1 1 0; min-block-size:24px;
+  inline-size:var(--craft-control-sm); padding:0; margin-inline-start:-1px;
+  border:1px solid var(--craft-color-line); background:var(--craft-color-surface); color:var(--craft-color-accent); cursor:pointer;
+}
+.craft-number-step:first-child { border-start-end-radius:var(--craft-radius-control); }
+.craft-number-step:last-child { border-end-end-radius:var(--craft-radius-control); margin-block-start:-1px; }
+.craft-number-step[data-hovered]:not([data-disabled]) { background:var(--craft-color-soft); }
+.craft-number-step[data-disabled] { color:var(--craft-color-disabled-ink); background:var(--craft-color-disabled-bg); cursor:not-allowed; }
+.craft-number-step:focus-visible { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:-2px; z-index:1; }
+.craft-field[data-invalid] .craft-number-step { border-color:var(--craft-color-error); }
+/* A label-sized target, not just a small indicator. */
+.craft-choice { box-sizing:border-box; display:flex; align-items:center; gap:var(--craft-space-2);
+  min-block-size:var(--craft-control-sm); color:var(--craft-color-ink); cursor:pointer; font-size:var(--craft-font-sm); overflow-wrap:anywhere; }
+.craft-choice-mark, .craft-switch-track {
+  box-sizing:border-box; display:grid; place-items:center; flex:none; border:1px solid var(--craft-color-line);
+  background:var(--craft-color-surface); color:var(--craft-color-on-primary);
+}
+.craft-choice-mark { inline-size:20px; block-size:20px; border-radius:var(--craft-radius-small); }
+.craft-checkbox[data-selected] .craft-choice-mark, .craft-checkbox[data-indeterminate] .craft-choice-mark {
+  background:var(--craft-color-primary); border-color:var(--craft-color-primary);
+}
+.craft-checkbox-dash { inline-size:11px; block-size:2px; background:currentColor; }
+.craft-radio-options { display:flex; flex-direction:column; gap:var(--craft-space-1); }
+.craft-radio-options[data-orientation="horizontal"] { flex-direction:row; flex-wrap:wrap; gap:var(--craft-space-4); }
+.craft-radio-option { min-inline-size:0; }
+.craft-radio-option .craft-description { display:block; padding-inline-start:28px; }
+.craft-radio .craft-choice-mark { border-radius:50%; color:var(--craft-color-primary); }
+.craft-radio-dot { inline-size:10px; block-size:10px; border-radius:50%; background:currentColor; visibility:hidden; }
+.craft-radio[data-selected] .craft-choice-mark { border-color:var(--craft-color-primary); }
+.craft-radio[data-selected] .craft-radio-dot { visibility:visible; }
+.craft-switch-track { inline-size:42px; block-size:24px; border-radius:var(--craft-radius-pill); justify-items:start; padding:3px; background:var(--craft-color-soft); color:var(--craft-color-muted); }
+.craft-switch-thumb { inline-size:16px; block-size:16px; border-radius:50%; background:currentColor; }
+.craft-switch[data-selected] .craft-switch-track { background:var(--craft-color-primary); border-color:var(--craft-color-primary); color:var(--craft-color-on-primary); justify-items:end; }
+.craft-choice[data-focus-visible] .craft-choice-mark, .craft-choice[data-focus-visible] .craft-switch-track {
+  outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:var(--craft-focus-offset);
+}
+.craft-field[data-invalid] .craft-choice-mark, .craft-field[data-invalid] .craft-switch-track { border-color:var(--craft-color-error); }
+.craft-choice[data-readonly] { cursor:default; }
+.craft-choice[data-disabled] { color:var(--craft-color-disabled-ink); cursor:not-allowed; }
+.craft-choice[data-disabled] .craft-choice-mark, .craft-choice[data-disabled] .craft-switch-track {
+  background:var(--craft-color-disabled-bg); color:var(--craft-color-disabled-ink); border-color:var(--craft-color-line);
+}
+@media (forced-colors:active) {
+  .craft-choice-mark, .craft-switch-track { forced-color-adjust:none; background:Canvas; color:CanvasText; border-color:CanvasText; }
+  .craft-checkbox[data-selected] .craft-choice-mark, .craft-checkbox[data-indeterminate] .craft-choice-mark,
+  .craft-switch[data-selected] .craft-switch-track { background:Highlight; color:HighlightText; border-color:Highlight; }
+  .craft-radio[data-selected] .craft-choice-mark { color:Highlight; border-color:Highlight; }
+  .craft-choice[data-disabled] .craft-choice-mark, .craft-choice[data-disabled] .craft-switch-track { background:Canvas; color:GrayText; border-color:GrayText; }
+}

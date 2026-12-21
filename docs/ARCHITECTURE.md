@@ -88,3 +88,7 @@ Los siete componentes no interactivos componen elementos HTML y CSS, con una API
 ## Acciones C.2
 
 Los cinco componentes de acción comparten variantes, tamaños y el contexto privado de grupos. Los menús usan MenuTrigger, Menu y Popover de React Aria para la interacción y gestión del foco; el componente público recibe datos tipados, no primitivas del motor. El botón dividido compone dos botones independientes. Los estados de carga y las operaciones de negocio pertenecen al consumidor. Ver [acciones](ACTIONS.md).
+
+## Formularios C.3
+
+Los campos de texto, número, radio, checkbox y switch comparten el contrato CraftFieldProps y auxiliares privados de etiqueta, ayuda, error y estados. Las primitivas RAC gestionan interacción, accesibilidad y validación HTML; la API expone valores string, number | null y boolean sin tipos del motor. El texto numérico intermedio queda dentro de React Aria. Los formularios de negocio son responsabilidad del consumidor. Ver [formularios](FORMS.md).

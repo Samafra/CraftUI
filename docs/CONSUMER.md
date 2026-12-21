@@ -1,4 +1,4 @@
-# Consumir CraftUI (C.2)
+# Consumir CraftUI (C.3)
 
 Los cuatro paquetes están marcados como privados: pueden empaquetarse localmente, pero no se publican en npm. No es una release estable.
 
@@ -51,6 +51,8 @@ Importa ambos CSS una sola vez en la entrada de la aplicación, primero tema y l
 Consulta [layout](LAYOUT.md) para utilizar los siete componentes estructurales sin herramientas CSS adicionales.
 
 Consulta también [componentes de acción](ACTIONS.md) para botones, grupos y menús.
+
+Consulta [formularios](FORMS.md) para utilizar los campos controlados con validación y FormData.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

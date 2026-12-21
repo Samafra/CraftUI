@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a C.2 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a C.3 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -63,3 +63,16 @@ Se implementaron Container, Grid, GridItem, Stack, Spacer, Divider y Panel como 
 ## C.2
 
 Se amplió CraftButton y se implementaron IconButton, ButtonGroup, DropdownMenu y SplitButton. Incluye teclado, estados accesibles, temas y catálogo. Próxima subfase: C.3, componentes básicos de formulario.
+
+## C.3
+
+Se amplió CraftTextField y se incorporaron TextArea, NumberField, Checkbox, RadioGroup y Switch. Incluye contratos controlados, validación nativa, mensajes asociados, teclado, ambos temas y formulario de preferencias de ejemplo. Con C.3 finaliza la implementación de C, pendiente de confirmación local.
+
+## D (subdivisión propuesta)
+
+- D.1: campos especializados CurrencyField, PasswordField y SearchField.
+- D.2: Select ampliado, ComboBox y MultiSelect.
+- D.3: DatePicker ampliado, DateRangePicker y TimeField.
+- D.4: Slider, FileUpload y composición/validación de formularios complejos.
+
+El alcance podrá subdividirse según la complejidad; no constituye funcionalidad implementada.

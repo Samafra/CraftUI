@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
+import {CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -17,6 +17,12 @@ createRoot(document.getElementById("root")!).render(
     <h1>Aplicación independiente</h1>
     <CraftContainer size="md"><CraftGrid columns={{base:1,md:2}}><CraftGridItem span="full"><CraftPanel heading="Resumen"><CraftStack direction="row"><span>Datos</span><CraftSpacer grow axis="inline"/><CraftDivider orientation="vertical"/><span>OK</span></CraftStack></CraftPanel></CraftGridItem></CraftGrid></CraftContainer>
     <CraftButtonGroup label="Acciones"><CraftButton {...button}/><CraftIconButton label="Crear" icon="add"/><CraftDropdownMenu label="Menú" items={[{id:"x",label:"X"}]} onAction={()=>{}}/><CraftSplitButton label="Guardar" onPress={()=>{}} items={[{id:"draft",label:"Borrador"}]} onAction={()=>{}}/></CraftButtonGroup><CraftIcon name="check" label="Correcto"/>
+    <CraftTextField label="Correo" type="email" value="" onChange={()=>{}}/>
+    <CraftTextArea label="Notas" value="" onChange={()=>{}}/>
+    <CraftNumberField label="Cantidad" value={null} onChange={()=>{}}/>
+    <CraftCheckbox label="Aceptar" value={false} onChange={()=>{}}/>
+    <CraftRadioGroup label="Canal" options={[{id:"email",label:"Correo"}]} value={null} onChange={()=>{}}/>
+    <CraftSwitch label="Avisos" value onChange={()=>{}}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );
