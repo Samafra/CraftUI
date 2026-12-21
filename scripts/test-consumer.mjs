@@ -35,6 +35,9 @@ try {
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
     import {CraftButton,CraftProvider,CraftIcon} from '@craftui/react';
+    import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
+    applyCraftTheme('system'); // SSR: no document must be safe.
+    assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
     assert.match(renderToStaticMarkup(createElement(CraftProvider,null,createElement(CraftButton,null,'Aceptar'))),/Aceptar/);
     assert.match(renderToStaticMarkup(createElement(CraftIcon,{name:'check',label:'Correcto'})),/aria-label="Correcto"/);
   `],temp);
@@ -46,7 +49,7 @@ try {
   });
   assert.match(css,/\.cu-bg-primary\{/);
   const theme = postcss.parse(await readFile(join(temp,"node_modules/@craftui/theme/dist/styles.css"),"utf8"));
-  theme.walkRules(rule=>assert.equal(rule.selector,":root"));
+  theme.walkRules(rule=>assert.match(rule.selector,/^:root(?:\[data-craft-theme="(?:dark|system)"\])?$/));
   theme.walkDecls(decl=>assert.match(decl.prop,/^--craft-/));
   console.log("Consumidor independiente: paquetes, tipos, build, ESM y aislamiento CSS correctos.");
 } finally {

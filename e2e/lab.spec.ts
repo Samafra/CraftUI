@@ -63,3 +63,54 @@ test("la pantalla se adapta a un ancho móvil sin desbordamiento de página", as
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(fits).toBe(true);
 });
+
+test("tema oscuro persistente, contraste, formulario y overlays", async ({page}) => {
+  const chooser=page.getByLabel("Tema",{exact:true});
+  await chooser.selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-craft-theme","dark");
+  await expect(page.getByRole("button",{name:"Acción principal"})).toHaveCSS("background-color","rgb(128, 208, 195)");
+  await expect(page.getByRole("button",{name:"Acción principal"})).toHaveCSS("color","rgb(16, 45, 43)");
+  await expect(page.getByRole("button",{name:"Deshabilitado"})).toHaveCSS("color","rgb(180, 198, 193)");
+  await expect(page.getByRole("textbox",{name:"Nombre completo"})).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await page.reload();
+  await expect(chooser).toHaveValue("dark");
+
+  await page.addScriptTag({path: require.resolve("axe-core/axe.min.js")});
+  const violations = await page.evaluate(async () => {
+    const axe = (window as unknown as { axe: {run: (options: unknown) => Promise<{violations: {id:string;nodes:{target:unknown}[]}[]}>} }).axe;
+    const report = await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
+    return report.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}));
+  });
+  expect(violations).toEqual([]);
+
+  await page.getByRole("button",{name:/Tipo de cliente/}).click();
+  await expect(page.locator(".craft-popover")).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await page.getByRole("option",{name:"Empresa"}).click();
+  await page.getByRole("button",{name:"Abrir calendario"}).click();
+  await expect(page.locator(".craft-calendar-popover")).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button",{name:"Revisar datos"}).click();
+  await expect(page.getByText("Introduce un nombre.")).toBeVisible();
+  await page.getByRole("textbox",{name:"Nombre completo"}).fill("María");
+  await page.getByRole("button",{name:"Revisar datos"}).click();
+  await expect(page.locator(".craft-modal")).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await page.keyboard.press("Escape");
+  await page.getByText("Ana García",{exact:true}).click();
+  await expect(page.getByText("Seleccionado: Ana García")).toBeVisible();
+  await expect(page.locator(".craft-row[data-selected]")).toHaveCSS("background-color","rgb(52, 87, 78)");
+  await chooser.selectOption("light");
+  await expect(page.getByRole("textbox",{name:"Nombre completo"})).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await expect(page.getByRole("textbox",{name:"Nombre completo"})).toHaveValue("María");
+});
+
+test("tema Sistema sigue el navegador sin sobrescribir preferencias explícitas",async ({page})=>{
+  const chooser=page.getByLabel("Tema",{exact:true});
+  await chooser.selectOption("system");
+  await page.emulateMedia({colorScheme:"dark"});
+  await expect(page.locator(".demo-card").first()).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await chooser.selectOption("light");
+  await expect(page.locator(".demo-card").first()).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await chooser.selectOption("system");
+  await page.emulateMedia({colorScheme:"light"});
+  await expect(page.locator(".demo-card").first()).toHaveCSS("background-color","rgb(255, 255, 255)");
+});

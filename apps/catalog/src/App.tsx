@@ -1,4 +1,7 @@
 import { useState } from "react";
+import {isCraftThemeMode} from "@craftui/theme";
+import {readThemePreference, updateThemePreference} from "./themePreference";
+import {Foundations} from "./Foundations";
 import { CraftIcon } from "@craftui/icons";
 import { CraftButton, CraftDataTable, CraftDatePicker, CraftDialog, CraftSelect, CraftTextField } from "@craftui/react";
 import type { CraftColumn } from "@craftui/react";
@@ -19,6 +22,7 @@ const columns: CraftColumn<Customer>[] = [
 ];
 
 export function App() {
+  const [theme, setTheme] = useState(readThemePreference);
   const [name, setName] = useState("");
   const [type, setType] = useState<string | null>("personal");
   const [date, setDate] = useState<string | null>("2026-12-21");
@@ -37,14 +41,23 @@ export function App() {
           <a href="#acciones">Acciones</a>
           <a href="#formularios">Formularios</a>
           <a href="#datos">Datos</a>
+          <a href="#fundamentos">Fundamentos</a>
         </nav>
-        <div className="sidebar-footer">Fase A.2 · Catálogo</div>
+        <div className="sidebar-footer">Fase B · Catálogo</div>
       </aside>
 
       <main id="inicio">
         <header className="page-heading">
-          <div><p className="eyebrow">Sistema de diseño / Prueba de concepto</p><h1>Biblioteca empresarial</h1><p>Componentes React, interacciones accesibles y una identidad visual propia.</p></div>
-          <span className="version">A.2</span>
+          <div><h1>Biblioteca empresarial</h1><p>Componentes React e identidad visual propia.</p></div>
+          <div className="theme-picker">
+            <label htmlFor="theme-mode">Tema</label>
+            <select id="theme-mode" value={theme} onChange={event=>{
+              const mode = event.target.value;
+              if (isCraftThemeMode(mode)) { setTheme(mode); updateThemePreference(mode); }
+            }}>
+              <option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option>
+            </select>
+          </div>
         </header>
         <div className="notice"><CraftIcon name="check-circle" size={20}/><div><strong>Seis componentes, una API coherente.</strong><p>Prueba los controles con el teclado o el trackpad.</p></div></div>
 
@@ -58,6 +71,7 @@ export function App() {
             <CraftButton disabled>Deshabilitado</CraftButton>
             <CraftButton loading loadingLabel="Guardando…">Guardar</CraftButton>
           </div>
+          <p className="feedback" aria-live="polite">{message}</p>
         </section>
 
         <section id="formularios" className="demo-card">
@@ -83,7 +97,7 @@ export function App() {
           <CraftDataTable label="Clientes" rows={customers} columns={columns} selectedId={selectedId} onSelectionChange={setSelectedId}/>
           <p className="selection" aria-live="polite">{selectedId ? "Seleccionado: " + customers.find(c => c.id === selectedId)?.name : "Ningún cliente seleccionado"}</p>
         </section>
-        <p className="feedback" aria-live="polite">{message}</p>
+        <Foundations/>
       </main>
 
       <CraftDialog open={dialog} onOpenChange={setDialog} title="Confirmar registro" confirmLabel="Confirmar"

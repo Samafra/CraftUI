@@ -23,3 +23,7 @@ Avisos no bloqueantes: tamaño del chunk del catálogo (628,10 kB, 196,91 kB gzi
 3. Comprueba la ordenación, paginación y selección de la tabla.
 
 No es preciso repetir individualmente los 10 casos automáticos. Pendiente de confirmación en el Mac del usuario.
+
+## Cierre
+
+El usuario confirmó las 3 comprobaciones manuales y las validaciones automáticas de A.2 antes de empezar B.

@@ -15,18 +15,18 @@ export interface CraftButtonProps {
 }
 
 const buttonStyle = cva(
-  "cu-inline-flex cu-items-center cu-justify-center cu-gap-2 cu-border cu-border-solid cu-rounded-control cu-font-semibold cu-cursor-pointer cu-transition-colors",
+  "cu-inline-flex cu-items-center cu-justify-center cu-gap-2 cu-border cu-border-solid cu-rounded-control cu-font-semibold cu-cursor-pointer",
   {
     variants: {
       variant: {
-        primary: "cu-bg-primary cu-text-white cu-border-primary hover:cu-bg-primary-hover",
+        primary: "cu-bg-primary cu-text-on-primary cu-border-primary hover:cu-bg-primary-hover",
         secondary: "cu-bg-surface cu-text-ink cu-border-line hover:cu-bg-soft",
-        danger: "cu-bg-danger cu-border-danger cu-text-white",
+        danger: "cu-bg-danger cu-border-danger cu-text-on-danger hover:cu-bg-danger-hover",
       },
       size: {
-        small: "cu-px-3 cu-py-2 cu-text-sm",
-        medium: "cu-px-4 cu-py-3 cu-text-sm",
-        large: "cu-px-5 cu-py-4 cu-text-base",
+        small: "craft-button-small cu-px-3 cu-py-2 cu-text-sm",
+        medium: "craft-button-medium cu-px-4 cu-py-3 cu-text-sm",
+        large: "craft-button-large cu-px-5 cu-py-4 cu-text-base",
       },
     },
     defaultVariants: { variant: "primary", size: "medium" },

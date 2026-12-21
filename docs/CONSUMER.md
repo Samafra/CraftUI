@@ -1,4 +1,4 @@
-# Consumir CraftUI (A.2)
+# Consumir CraftUI (B)
 
 Los cuatro paquetes están marcados como privados: pueden empaquetarse localmente, pero no se publican en npm. No es una release estable.
 
@@ -46,7 +46,7 @@ export function App() {
 }
 ```
 
-Importa ambos CSS una sola vez en la entrada de la aplicación, primero tema y luego componentes. Las variables del tema se aplican al documento; puedes personalizarlas mediante tus propias reglas `:root` posteriores. Los colores y nombres de tokens todavía son provisionales. El provider configura el locale de React Aria; los textos de controles siguen en español hasta la fase de internacionalización completa.
+Importa ambos CSS una sola vez en la entrada de la aplicación, primero tema y luego componentes. Las variables del tema se aplican al documento; los modos oscuro y sistema se seleccionan a través de `applyCraftTheme` de `@craftui/theme`. Puedes personalizarlas con reglas posteriores de especificidad equivalente al modo utilizado. Consulta [sistema de diseño](DESIGN-SYSTEM.md). El provider configura el locale de React Aria; los textos de controles siguen en español hasta la fase de internacionalización completa.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

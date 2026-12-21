@@ -17,7 +17,8 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "lucide-react": "1.94.0"
+    "lucide-react": "1.94.0",
+    "@craftui/tokens": "0.1.0"
   },
   "peerDependencies": {
     "react": "^19.2.0"

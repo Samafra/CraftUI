@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a A.2 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a B son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -40,4 +40,16 @@ Se implementaron los seis controles en un laboratorio. El usuario confirmó la v
 
 ## A.2
 
-Se implementó la estructura modular, la API de paquetes, los estilos compilados y el consumidor externo. El catálogo utiliza los seis componentes de A.1; la identidad visual definitiva y el tema oscuro quedan para B.
+Se implementó la estructura modular, la API de paquetes, los estilos compilados y el consumidor externo. El catálogo utiliza los seis componentes de A.1. El usuario confirmó en macOS Monterey las tres comprobaciones manuales y validaciones automáticas.
+
+## B
+
+Se formalizó la identidad visual, 66 tokens por tema, modos claro/oscuro/sistema e iconografía de 27 nombres propios. El catálogo conserva los seis controles y añade muestras de paleta, tipografía, espaciado e iconografía.
+
+## C (propuesta de subdivisión)
+
+- C.1: fundamentos de layout (Container, Grid, Stack, Spacer, Divider y paneles).
+- C.2: acciones y botones avanzados.
+- C.3: componentes de formulario básicos.
+
+Se concretará el alcance de las siguientes subfases conforme avance el proyecto.

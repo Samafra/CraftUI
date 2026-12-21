@@ -1,4 +1,4 @@
-# A.1–A.2 — Arquitectura y decisiones
+# A.1–B — Arquitectura y decisiones
 
 ## Propósito
 
@@ -20,7 +20,7 @@ CraftUI será una biblioteca React reutilizable para aplicaciones de gestión: f
 
 React Aria resuelve interacciones complejas sin imponer una estética; no se mezcla con Radix en el prototipo. Tailwind se usa internamente, sin Preflight y con prefijo `cu-`, para reducir interferencias con apps consumidoras. CVA centraliza combinaciones de variantes; no contiene reglas de negocio. El consumidor importa únicamente la API CraftUI, y no necesita aprender estas tecnologías para usar sus componentes. Las dependencias directas se fijan en package.json y las transitivas en package-lock.json.
 
-Tailwind 3.4 se conserva inicialmente para no imponer el umbral moderno de navegadores de v4 (Safari 16.4+). Vite se configura con objetivo Safari 15.6 y ES2022, sin que eso signifique por sí solo compatibilidad certificada. La tipografía se basa en fuentes de sistema sin descargas; una fuente opcional se decidirá cuando se formalicen tokens y licencias.
+Tailwind 3.4 se conserva inicialmente para no imponer el umbral moderno de navegadores de v4 (Safari 16.4+). Vite se configura con objetivo Safari 15.6 y ES2022, sin que eso signifique por sí solo compatibilidad certificada. La fase B conserva fuentes de sistema (sin descargas, sin incorporar una fuente propietaria), con una escala tipográfica propia.
 
 Referencias: [Tailwind / compatibilidad](https://tailwindcss.com/docs/compatibility), [Node.js 22 / plataformas](https://github.com/nodejs/node/blob/v22.x/BUILDING.md#platform-list), [React Aria](https://react-spectrum.adobe.com/react-aria/), [CVA](https://cva.style/docs).
 
@@ -38,12 +38,12 @@ Aplicación consumidora React / futura CraftScript
 
 No depende del compilador CraftScript por ahora. Los componentes usan JSX y props TS estándar; la futura integración verificará que el compilador interpreta los contratos, JSX, generics, importaciones y tipos de terceros sin duplicar la implementación.
 
-## Estructura actual (A.2)
+## Estructura actual (B)
 
 ```text
 packages/
   tokens/      valores semánticos tipados
-  theme/       tema inicial, genera variables CSS a partir de tokens
+  theme/       temas claro/oscuro/sistema, genera variables CSS a partir de tokens
   icons/       adaptación de iconos con nombres propios
   react/       componentes, provider, contratos y estilos exportables
 apps/
@@ -54,9 +54,9 @@ e2e/           interacción en navegador
 scripts/       limpieza y comprobación de tarballs
 ```
 
-npm workspaces enlaza los cinco paquetes en el repositorio. La dirección del build es tokens → theme, icons → react → catalog. Los paquetes de biblioteca exportan ESM y declaraciones TS, no fuentes ni alias de Vite; React y React DOM son peer dependencies donde corresponde. El catálogo no accede a módulos internos. Los nombres `@craftui/*` son identificadores de trabajo privados, no se ha reservado ni publicado ningún nombre en npm. La licencia propia sigue pendiente de decisión del titular.
+npm workspaces enlaza los cinco paquetes en el repositorio. La dirección del build es tokens → theme e icons → react → catalog. Los paquetes de biblioteca exportan ESM y declaraciones TS, no fuentes ni alias de Vite; React y React DOM son peer dependencies donde corresponde. El catálogo no accede a módulos internos. Los nombres `@craftui/*` son identificadores de trabajo privados, no se ha reservado ni publicado ningún nombre en npm. La licencia propia sigue pendiente de decisión del titular.
 
-El CSS de controles se genera con Tailwind 3.4 sin Preflight y solo con selectores propios `craft-` o utilidades `cu-`. El CSS del tema declara únicamente variables `--craft-*` en `:root`, sin reset global; los estilos globales del catálogo viven exclusivamente en la app. Se elige un tema a nivel del documento para que los diálogos y calendarios renderizados en portales compartan variables. No constituye aislamiento frente a reglas CSS generales impuestas por terceros ni implementa todavía múltiples temas simultáneos. En B se formalizarán la identidad visual y el tema oscuro.
+El CSS de controles se genera con Tailwind 3.4 sin Preflight y solo con selectores propios `craft-` o utilidades `cu-`. El CSS del tema declara únicamente variables `--craft-*` en `:root`, sin reset global; los estilos globales del catálogo viven exclusivamente en la app. Se elige un tema a nivel del documento para que los diálogos y calendarios renderizados en portales compartan variables. No constituye aislamiento frente a reglas CSS generales impuestas por terceros ni implementa todavía múltiples temas simultáneos. B formaliza la identidad visual y ofrece los modos claro, oscuro y sistema mediante el atributo data-craft-theme en la raíz y una media query. El tema sin atributo es claro para mantener compatibilidad; la aplicación de catálogo elige sistema al iniciarse. Consultar [sistema de diseño](DESIGN-SYSTEM.md).
 
 La aplicación consumidora independiente se instala con los tarballs reales de los cuatro paquetes, fuera de los workspaces, valida imports públicos y tipos con tsc, renderiza componentes ESM y compila con Vite. El build por defecto no publica artefactos en npm. Consultar [guía de consumo](CONSUMER.md).
 
