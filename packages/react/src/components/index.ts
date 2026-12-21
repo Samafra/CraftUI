@@ -5,3 +5,7 @@ export * from "./Select.js";
 export * from "./DatePicker.js";
 export * from "./Dialog.js";
 export * from "./DataTable.js";
+export * from "./IconButton.js";
+export * from "./ButtonGroup.js";
+export * from "./DropdownMenu.js";
+export * from "./SplitButton.js";

@@ -84,3 +84,7 @@ Node 22.12+ de la rama 22 o Node 24. Node 22 es la primera opción para comproba
 ## Layout C.1
 
 Los siete componentes no interactivos componen elementos HTML y CSS, con una API responsive tipada resuelta sin lecturas del viewport en JavaScript. Las media queries son la fuente del cambio visual y los contextos de cuadrícula limitan las posiciones para evitar pistas implícitas. El catálogo y el consumidor de paquetes usan los exports públicos. Ver [layout](LAYOUT.md).
+
+## Acciones C.2
+
+Los cinco componentes de acción comparten variantes, tamaños y el contexto privado de grupos. Los menús usan MenuTrigger, Menu y Popover de React Aria para la interacción y gestión del foco; el componente público recibe datos tipados, no primitivas del motor. El botón dividido compone dos botones independientes. Los estados de carga y las operaciones de negocio pertenecen al consumidor. Ver [acciones](ACTIONS.md).

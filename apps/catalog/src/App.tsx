@@ -2,6 +2,7 @@ import { useState } from "react";
 import {isCraftThemeMode} from "@craftui/theme";
 import {readThemePreference, updateThemePreference} from "./themePreference";
 import {Foundations} from "./Foundations";
+import {ActionExamples} from "./ActionExamples";
 import {LayoutExamples} from "./LayoutExamples";
 import { CraftIcon } from "@craftui/icons";
 import { CraftButton, CraftDataTable, CraftDatePicker, CraftDialog, CraftSelect, CraftTextField } from "@craftui/react";
@@ -45,7 +46,7 @@ export function App() {
           <a href="#fundamentos">Fundamentos</a>
           <a href="#layout">Layout</a>
         </nav>
-        <div className="sidebar-footer">Fase C.1 · Catálogo</div>
+        <div className="sidebar-footer">Fase C.2 · Catálogo</div>
       </aside>
 
       <main id="inicio">
@@ -74,6 +75,7 @@ export function App() {
             <CraftButton loading loadingLabel="Guardando…">Guardar</CraftButton>
           </div>
           <p className="feedback" aria-live="polite">{message}</p>
+          <ActionExamples/>
         </section>
 
         <section id="formularios" className="demo-card">

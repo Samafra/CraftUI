@@ -21,4 +21,4 @@ Avisos no bloqueantes: chunk de catálogo 642,10 kB (201,48 kB gzip), directivas
 2. Cambia de Claro a Oscuro y comprueba la legibilidad, paneles, separadores y espacio entre elementos.
 3. Pulsa Ver detalle y Ocultar; comprueba que el contenido adicional aparece y desaparece sin romper la distribución.
 
-Pendiente de confirmación por el usuario en su Mac.
+El usuario confirmó las tres comprobaciones manuales y las validaciones automáticas en su Mac. C.1 cerrada.

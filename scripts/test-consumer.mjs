@@ -34,11 +34,15 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
     assert.match(renderToStaticMarkup(createElement(CraftProvider,null,createElement(CraftButton,null,'Aceptar'))),/Aceptar/);
+    const actions=renderToStaticMarkup(createElement(CraftButtonGroup,{label:'Acciones'},createElement(CraftIconButton,{icon:'add',label:'Crear'}),createElement(CraftDropdownMenu,{label:'Menú',items:[{id:'x',label:'X'}],onAction:()=>{}}),createElement(CraftSplitButton,{label:'Guardar',items:[{id:'x',label:'X'}],onPress:()=>{},onAction:()=>{}})));
+    assert.match(actions,/aria-label="Crear"/);
+    assert.match(actions,/aria-haspopup="(menu|true)"/);
+    assert.match(actions,/role="group"/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);

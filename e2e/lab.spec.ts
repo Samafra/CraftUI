@@ -140,3 +140,50 @@ test("Panel y separadores conservan tokens en ambos temas",async ({page})=>{
   await expect(panel.locator(".craft-panel[data-variant=soft]").first()).toHaveCSS("background-color","rgb(45, 69, 64)");
   await expect(panel.locator(".craft-divider").first()).toHaveCSS("background-color","rgb(120, 146, 139)");
 });
+
+test("menú de acciones: teclado, opción deshabilitada, Escape y restauración del foco",async({page})=>{
+  const trigger=page.getByRole("button",{name:"Acciones de cliente"});
+  await expect(trigger).toHaveAttribute("aria-haspopup",/^(menu|true)$/);
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  const menu=page.getByRole("menu",{name:"Acciones de cliente"});
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole("menuitem",{name:"Consultar"})).toBeFocused();
+  await expect(menu.getByRole("menuitem",{name:"Duplicar no disponible"})).toBeDisabled();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem",{name:"Exportar"})).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Enter");
+  await menu.getByRole("menuitem",{name:"Exportar"}).click();
+  await expect(page.getByText("Acción del menú: exportar")).toBeVisible();
+  await expect(menu).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test("SplitButton, grupo e iconos: acciones independientes y menú oscuro",async({page})=>{
+  await page.getByRole("button",{name:"Crear registro de ejemplo"}).click();
+  await expect(page.getByText("Crear registro.",{exact:true})).toBeVisible();
+  await page.getByRole("group",{name:"Vista de clientes"}).getByRole("button",{name:"Vista detalle"}).click();
+  await expect(page.getByText("Vista detalle.",{exact:true})).toBeVisible();
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.getByRole("button",{name:"Guardar registro",exact:true}).click();
+  await expect(page.getByText("Registro guardado (demostración).")).toBeVisible();
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await page.getByRole("button",{name:"Más opciones de guardado"}).click();
+  await expect(page.locator(".craft-action-popover")).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await page.getByRole("menuitem",{name:"Guardar borrador"}).click();
+  await expect(page.getByText("Opción de guardado: borrador")).toBeVisible();
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole("button",{name:"Acciones de cliente"}).click();
+  await expect(page.getByRole("menuitem",{name:"Eliminar registro de ejemplo"})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+  const violations=await page.evaluate(async()=>{
+    const axe=(window as unknown as {axe:{run:(options:unknown)=>Promise<{violations:{id:string}[]}>}}).axe;
+    return (await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})).violations.map(v=>v.id);
+  });
+  expect(violations).toEqual([]);
+});

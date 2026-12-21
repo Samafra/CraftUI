@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a C.1 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a C.2 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -58,4 +58,8 @@ Se concretará el alcance de las siguientes subfases conforme avance el proyecto
 
 ## C.1
 
-Se implementaron Container, Grid, GridItem, Stack, Spacer, Divider y Panel como componentes públicos, con puntos de ruptura y estilos de ambos temas, y se añadieron ejemplos al catálogo. Próxima subfase C.2: componentes de acción.
+Se implementaron Container, Grid, GridItem, Stack, Spacer, Divider y Panel como componentes públicos, con puntos de ruptura y estilos de ambos temas, y se añadieron ejemplos al catálogo. El usuario confirmó las 3 comprobaciones manuales y validaciones automáticas en su Mac.
+
+## C.2
+
+Se amplió CraftButton y se implementaron IconButton, ButtonGroup, DropdownMenu y SplitButton. Incluye teclado, estados accesibles, temas y catálogo. Próxima subfase: C.3, componentes básicos de formulario.
