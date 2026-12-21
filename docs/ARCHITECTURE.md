@@ -1,0 +1,80 @@
+# A.1 — Arquitectura y decisiones
+
+## Propósito
+
+CraftUI será una biblioteca React reutilizable para aplicaciones de gestión: formularios, navegación, tablas, operaciones asíncronas y flujos CRUD. El ejemplo A.1 verifica la viabilidad de las piezas fundamentales, no pretende igualar la superficie de una biblioteca existente ni ofrecer aún un CRUD.
+
+## Decisión C — responsabilidades
+
+| Capa | Tecnología y versión inicial | Responsabilidad |
+|---|---|---|
+| Renderizado | React / React DOM 19.2.9 | Composición declarativa, estado y ciclo de vida |
+| Interacción | React Aria Components 1.23.0 | Semántica, teclado, foco, colecciones y overlays |
+| Fechas | @internationalized/date 3.12.4 | Fechas de calendario sin dependencia de zona horaria |
+| Apariencia | Tailwind CSS 3.4.17 + CSS variables | Utilidades prefijadas y tokens semánticos |
+| Variantes | Class Variance Authority 0.7.1 | Variantes tipadas; clsx 2.1.1 como soporte |
+| Iconos | Lucide React 1.94.0 | Iconos vectoriales de licencia abierta |
+| Autoría | TypeScript 5.9.3 | Contratos públicos y generics; transición ulterior a CraftScript |
+| Laboratorio | Vite 7.3.8 | Servidor de desarrollo y compilación |
+| Pruebas | Vitest 5.1.2, Testing Library, Playwright, axe-core | Pruebas reproducibles unitarias, del navegador y de accesibilidad automatizada |
+
+React Aria resuelve interacciones complejas sin imponer una estética; no se mezcla con Radix en el prototipo. Tailwind se usa internamente, sin Preflight y con prefijo `cu-`, para reducir interferencias con apps consumidoras. CVA centraliza combinaciones de variantes; no contiene reglas de negocio. El consumidor importa únicamente la API CraftUI, y no necesita aprender estas tecnologías para usar sus componentes. Las dependencias directas se fijan en package.json y las transitivas en package-lock.json.
+
+Tailwind 3.4 se conserva inicialmente para no imponer el umbral moderno de navegadores de v4 (Safari 16.4+). Vite se configura con objetivo Safari 15.6 y ES2022, sin que eso signifique por sí solo compatibilidad certificada. La tipografía se basa en fuentes de sistema sin descargas; una fuente opcional se decidirá cuando se formalicen tokens y licencias.
+
+Referencias: [Tailwind / compatibilidad](https://tailwindcss.com/docs/compatibility), [Node.js 22 / plataformas](https://github.com/nodejs/node/blob/v22.x/BUILDING.md#platform-list), [React Aria](https://react-spectrum.adobe.com/react-aria/), [CVA](https://cva.style/docs).
+
+## Dirección de dependencias
+
+```text
+Aplicación consumidora React / futura CraftScript
+                    |
+                API CraftUI
+          /         |          \
+ React Aria    tokens + CVA    iconos
+          \         |          /
+             DOM / CSS / React
+```
+
+No depende del compilador CraftScript por ahora. Los componentes usan JSX y props TS estándar; la futura integración verificará que el compilador interpreta los contratos, JSX, generics, importaciones y tipos de terceros sin duplicar la implementación.
+
+## Estructura actual
+
+`src/components/` concentra los seis componentes y su exportación pública; `src/styles.css` contiene tokens y estilos de control y laboratorio; `src/App.tsx` es un consumidor de ejemplo. `tests/` / `e2e/` distinguen pruebas de contrato y navegador.
+
+## Estructura objetivo (A.2, pendiente)
+
+```text
+packages/
+  tokens/      tokens base, semánticos y de componentes; temas y CSS
+  icons/       adaptación de iconos y nombres propios
+  react/       componentes, hooks, contratos y estilos exportables
+apps/
+  catalog/     catálogo ejecutable y documentación interactiva
+  demo/        aplicación de gestión (CRUD posterior)
+docs/          arquitectura, guías, decisiones y validación
+tests/         integración y regresión transversal
+```
+
+La extracción a paquetes, exports ESM/declaraciones, build de biblioteca, peers React, aislamiento completo del CSS y tests del consumidor son trabajo de A.2. No se asignan todavía nombres definitivos de npm ni licencia propia sin decisión del titular.
+
+## Contratos A.1
+
+- `CraftButton`: variantes primary, secondary, danger; tamaños, disabled y loading. Estado pendiente bloquea interacción manteniendo foco. 
+- `CraftTextField`: etiqueta, valor controlado, callback, requerido, descripción y error.
+- `CraftSelect`: opciones con identificador estable, label y disabled, selección controlada nullable.
+- `CraftDatePicker`: valor controlado ISO YYYY-MM-DD de calendario o null; valor inválido no admitido por el contrato.
+- `CraftDialog`: apertura controlada, confirmación y cancelación síncronas; no gestiona aún tareas asíncronas.
+- `CraftDataTable<T>`: registros con id de texto único, columnas y comparadores opcionales, selección única controlada, paginación local, estado vacío y ordenación sin mutar el array original. Se requiere al menos una columna.
+
+Los textos auxiliares de la prueba de concepto se ofrecen en español. Se prevé internacionalización mediante un provider y diccionarios; todavía no está implementada por completo.
+
+## Licencias y límites
+
+Metadatos de paquetes directos: React, React DOM, clsx, Tailwind y Vite MIT; React Aria, @internationalized/date, CVA, TypeScript y Playwright Apache-2.0; Lucide ISC (consultar también el archivo LICENSE y avisos de iconos); axe-core MPL-2.0, dependencia de desarrollo. Revisar avisos y licencias transitivas antes de distribución. El diseño visual, valores y nombres de CraftUI son propios, no extraídos de una biblioteca propietaria.
+
+Diseño orientado a accesibilidad desde el inicio: nombres accesibles, foco visible, teclado y estados. Las comprobaciones automatizadas no equivalen a certificación WCAG, ni sustituyen evaluaciones con lectores de pantalla y usuarios.
+
+## Entorno
+
+Node 22.12+ de la rama 22 o Node 24. Node 22 es la primera opción para comprobar en Monterey Intel; macOS Monterey ya está fuera de mantenimiento del proveedor. Verificar localmente en lugar de prometer soporte oficial. No instalar compiladores/navegadores sin comprobar sus requisitos. 

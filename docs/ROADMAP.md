@@ -1,0 +1,39 @@
+# Catálogo previsto y hoja de ruta CraftUI
+
+El alcance funcional se planifica por incrementos. Los componentes siguientes a A.1 son objetivos, no funcionalidad implementada.
+
+## Catálogo
+
+| Familia | Controles previstos |
+|---|---|
+| Fundamentos | Tokens, tema, tipografía, espaciado, iconos, separación, foco |
+| Layout | Container, Grid, Stack, Spacer, Divider, encabezados, paneles, tarjetas |
+| Acciones | Button, IconButton, ButtonGroup, DropdownMenu, SplitButton |
+| Formularios | TextField, TextArea, NumberField, CurrencyField, PasswordField, SearchField, Checkbox, RadioGroup, Switch, Select, ComboBox, MultiSelect, DatePicker, DateRangePicker, TimeField, Slider, FileUpload |
+| Navegación | Link, Breadcrumb, Tabs, Menu, Sidebar, NavigationBar, Pagination, Stepper |
+| Datos | DataTable, List, Tree, estados de datos, selección, filtros, ordenación, paginación, acciones por fila |
+| Feedback | Alert, Badge, Toast, Spinner, Progress, Skeleton, EmptyState, errores |
+| Overlays | Dialog, ConfirmDialog, Drawer, Popover, Tooltip |
+| Integración | Formularios tipados, mensajes i18n, fetch asíncrono, estados de carga/error y CRUD |
+
+## Incrementos propuestos
+
+| Fase | Entrega |
+|---|---|
+| A.1 | Arquitectura, catálogo, versiones, prueba de concepto de seis componentes |
+| A.2 | Estructura definitiva npm workspaces, packages, exports, build, aislamiento CSS, catálogo inicial |
+| B | Identidad visual propia, tokens, temas claro/oscuro, tipografía, iconos y fundamentos |
+| C | Layout, botones y componentes de formulario |
+| D | Selectores avanzados, fechas, validación y formularios complejos |
+| E | Navegación, feedback, diálogos y overlays |
+| F | DataTable avanzado y operaciones sobre colecciones (locales y remotas) |
+| G | Catálogo interactivo, accesibilidad, internacionalización y documentación |
+| H | Aplicación CRUD React con servicio asíncrono, rutas, altas, ediciones y bajas; estados de carga, error y vacío |
+| I | Integración CraftScript: compilación de un consumidor real, ejemplo CRUD equivalente y pruebas del contrato |
+| J | Optimización, empaquetado, auditoría de licencias, documentación final y candidato de publicación |
+
+La numeración es una propuesta a partir de A.2; cada fase podrá subdividirse cuando se defina su alcance. H e I dependen de la madurez de la tabla, los formularios y el compilador CraftScript, no de reconstruir una biblioteca empresarial completa.
+
+## A.1
+
+Se implementaron los seis controles en un laboratorio. La validación en el equipo del usuario sigue siendo necesaria; ver el registro de validación.
