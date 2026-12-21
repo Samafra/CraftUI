@@ -34,11 +34,15 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftButton,CraftProvider,CraftIcon} from '@craftui/react';
+    import {CraftButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
     assert.match(renderToStaticMarkup(createElement(CraftProvider,null,createElement(CraftButton,null,'Aceptar'))),/Aceptar/);
+    const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
+    assert.match(layout,/craft-grid-item/);
+    assert.match(layout,/aria-labelledby/);
+    assert.match(layout,/role="separator"/);
     assert.match(renderToStaticMarkup(createElement(CraftIcon,{name:'check',label:'Correcto'})),/aria-label="Correcto"/);
   `],temp);
   // Styles shipped by the library must not contain resets or selectors on host elements.

@@ -114,3 +114,29 @@ test("tema Sistema sigue el navegador sin sobrescribir preferencias explícitas"
   await page.emulateMedia({colorScheme:"light"});
   await expect(page.locator(".demo-card").first()).toHaveCSS("background-color","rgb(255, 255, 255)");
 });
+
+test("layout responsive: columnas, spans y Stack sin desbordamiento en los tres anchos",async ({page})=>{
+  const grid=page.locator("#layout-grid"), item=page.locator("#layout-wide-item"), stack=page.locator("#layout-responsive-stack");
+  for (const [width,tracks,direction,span] of [[1440,12,"row","auto / span 8"],[900,2,"row","1 / -1"],[390,1,"column","1 / -1"]] as const) {
+    await page.setViewportSize({width,height:900});
+    await expect.poll(async()=>await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(tracks);
+    await expect(item).toHaveCSS("grid-column",span);
+    await expect(stack).toHaveCSS("flex-direction",direction);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await page.getByRole("button",{name:"Ver detalle"}).click();
+  await expect(page.getByText("Se muestran las operaciones disponibles en el ejemplo.")).toBeVisible();
+  await page.getByRole("button",{name:"Ocultar"}).click();
+  await expect(page.getByText("Se muestran las operaciones disponibles en el ejemplo.")).toHaveCount(0);
+});
+
+test("Panel y separadores conservan tokens en ambos temas",async ({page})=>{
+  const panel=page.getByRole("region",{name:"Distribución adaptable"});
+  const chooser=page.getByLabel("Tema",{exact:true});
+  await chooser.selectOption("light");
+  await expect(panel.locator(".craft-panel[data-variant=soft]").first()).toHaveCSS("background-color","rgb(233, 242, 237)");
+  await expect(panel.locator(".craft-divider").first()).toHaveCSS("background-color","rgb(121, 142, 135)");
+  await chooser.selectOption("dark");
+  await expect(panel.locator(".craft-panel[data-variant=soft]").first()).toHaveCSS("background-color","rgb(45, 69, 64)");
+  await expect(panel.locator(".craft-divider").first()).toHaveCSS("background-color","rgb(120, 146, 139)");
+});

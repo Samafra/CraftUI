@@ -1,4 +1,4 @@
-# A.1–B — Arquitectura y decisiones
+# A.1–C.1 — Arquitectura y decisiones
 
 ## Propósito
 
@@ -38,7 +38,7 @@ Aplicación consumidora React / futura CraftScript
 
 No depende del compilador CraftScript por ahora. Los componentes usan JSX y props TS estándar; la futura integración verificará que el compilador interpreta los contratos, JSX, generics, importaciones y tipos de terceros sin duplicar la implementación.
 
-## Estructura actual (B)
+## Estructura actual (C.1)
 
 ```text
 packages/
@@ -80,3 +80,7 @@ Diseño orientado a accesibilidad desde el inicio: nombres accesibles, foco visi
 ## Entorno
 
 Node 22.12+ de la rama 22 o Node 24. Node 22 es la primera opción para comprobar en Monterey Intel; macOS Monterey ya está fuera de mantenimiento del proveedor. Verificar localmente en lugar de prometer soporte oficial. No instalar compiladores/navegadores sin comprobar sus requisitos. 
+
+## Layout C.1
+
+Los siete componentes no interactivos componen elementos HTML y CSS, con una API responsive tipada resuelta sin lecturas del viewport en JavaScript. Las media queries son la fuente del cambio visual y los contextos de cuadrícula limitan las posiciones para evitar pistas implícitas. El catálogo y el consumidor de paquetes usan los exports públicos. Ver [layout](LAYOUT.md).

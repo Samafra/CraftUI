@@ -23,3 +23,7 @@ Avisos no bloqueantes: chunk JS del catálogo 635,63 kB (199,40 kB gzip), direct
 3. Entra en Fundamentos y comprueba paleta, tipografía, espaciado y 27 iconos.
 
 Pendiente de confirmación por el usuario en su Mac.
+
+## Cierre
+
+El usuario confirmó las tres comprobaciones manuales y las validaciones automáticas de B antes de iniciar C.1.

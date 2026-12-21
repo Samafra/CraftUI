@@ -1,13 +1,13 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a B son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a C.1 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
 | Familia | Controles previstos |
 |---|---|
 | Fundamentos | Tokens, tema, tipografía, espaciado, iconos, separación, foco |
-| Layout | Container, Grid, Stack, Spacer, Divider, encabezados, paneles, tarjetas |
+| Layout | Container, Grid, GridItem, Stack, Spacer, Divider, Panel; encabezados y tarjetas adicionales previstos |
 | Acciones | Button, IconButton, ButtonGroup, DropdownMenu, SplitButton |
 | Formularios | TextField, TextArea, NumberField, CurrencyField, PasswordField, SearchField, Checkbox, RadioGroup, Switch, Select, ComboBox, MultiSelect, DatePicker, DateRangePicker, TimeField, Slider, FileUpload |
 | Navegación | Link, Breadcrumb, Tabs, Menu, Sidebar, NavigationBar, Pagination, Stepper |
@@ -46,10 +46,16 @@ Se implementó la estructura modular, la API de paquetes, los estilos compilados
 
 Se formalizó la identidad visual, 66 tokens por tema, modos claro/oscuro/sistema e iconografía de 27 nombres propios. El catálogo conserva los seis controles y añade muestras de paleta, tipografía, espaciado e iconografía.
 
-## C (propuesta de subdivisión)
+El usuario confirmó las 3 comprobaciones manuales y validaciones automáticas de B en su Mac.
+
+## C (subdivisión)
 
 - C.1: fundamentos de layout (Container, Grid, Stack, Spacer, Divider y paneles).
 - C.2: acciones y botones avanzados.
 - C.3: componentes de formulario básicos.
 
 Se concretará el alcance de las siguientes subfases conforme avance el proyecto.
+
+## C.1
+
+Se implementaron Container, Grid, GridItem, Stack, Spacer, Divider y Panel como componentes públicos, con puntos de ruptura y estilos de ambos temas, y se añadieron ejemplos al catálogo. Próxima subfase C.2: componentes de acción.

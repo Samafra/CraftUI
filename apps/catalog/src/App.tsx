@@ -2,6 +2,7 @@ import { useState } from "react";
 import {isCraftThemeMode} from "@craftui/theme";
 import {readThemePreference, updateThemePreference} from "./themePreference";
 import {Foundations} from "./Foundations";
+import {LayoutExamples} from "./LayoutExamples";
 import { CraftIcon } from "@craftui/icons";
 import { CraftButton, CraftDataTable, CraftDatePicker, CraftDialog, CraftSelect, CraftTextField } from "@craftui/react";
 import type { CraftColumn } from "@craftui/react";
@@ -42,8 +43,9 @@ export function App() {
           <a href="#formularios">Formularios</a>
           <a href="#datos">Datos</a>
           <a href="#fundamentos">Fundamentos</a>
+          <a href="#layout">Layout</a>
         </nav>
-        <div className="sidebar-footer">Fase B · Catálogo</div>
+        <div className="sidebar-footer">Fase C.1 · Catálogo</div>
       </aside>
 
       <main id="inicio">
@@ -59,7 +61,7 @@ export function App() {
             </select>
           </div>
         </header>
-        <div className="notice"><CraftIcon name="check-circle" size={20}/><div><strong>Seis componentes, una API coherente.</strong><p>Prueba los controles con el teclado o el trackpad.</p></div></div>
+        <div className="notice"><CraftIcon name="check-circle" size={20}/><div><strong>Controles y layout, una API coherente.</strong><p>Prueba los controles con el teclado o el trackpad.</p></div></div>
 
         <section id="acciones" className="demo-card">
           <h2>Acciones y diálogos</h2>
@@ -97,6 +99,7 @@ export function App() {
           <CraftDataTable label="Clientes" rows={customers} columns={columns} selectedId={selectedId} onSelectionChange={setSelectedId}/>
           <p className="selection" aria-live="polite">{selectedId ? "Seleccionado: " + customers.find(c => c.id === selectedId)?.name : "Ningún cliente seleccionado"}</p>
         </section>
+        <LayoutExamples/>
         <Foundations/>
       </main>
 

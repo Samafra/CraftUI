@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftButton, CraftProvider, CraftDataTable, CraftIcon} from "@craftui/react";
+import {CraftButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -15,6 +15,7 @@ applyCraftTheme("system");
 createRoot(document.getElementById("root")!).render(
   <CraftProvider locale="es-ES">
     <h1>Aplicación independiente</h1>
+    <CraftContainer size="md"><CraftGrid columns={{base:1,md:2}}><CraftGridItem span="full"><CraftPanel heading="Resumen"><CraftStack direction="row"><span>Datos</span><CraftSpacer grow axis="inline"/><CraftDivider orientation="vertical"/><span>OK</span></CraftStack></CraftPanel></CraftGridItem></CraftGrid></CraftContainer>
     <CraftButton {...button}/><CraftIcon name="check" label="Correcto"/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
