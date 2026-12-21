@@ -1,0 +1,54 @@
+import { mkdtemp, cp, readFile, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
+import postcss from "postcss";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const temp = await mkdtemp(join(tmpdir(), "craftui-consumer-"));
+const run = (cmd, args, cwd = root) => execFileSync(cmd, args, {cwd, stdio: "inherit"});
+const node = process.execPath;
+// Invoked through npm run; using the CLI JS also works on Windows.
+const npmCli = process.env.npm_execpath;
+assert.ok(npmCli, "Ejecuta npm run test:consumer");
+try {
+  // Pack real published-format archives, not workspace symlinks or source aliases.
+  const scopes = ["tokens","theme","icons","react"];
+  const archives = scopes.map(name => {
+    const json = execFileSync(node, [npmCli,"pack","--workspace",`@craftui/${name}`,"--pack-destination",temp,"--json","--ignore-scripts"], {cwd:root,encoding:"utf8"});
+    const [pack] = JSON.parse(json);
+    assert.ok(pack.files.every(f=>!f.path.startsWith("src/")), "No source files in tarball");
+    assert.ok(pack.files.some(f=>f.path==="dist/index.d.ts"), "Declarations missing");
+    return join(temp,pack.filename);
+  });
+  await cp(join(root,"tests/consumer"), temp, {recursive:true});
+  await writeFile(join(temp,"package.json"), JSON.stringify({name:"craftui-independent-consumer",private:true,type:"module"}));
+  run(node, [npmCli,"install","--prefer-offline","--ignore-scripts","--no-audit","--no-fund",...archives,"react@19.2.9","react-dom@19.2.9","@types/react@19.2.18","@types/react-dom@19.2.7"],temp);
+  // A true external TypeScript consumer and production build; Vite is a tool, not a dependency of the library.
+  run(node,[join(root,"node_modules/typescript/bin/tsc"),"-p","tsconfig.json"],temp);
+  run(node,[join(root,"node_modules/vite/bin/vite.js"),"build","--target","safari15.6"],temp);
+  // Validate Node ESM exports and that dependencies stay external to CraftUI.
+  run(node,["--input-type=module","-e",`
+    import assert from 'node:assert/strict';
+    import {createElement} from 'react';
+    import {renderToStaticMarkup} from 'react-dom/server';
+    import {CraftButton,CraftProvider,CraftIcon} from '@craftui/react';
+    assert.match(renderToStaticMarkup(createElement(CraftProvider,null,createElement(CraftButton,null,'Aceptar'))),/Aceptar/);
+    assert.match(renderToStaticMarkup(createElement(CraftIcon,{name:'check',label:'Correcto'})),/aria-label="Correcto"/);
+  `],temp);
+  // Styles shipped by the library must not contain resets or selectors on host elements.
+  const css = await readFile(join(temp,"node_modules/@craftui/react/dist/styles.css"),"utf8");
+  const parsed = postcss.parse(css);
+  parsed.walkRules(rule => {
+    for(const selector of rule.selectors) assert.match(selector,/^\.(?:craft-|cu-|hover\\:cu-)/, `Global selector: ${selector}`);
+  });
+  assert.match(css,/\.cu-bg-primary\{/);
+  const theme = postcss.parse(await readFile(join(temp,"node_modules/@craftui/theme/dist/styles.css"),"utf8"));
+  theme.walkRules(rule=>assert.equal(rule.selector,":root"));
+  theme.walkDecls(decl=>assert.match(decl.prop,/^--craft-/));
+  console.log("Consumidor independiente: paquetes, tipos, build, ESM y aislamiento CSS correctos.");
+} finally {
+  await rm(temp,{recursive:true,force:true});
+}

@@ -1,16 +1,11 @@
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
-    "strict": true,
-    "noEmit": true,
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-    "skipLibCheck": true,
-    "types": ["node"]
-  },
-  "include": ["src", "tests", "e2e", "vite.config.ts", "playwright.config.ts"]
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "apps/catalog/src",
+    "apps/catalog/vite.config.ts",
+    "tests/*.test.tsx",
+    "e2e",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ]
 }

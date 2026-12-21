@@ -1,6 +1,6 @@
 // The prefix and omission of Preflight prevent global utility collisions.
 module.exports = {
-  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  content: ["./src/**/*.{ts,tsx}"],
   prefix: "cu-",
   corePlugins: { preflight: false },
   theme: {

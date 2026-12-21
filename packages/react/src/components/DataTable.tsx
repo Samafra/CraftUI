@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Cell, Column, Row, Table, TableBody, TableHeader } from "react-aria-components";
 import type { SortDescriptor } from "react-aria-components";
 import type { ReactNode } from "react";
-import { CraftButton } from "./Button";
+import { CraftButton } from "./Button.js";
 
 export interface CraftColumn<T> {
   id: string;

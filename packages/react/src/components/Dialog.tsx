@@ -1,6 +1,6 @@
 import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import type { ReactNode } from "react";
-import { CraftButton } from "./Button";
+import { CraftButton } from "./Button.js";
 
 export interface CraftDialogProps {
   open: boolean;

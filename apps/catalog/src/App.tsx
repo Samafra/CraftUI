@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { CheckCircle2, Layers3, ArrowRight } from "lucide-react";
-import { CraftButton, CraftDataTable, CraftDatePicker, CraftDialog, CraftSelect, CraftTextField } from "./components";
-import type { CraftColumn } from "./components";
+import { CraftIcon } from "@craftui/icons";
+import { CraftButton, CraftDataTable, CraftDatePicker, CraftDialog, CraftSelect, CraftTextField } from "@craftui/react";
+import type { CraftColumn } from "@craftui/react";
 
 type Customer = { id: string; name: string; email: string; active: boolean };
 const customers: Customer[] = [
@@ -30,7 +30,7 @@ export function App() {
   return (
     <div className="lab">
       <aside className="sidebar">
-        <a className="brand" href="#inicio"><Layers3 size={25} aria-hidden="true"/> CraftUI</a>
+        <a className="brand" href="#inicio"><CraftIcon name="layers" size={25}/> CraftUI</a>
         <p className="sidebar-subtitle">Laboratorio de componentes</p>
         <nav aria-label="Secciones">
           <a href="#inicio">Introducción</a>
@@ -38,21 +38,21 @@ export function App() {
           <a href="#formularios">Formularios</a>
           <a href="#datos">Datos</a>
         </nav>
-        <div className="sidebar-footer">Fase A.1 · Prototipo</div>
+        <div className="sidebar-footer">Fase A.2 · Catálogo</div>
       </aside>
 
       <main id="inicio">
         <header className="page-heading">
           <div><p className="eyebrow">Sistema de diseño / Prueba de concepto</p><h1>Biblioteca empresarial</h1><p>Componentes React, interacciones accesibles y una identidad visual propia.</p></div>
-          <span className="version">A.1</span>
+          <span className="version">A.2</span>
         </header>
-        <div className="notice"><CheckCircle2 size={20} aria-hidden="true"/><div><strong>Seis componentes, una API coherente.</strong><p>Prueba los controles con el teclado o el trackpad.</p></div></div>
+        <div className="notice"><CraftIcon name="check-circle" size={20}/><div><strong>Seis componentes, una API coherente.</strong><p>Prueba los controles con el teclado o el trackpad.</p></div></div>
 
         <section id="acciones" className="demo-card">
           <h2>Acciones y diálogos</h2>
           <p>Variantes, estados y confirmación de una acción.</p>
           <div className="button-row">
-            <CraftButton onPress={() => setMessage("Acción principal ejecutada.")}>Acción principal <ArrowRight size={16} aria-hidden="true"/></CraftButton>
+            <CraftButton onPress={() => setMessage("Acción principal ejecutada.")}>Acción principal <CraftIcon name="arrow-right" size={16}/></CraftButton>
             <CraftButton variant="secondary" onPress={() => setDialog(true)}>Abrir diálogo</CraftButton>
             <CraftButton variant="danger" onPress={() => setMessage("Acción de ejemplo ejecutada.")}>Eliminar</CraftButton>
             <CraftButton disabled>Deshabilitado</CraftButton>

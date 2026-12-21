@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes siguientes a A.1 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a A.2 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -36,4 +36,8 @@ La numeración es una propuesta a partir de A.2; cada fase podrá subdividirse c
 
 ## A.1
 
-Se implementaron los seis controles en un laboratorio. La validación en el equipo del usuario sigue siendo necesaria; ver el registro de validación.
+Se implementaron los seis controles en un laboratorio. El usuario confirmó la validación en macOS Monterey: 4/4 comprobaciones manuales y validaciones automáticas correctas.
+
+## A.2
+
+Se implementó la estructura modular, la API de paquetes, los estilos compilados y el consumidor externo. El catálogo utiliza los seis componentes de A.1; la identidad visual definitiva y el tema oscuro quedan para B.

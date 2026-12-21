@@ -27,3 +27,7 @@ Build: JS 627,74 kB (196,76 kB gzip), CSS 8,69 kB (2,46 kB gzip). Vite señala e
 4. Ordenar por Cliente, cambiar de página, seleccionar una fila y reducir el ancho de ventana; la tabla puede desplazarse horizontalmente, la página no.
 
 Pendiente de confirmación en el equipo del usuario. No se ha certificado Safari, VoiceOver ni el resto de navegadores/plataformas.
+
+## Cierre
+
+El usuario confirmó las 4 comprobaciones manuales y las validaciones automáticas en su Mac antes de comenzar A.2.

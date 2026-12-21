@@ -1,4 +1,4 @@
-# A.1 — Arquitectura y decisiones
+# A.1–A.2 — Arquitectura y decisiones
 
 ## Propósito
 
@@ -38,25 +38,27 @@ Aplicación consumidora React / futura CraftScript
 
 No depende del compilador CraftScript por ahora. Los componentes usan JSX y props TS estándar; la futura integración verificará que el compilador interpreta los contratos, JSX, generics, importaciones y tipos de terceros sin duplicar la implementación.
 
-## Estructura actual
-
-`src/components/` concentra los seis componentes y su exportación pública; `src/styles.css` contiene tokens y estilos de control y laboratorio; `src/App.tsx` es un consumidor de ejemplo. `tests/` / `e2e/` distinguen pruebas de contrato y navegador.
-
-## Estructura objetivo (A.2, pendiente)
+## Estructura actual (A.2)
 
 ```text
 packages/
-  tokens/      tokens base, semánticos y de componentes; temas y CSS
-  icons/       adaptación de iconos y nombres propios
-  react/       componentes, hooks, contratos y estilos exportables
+  tokens/      valores semánticos tipados
+  theme/       tema inicial, genera variables CSS a partir de tokens
+  icons/       adaptación de iconos con nombres propios
+  react/       componentes, provider, contratos y estilos exportables
 apps/
-  catalog/     catálogo ejecutable y documentación interactiva
-  demo/        aplicación de gestión (CRUD posterior)
+  catalog/     catálogo ejecutable; consumidor de los paquetes
 docs/          arquitectura, guías, decisiones y validación
-tests/         integración y regresión transversal
+tests/         integración, regresión y fixture de consumo externo
+e2e/           interacción en navegador
+scripts/       limpieza y comprobación de tarballs
 ```
 
-La extracción a paquetes, exports ESM/declaraciones, build de biblioteca, peers React, aislamiento completo del CSS y tests del consumidor son trabajo de A.2. No se asignan todavía nombres definitivos de npm ni licencia propia sin decisión del titular.
+npm workspaces enlaza los cinco paquetes en el repositorio. La dirección del build es tokens → theme, icons → react → catalog. Los paquetes de biblioteca exportan ESM y declaraciones TS, no fuentes ni alias de Vite; React y React DOM son peer dependencies donde corresponde. El catálogo no accede a módulos internos. Los nombres `@craftui/*` son identificadores de trabajo privados, no se ha reservado ni publicado ningún nombre en npm. La licencia propia sigue pendiente de decisión del titular.
+
+El CSS de controles se genera con Tailwind 3.4 sin Preflight y solo con selectores propios `craft-` o utilidades `cu-`. El CSS del tema declara únicamente variables `--craft-*` en `:root`, sin reset global; los estilos globales del catálogo viven exclusivamente en la app. Se elige un tema a nivel del documento para que los diálogos y calendarios renderizados en portales compartan variables. No constituye aislamiento frente a reglas CSS generales impuestas por terceros ni implementa todavía múltiples temas simultáneos. En B se formalizarán la identidad visual y el tema oscuro.
+
+La aplicación consumidora independiente se instala con los tarballs reales de los cuatro paquetes, fuera de los workspaces, valida imports públicos y tipos con tsc, renderiza componentes ESM y compila con Vite. El build por defecto no publica artefactos en npm. Consultar [guía de consumo](CONSUMER.md).
 
 ## Contratos A.1
 

@@ -1,0 +1,26 @@
+{
+  "name": "@craftui/theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build-css.mjs"
+  },
+  "dependencies": {
+    "@craftui/tokens": "0.1.0"
+  },
+  "sideEffects": [
+    "./dist/styles.css"
+  ]
+}

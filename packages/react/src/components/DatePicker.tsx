@@ -1,6 +1,6 @@
 import { Button, Calendar, CalendarCell, CalendarGrid, DateInput, DatePicker, DateSegment, Dialog, Group, Heading, Label, Popover } from "react-aria-components";
 import { parseDate } from "@internationalized/date";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { CraftIcon } from "@craftui/icons";
 
 export interface CraftDatePickerProps {
   label: string;
@@ -17,15 +17,15 @@ export function CraftDatePicker({ label, value, onChange, disabled }: CraftDateP
       <Label className="craft-label">{label}</Label>
       <Group className="craft-control craft-date-group">
         <DateInput className="craft-date-input">{(segment) => <DateSegment segment={segment} className="craft-segment"/>}</DateInput>
-        <Button className="craft-icon-button" aria-label="Abrir calendario"><CalendarDays size={18} aria-hidden="true"/></Button>
+        <Button className="craft-icon-button" aria-label="Abrir calendario"><CraftIcon name="calendar" size={18}/></Button>
       </Group>
       <Popover className="craft-popover craft-calendar-popover">
         <Dialog className="craft-calendar-dialog">
           <Calendar>
             <header className="craft-calendar-header">
-              <Button slot="previous" className="craft-icon-button" aria-label="Mes anterior"><ChevronLeft size={18} aria-hidden="true"/></Button>
+              <Button slot="previous" className="craft-icon-button" aria-label="Mes anterior"><CraftIcon name="chevron-left" size={18}/></Button>
               <Heading className="craft-calendar-title"/>
-              <Button slot="next" className="craft-icon-button" aria-label="Mes siguiente"><ChevronRight size={18} aria-hidden="true"/></Button>
+              <Button slot="next" className="craft-icon-button" aria-label="Mes siguiente"><CraftIcon name="chevron-right" size={18}/></Button>
             </header>
             <CalendarGrid className="craft-calendar-grid">{(date) => <CalendarCell date={date} className="craft-calendar-cell"/>}</CalendarGrid>
           </Calendar>

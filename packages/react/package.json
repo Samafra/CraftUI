@@ -1,0 +1,34 @@
+{
+  "name": "@craftui/react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tailwindcss -c tailwind.config.cjs -i src/styles.css -o dist/styles.css --minify"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "class-variance-authority": "0.7.1",
+    "react-aria-components": "1.23.0",
+    "@craftui/icons": "0.1.0",
+    "@craftui/theme": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "sideEffects": [
+    "./dist/styles.css"
+  ]
+}

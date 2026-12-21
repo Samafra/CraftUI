@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, fireEvent } from "@testing-library/react";
-import { CraftButton, CraftTextField, CraftDataTable } from "../src/components";
+import { CraftButton, CraftTextField, CraftDataTable } from "@craftui/react";
 
 afterEach(cleanup);
 

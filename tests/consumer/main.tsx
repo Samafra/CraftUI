@@ -1,0 +1,19 @@
+import {createRoot} from "react-dom/client";
+import {CraftButton, CraftProvider, CraftDataTable, CraftIcon} from "@craftui/react";
+import type {CraftButtonProps, CraftColumn} from "@craftui/react";
+import {craftTokens} from "@craftui/tokens";
+import {craftLightTheme} from "@craftui/theme";
+import "@craftui/theme/styles.css";
+import "@craftui/react/styles.css";
+
+type Record = {id:string; name:string};
+const cols: CraftColumn<Record>[] = [{id:"name",label:"Nombre",render:r=>r.name}];
+const button: CraftButtonProps = {children:"Aceptar",variant:"primary"};
+if(craftTokens["--craft-color-primary"] !== craftLightTheme["--craft-color-primary"]) throw new Error("Tokens y tema incoherentes");
+createRoot(document.getElementById("root")!).render(
+  <CraftProvider locale="es-ES">
+    <h1>Aplicación independiente</h1>
+    <CraftButton {...button}/><CraftIcon name="check" label="Correcto"/>
+    <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
+  </CraftProvider>
+);

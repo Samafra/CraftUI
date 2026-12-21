@@ -1,0 +1,57 @@
+# Consumir CraftUI (A.2)
+
+Los cuatro paquetes están marcados como privados: pueden empaquetarse localmente, pero no se publican en npm. No es una release estable.
+
+## Desarrollo dentro del repositorio
+
+Desde la raíz, `npm ci` y `npm run dev`. Los workspaces se enlazan automáticamente, los paquetes se compilan en sus directorios `dist/` y el catálogo importa por nombre de paquete. No importar desde `src/` ni `dist/` directamente.
+
+## Tarballs para una aplicación externa
+
+Desde la raíz, ejecuta:
+
+```bash
+npm ci
+npm run build:packages
+npm pack -w @craftui/tokens
+npm pack -w @craftui/theme
+npm pack -w @craftui/icons
+npm pack -w @craftui/react
+```
+
+Se generan cuatro archivos `craftui-*-0.1.0.tgz` en la raíz (no deben confirmarse en Git). Desde una aplicación React 19.2 con TypeScript, instala **juntos** los cuatro archivos, sustituyendo la ruta por la ruta real de CraftUI:
+
+```bash
+npm install /ruta/CraftUI/craftui-tokens-0.1.0.tgz \
+  /ruta/CraftUI/craftui-theme-0.1.0.tgz \
+  /ruta/CraftUI/craftui-icons-0.1.0.tgz \
+  /ruta/CraftUI/craftui-react-0.1.0.tgz
+```
+
+React y React DOM son responsabilidad de la aplicación. La biblioteca no incluye otra copia de React ni requiere instalar Tailwind o compilar sus clases en el consumidor.
+
+```tsx
+import { CraftButton, CraftProvider, CraftIcon } from "@craftui/react";
+import "@craftui/theme/styles.css";
+import "@craftui/react/styles.css";
+
+export function App() {
+  return (
+    <CraftProvider locale="es-ES">
+      <CraftButton onPress={() => alert("Guardado")}>
+        <CraftIcon name="check" size={16}/> Guardar
+      </CraftButton>
+    </CraftProvider>
+  );
+}
+```
+
+Importa ambos CSS una sola vez en la entrada de la aplicación, primero tema y luego componentes. Las variables del tema se aplican al documento; puedes personalizarlas mediante tus propias reglas `:root` posteriores. Los colores y nombres de tokens todavía son provisionales. El provider configura el locale de React Aria; los textos de controles siguen en español hasta la fase de internacionalización completa.
+
+## Comprobar empaquetado sin crear archivos permanentes
+
+`npm run validate` comprueba la instalación real de los cuatro tarballs en un directorio temporal aislado, TypeScript, ESM y build de producción. Utiliza herramientas del repositorio y las dependencias externas del consumidor, no enlaces de workspace. La instalación puede acceder al registro npm; el directorio se elimina al finalizar.
+
+## CraftScript
+
+Las declaraciones `.d.ts`, los exports y la API son la base del futuro consumidor CraftScript. En esta fase solo se ha validado TypeScript y React; no se ha probado aún el compilador CraftScript.
