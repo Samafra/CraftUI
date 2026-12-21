@@ -34,7 +34,7 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
@@ -47,6 +47,10 @@ try {
     assert.match(fields,/<textarea/);
     assert.match(fields,/role="radiogroup"/);
     assert.match(fields,/role="switch"/);
+    const specialized=renderToStaticMarkup(createElement(CraftProvider,{locale:"es-ES"},createElement(CraftCurrencyField,{label:"Importe",currency:"EUR",value:12.5,onChange:()=>{}}),createElement(CraftPasswordField,{label:"Clave",value:"",onChange:()=>{}}),createElement(CraftSearchField,{label:"Buscar",value:"",onChange:()=>{}})));
+    assert.match(specialized,/type="password"/);
+    assert.match(specialized,/type="search"/);
+    assert.match(specialized,/€/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);

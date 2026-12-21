@@ -22,7 +22,7 @@ En un formulario HTML normal, la validación nativa comprueba los requisitos de 
 
 ## CraftTextField y CraftTextArea
 
-Ambos reciben y emiten cadenas de texto. Admiten placeholder, minLength, maxLength y autoComplete. El campo de una línea admite type (text, email, tel, url, password, search), inputMode y pattern; no se han implementado aún los comportamientos específicos de un campo de búsqueda o de contraseña con botón de visibilidad.
+Ambos reciben y emiten cadenas de texto. Admiten placeholder, minLength, maxLength y autoComplete. El campo de una línea admite type (text, email, tel, url, password, search), inputMode y pattern; para comportamientos especializados de búsqueda y contraseña con botón de visibilidad se utilizan los componentes de [D.1](SPECIALIZED-FIELDS.md).
 
 ```tsx
 const [email, setEmail] = useState("");
@@ -54,7 +54,7 @@ const [units, setUnits] = useState<number | null>(2.5);
 - commitBehavior="snap" (predeterminado) ajusta al límite y al paso más próximo al confirmar. "validate" conserva valores fuera del paso/límite y permite mostrar un error.
 - formatOptions permite minimumFractionDigits, maximumFractionDigits y useGrouping. Configura step y precisión de forma coherente.
 - hideSteppers oculta los botones, sin impedir la edición con teclado.
-- El callback y FormData entregan números o su representación no localizada; no se recibe la coma decimal como parte del número. Usa números finitos; los valores no finitos se tratan como entrada vacía. No utiliza unidades monetarias ni aritmética decimal exacta.
+- El callback y FormData entregan números o su representación no localizada; no se recibe la coma decimal como parte del número. Usa números finitos; los valores no finitos se tratan como entrada vacía. Para importes monetarios utiliza CraftCurrencyField; ninguno implementa aritmética decimal exacta.
 
 ## CraftCheckbox y CraftSwitch
 

@@ -92,3 +92,7 @@ Los cinco componentes de acción comparten variantes, tamaños y el contexto pri
 ## Formularios C.3
 
 Los campos de texto, número, radio, checkbox y switch comparten el contrato CraftFieldProps y auxiliares privados de etiqueta, ayuda, error y estados. Las primitivas RAC gestionan interacción, accesibilidad y validación HTML; la API expone valores string, number | null y boolean sin tipos del motor. El texto numérico intermedio queda dentro de React Aria. Los formularios de negocio son responsabilidad del consumidor. Ver [formularios](FORMS.md).
+
+## Campos especializados D.1
+
+CurrencyField y NumberField utilizan una implementación privada común, con Intl y React Aria para la edición y formato numéricos. PasswordField compone TextField y un botón accesorio con estado de visibilidad local. SearchField usa la primitiva homónima de React Aria para Enter, Escape y limpieza conservando foco. No hay conversión de divisas, autenticación, ni peticiones de búsqueda en la biblioteca. Ver [campos especializados](SPECIALIZED-FIELDS.md).

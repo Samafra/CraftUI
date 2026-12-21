@@ -260,3 +260,21 @@
   .craft-radio[data-selected] .craft-choice-mark { color:Highlight; border-color:Highlight; }
   .craft-choice[data-disabled] .craft-choice-mark, .craft-choice[data-disabled] .craft-switch-track { background:Canvas; color:GrayText; border-color:GrayText; }
 }
+
+/* D.1: input accessories use actual buttons and preserve the input's native semantics. */
+.craft-input-action-group { display:flex; position:relative; align-items:stretch; min-inline-size:0; }
+.craft-input-action-group > .craft-control { flex:1 1 0; min-inline-size:0; }
+.craft-input-action-group[data-action="true"] > .craft-control { border-start-end-radius:0; border-end-end-radius:0; }
+.craft-input-action {
+  box-sizing:border-box; display:grid; place-items:center; flex:none; inline-size:var(--craft-control-md);
+  margin-inline-start:-1px; border:1px solid var(--craft-color-line);
+  border-start-end-radius:var(--craft-radius-control); border-end-end-radius:var(--craft-radius-control);
+  background:var(--craft-color-surface); color:var(--craft-color-accent); padding:0; cursor:pointer;
+}
+.craft-input-action[data-hovered]:not([data-disabled]) { background:var(--craft-color-soft); }
+.craft-input-action[data-disabled] { color:var(--craft-color-disabled-ink); background:var(--craft-color-disabled-bg); cursor:not-allowed; }
+.craft-input-action:focus-visible { z-index:1; outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:var(--craft-focus-offset); }
+.craft-field[data-invalid] .craft-input-action { border-color:var(--craft-color-error); }
+.craft-search-icon { position:absolute; inset-inline-start:var(--craft-space-3); inset-block-start:50%; transform:translateY(-50%); color:var(--craft-color-muted); pointer-events:none; }
+.craft-search-input { padding-inline-start:calc(var(--craft-space-3) + 18px + var(--craft-space-2)); }
+.craft-search-input::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }

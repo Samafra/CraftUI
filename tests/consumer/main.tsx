@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
+import {CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -23,6 +23,9 @@ createRoot(document.getElementById("root")!).render(
     <CraftCheckbox label="Aceptar" value={false} onChange={()=>{}}/>
     <CraftRadioGroup label="Canal" options={[{id:"email",label:"Correo"}]} value={null} onChange={()=>{}}/>
     <CraftSwitch label="Avisos" value onChange={()=>{}}/>
+    <CraftCurrencyField label="Importe" currency="EUR" value={19.99} onChange={()=>{}}/>
+    <CraftPasswordField label="Clave" value="" onChange={()=>{}}/>
+    <CraftSearchField label="Buscar" value="" onChange={()=>{}}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );

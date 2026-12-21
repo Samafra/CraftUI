@@ -243,3 +243,43 @@ test("selección por teclado: radio, checkbox y switch, tema oscuro y móvil",as
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("campos especializados: importe localizado y contraseña con visibilidad reversible",async({page})=>{
+  const amount=page.getByRole("textbox",{name:"Importe en euros"});
+  await expect(amount).toHaveValue(new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:true}).format(1234.56));
+  await amount.fill("25,40");
+  await amount.press("Tab");
+  await expect(amount).toHaveValue(new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:true}).format(25.4));
+  await expect(page.getByRole("textbox",{name:"Importe en yenes"})).toHaveJSProperty("readOnly",true);
+  const password=page.getByLabel("Contraseña de ejemplo",{exact:true});
+  await expect(password).toHaveAttribute("type","password");
+  await password.fill("valor-ficticio");
+  await page.getByRole("button",{name:"Mostrar contraseña"}).click();
+  await expect(password).toHaveAttribute("type","text");
+  await expect(password).toHaveValue("valor-ficticio");
+  await page.getByRole("button",{name:"Ocultar contraseña"}).press("Space");
+  await expect(password).toHaveAttribute("type","password");
+  await expect(password).toHaveValue("valor-ficticio");
+});
+
+test("búsqueda de productos con Enter, Escape, botón de limpieza y tema oscuro",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  const search=page.getByRole("searchbox",{name:"Buscar productos"});
+  const results=page.locator(".search-example-results");
+  await expect(results.getByRole("status")).toHaveText("4 coincidencias.");
+  await search.fill("cuaderno");
+  await expect(results.getByRole("status")).toHaveText("1 coincidencia.");
+  await search.press("Enter");
+  await expect(results.getByRole("status")).toHaveText("Búsqueda confirmada. 1 coincidencia.");
+  await search.press("Escape");
+  await expect(search).toHaveValue("");
+  await expect(results.getByRole("status")).toHaveText("4 coincidencias.");
+  await search.fill("zzz");
+  await expect(results.getByRole("status")).toHaveText("0 coincidencias.");
+  await page.getByRole("button",{name:"Limpiar búsqueda"}).click();
+  await expect(search).toHaveValue("");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a C.3 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a D.1 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -76,3 +76,7 @@ Se amplió CraftTextField y se incorporaron TextArea, NumberField, Checkbox, Rad
 - D.4: Slider, FileUpload y composición/validación de formularios complejos.
 
 El alcance podrá subdividirse según la complejidad; no constituye funcionalidad implementada.
+
+## D.1
+
+Se añadieron CurrencyField, PasswordField y SearchField; el campo numérico comparte la implementación interna de la edición localizada. El catálogo ofrece ejemplos de moneda, contraseña y filtrado local. Próxima subfase: D.2, Select ampliado, ComboBox y MultiSelect.

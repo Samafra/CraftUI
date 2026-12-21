@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
   Layers3, Plus, Pencil, Trash2, Search, X, Menu, Settings, Info, TriangleAlert, CircleX,
-  Moon, Sun, Monitor, House, Download, ExternalLink, Filter, RefreshCw } from "lucide-react";
+  Moon, Sun, Monitor, House, Download, ExternalLink, Filter, RefreshCw, Eye, EyeOff } from "lucide-react";
 import {craftIconSizes} from "@craftui/tokens";
 import type {CraftIconSize} from "@craftui/tokens";
 export type {CraftIconSize} from "@craftui/tokens";
@@ -11,7 +11,7 @@ const registry = {
   "chevron-up": ChevronUp, layers: Layers3, add: Plus, edit: Pencil, delete: Trash2,
   search: Search, close: X, menu: Menu, settings: Settings, info: Info, warning: TriangleAlert,
   error: CircleX, moon: Moon, sun: Sun, monitor: Monitor, home: House, download: Download,
-  "external-link": ExternalLink, filter: Filter, refresh: RefreshCw,
+  "external-link": ExternalLink, filter: Filter, refresh: RefreshCw, eye: Eye, "eye-off": EyeOff,
 } as const;
 
 export type CraftIconName = keyof typeof registry;

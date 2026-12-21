@@ -1,4 +1,4 @@
-# Consumir CraftUI (C.3)
+# Consumir CraftUI (D.1)
 
 Los cuatro paquetes están marcados como privados: pueden empaquetarse localmente, pero no se publican en npm. No es una release estable.
 
@@ -53,6 +53,8 @@ Consulta [layout](LAYOUT.md) para utilizar los siete componentes estructurales s
 Consulta también [componentes de acción](ACTIONS.md) para botones, grupos y menús.
 
 Consulta [formularios](FORMS.md) para utilizar los campos controlados con validación y FormData.
+
+Consulta también [campos especializados](SPECIALIZED-FIELDS.md) para importes, contraseñas y búsquedas.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

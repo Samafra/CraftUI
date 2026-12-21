@@ -15,3 +15,6 @@ export * from "./NumberField.js";
 export * from "./Checkbox.js";
 export * from "./RadioGroup.js";
 export * from "./Switch.js";
+export * from "./CurrencyField.js";
+export * from "./PasswordField.js";
+export * from "./SearchField.js";

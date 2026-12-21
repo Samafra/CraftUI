@@ -52,7 +52,7 @@ applyCraftTheme("system"); // también "light" o "dark"
 
 ## Iconografía
 
-`CraftIcon` vive en `@craftui/icons` y se reexporta desde `@craftui/react`. Hay 27 nombres estables en B: navegación, acciones CRUD, estados, calendario, configuración y tema. `craftIconNames` permite enumerarlos. Tamaños nominales: small=16, medium=20, large=24, xlarge=32; se mantienen los valores numéricos de A.2.
+`CraftIcon` vive en `@craftui/icons` y se reexporta desde `@craftui/react`. En B se definieron 27 nombres estables; D.1 añade eye y eye-off (29 en total): navegación, acciones CRUD, estados, calendario, configuración y tema. `craftIconNames` permite enumerarlos. Tamaños nominales: small=16, medium=20, large=24, xlarge=32; se mantienen los valores numéricos de A.2.
 
 ```tsx
 import { CraftIcon, CraftButton } from "@craftui/react";
