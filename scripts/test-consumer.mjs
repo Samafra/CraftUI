@@ -34,7 +34,7 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
@@ -65,6 +65,14 @@ try {
     assert.match(navigation,/href="#inicio"/);
     assert.match(navigation,/aria-current="page"/);
     assert.match(navigation,/role="tablist"/);
+    const links=[{id:"a",label:"Inicio",href:"#inicio"}];
+    const shell=renderToStaticMarkup(createElement(CraftMenu,{label:"Menú",items:links,currentId:"a"}) );
+    assert.match(shell,/<nav/);
+    assert.match(shell,/aria-current="page"/);
+    const sidebar=renderToStaticMarkup(createElement(CraftSidebar,{label:"Lateral",items:links,collapsible:true,defaultCollapsed:true}));
+    assert.match(sidebar,/<aside/);
+    assert.match(sidebar,/aria-expanded="false"/);
+    assert.match(renderToStaticMarkup(createElement(CraftNavigationBar,{label:"Barra",items:links})),/href="#inicio"/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);

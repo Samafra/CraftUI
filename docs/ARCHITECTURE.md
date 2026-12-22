@@ -112,3 +112,7 @@ Slider utiliza las primitivas Slider, SliderTrack, SliderFill y SliderThumb de R
 ## Navegación E.1
 
 CraftLink conserva la semántica de ancla de React Aria y añade protección de contexto para enlaces en nueva pestaña. CraftBreadcrumb compone Breadcrumbs y un landmark nav con separadores decorativos, ancestros enlazables y último elemento no interactivo. CraftTabs utiliza Tabs, TabList, Tab y TabPanel de React Aria; resuelve ids inválidos antes de renderizar, admite selección interna o controlada, activación automática o manual y montaje opcional de paneles inactivos. Se mantiene la independencia del enrutador; la aplicación controla las rutas y contenidos. Ver [navegación](NAVIGATION.md).
+
+## Navegación E.2
+
+CraftMenu y CraftNavigationBar componen CraftLink en listas dentro de landmarks nav. Los grupos del menú usan Button de React Aria como disclosure, no el patrón de menú de acciones: Tab/Shift+Tab recorren los destinos, Enter activa enlaces y Enter/Espacio abren grupos. CraftSidebar reutiliza CraftMenu y gestiona su contracción controlada o interna con aria-expanded/aria-controls. CSS conserva el contenido dentro del ancho disponible y retira contenido oculto de la navegación. No se añade router ni motor de permisos: las rutas, identidades y autorizaciones pertenecen al consumidor. Ver [menús y barras](NAVIGATION-SHELL.md).

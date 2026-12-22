@@ -30,3 +30,4 @@ export * from "./Form.js";
 export * from "./Link.js";
 export * from "./Breadcrumb.js";
 export * from "./Tabs.js";
+export * from "./Navigation.js";

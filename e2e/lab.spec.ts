@@ -513,3 +513,49 @@ test("pestañas verticales manuales y navegación en tema oscuro y móvil",async
   await expect(horizontal.getByRole("tab",{name:"Historial de movimientos"})).toHaveAttribute("aria-selected","true");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("menús sincronizan ruta e historial; grupos y barra lateral operables con teclado",async({page})=>{
+  const section=page.locator("#menus");
+  const bar=section.getByRole("navigation",{name:"Área de trabajo"});
+  const sidebar=section.getByRole("complementary",{name:"Navegación lateral"});
+  const nav=sidebar.getByRole("navigation",{name:"Navegación lateral"});
+  const group=nav.getByRole("button",{name:"Gestión"});
+  await expect(group).toHaveAttribute("aria-expanded","false");
+  await bar.getByRole("link",{name:"Clientes"}).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#nav-clientes$/);
+  await expect(group).toHaveAttribute("aria-expanded","true");
+  await expect(nav.getByRole("link",{name:"Clientes"})).toHaveAttribute("aria-current","page");
+  await nav.getByRole("link",{name:"Informes"}).click();
+  await expect(page).toHaveURL(/#nav-informes$/);
+  await expect(bar.getByRole("link",{name:"Informes"})).toHaveAttribute("aria-current","page");
+  await page.goBack();
+  await expect(bar.getByRole("link",{name:"Clientes"})).toHaveAttribute("aria-current","page");
+  await group.focus();
+  await page.keyboard.press("Space");
+  await expect(nav.getByRole("link",{name:"Clientes"})).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect(nav.getByRole("link",{name:"Clientes"})).toBeVisible();
+  const disabled=nav.getByRole("link",{name:"Administración"});
+  await expect(disabled).toHaveAttribute("aria-disabled","true");
+  const toggle=sidebar.getByRole("button",{name:"Contraer menú"});
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(sidebar.getByRole("navigation")).toHaveCount(0);
+  await expect(sidebar.getByRole("button",{name:"Expandir menú"})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(nav.getByRole("link",{name:"Clientes"})).toHaveAttribute("aria-current","page");
+});
+
+test("menús adaptados a 390 px en tema oscuro",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const section=page.locator("#menus");
+  const bar=section.getByRole("navigation",{name:"Área de trabajo"});
+  await bar.getByRole("link",{name:"Informes"}).click();
+  await expect(section.getByRole("status")).toContainText("Página activa: Informes");
+  const menu=section.getByRole("navigation",{name:"Menú secundario"});
+  await expect(menu.getByRole("link",{name:"Informes"})).toHaveAttribute("aria-current","page");
+  await expect(section.getByRole("complementary")).toHaveCSS("background-color","rgb(32, 49, 46)");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

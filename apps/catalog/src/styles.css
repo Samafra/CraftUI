@@ -76,3 +76,9 @@ h1 { margin:0; font-size:clamp(1.7rem,3vw,2.4rem); line-height:var(--craft-leadi
 .search-example-results { margin-top:var(--craft-space-3); font-size:var(--craft-font-sm); }
 .search-example-results ul { display:flex; flex-wrap:wrap; gap:var(--craft-space-2); list-style:none; padding:0; margin:0; }
 .search-example-results li { background:var(--craft-color-soft); border:1px solid var(--craft-color-divider); border-radius:var(--craft-radius-control); padding:var(--craft-space-2) var(--craft-space-3); }
+
+.nav-shell-example { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:var(--craft-space-4); }
+.nav-shell-pages { min-width:0; display:grid; gap:var(--craft-space-2); }
+.nav-shell-page { padding:var(--craft-space-3); border:1px solid var(--craft-color-divider); border-radius:var(--craft-radius-control); scroll-margin-top:var(--craft-space-4); }
+.nav-shell-page h4 { margin:0; }
+@media (max-width:600px) { .nav-shell-example { grid-template-columns:minmax(0,1fr); } }

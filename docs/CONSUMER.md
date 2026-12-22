@@ -63,6 +63,8 @@ Consulta también [fechas y horas](DATES.md) para fechas ISO, intervalos y tiemp
 Consulta también [formularios complejos](COMPLEX-FORMS.md) para sliders, adjuntos y validación cruzada.
  
 Consulta también [navegación](NAVIGATION.md) para enlaces, rutas y pestañas.
+ 
+Consulta también [menús y barras de navegación](NAVIGATION-SHELL.md) para composición de navegación empresarial.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

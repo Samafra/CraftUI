@@ -106,3 +106,7 @@ La fase E se subdivide por familias para limitar el tamaño de cada cambio; podr
 ## E.1
 
 Link utiliza navegación de ancla real; Breadcrumb representa la jerarquía de ancestros y la página actual; Tabs combina paneles con selección controlada o interna, modos de activación y orientación. El catálogo incluye enlaces entre secciones, una ruta de expediente y pestañas horizontales y verticales. Próxima subfase: E.2, Menu de navegación, Sidebar y NavigationBar.
+
+## E.2
+
+CraftMenu representa enlaces de navegación y grupos desplegables; CraftSidebar incorpora cabecera, pie y contracción opcional; CraftNavigationBar organiza enlaces horizontalmente con salto de línea. La ruta actual pertenece al consumidor y el catálogo la sincroniza con los fragmentos nativos del navegador. La validación local del usuario queda pendiente. Próxima subfase: E.3, Pagination y Stepper.
