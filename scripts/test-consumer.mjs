@@ -34,7 +34,7 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftAlert,CraftBadge,CraftEmptyState,CraftProgress,CraftSkeleton,CraftSpinner,CraftToast,CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftDialog,CraftConfirmDialog,CraftDrawer,CraftPopover,CraftTooltip,CraftAlert,CraftBadge,CraftEmptyState,CraftProgress,CraftSkeleton,CraftSpinner,CraftToast,CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
@@ -87,6 +87,12 @@ try {
     assert.match(renderToStaticMarkup(createElement(CraftSkeleton,{lines:2})),/aria-hidden="true"/);
     assert.match(renderToStaticMarkup(createElement(CraftEmptyState,{title:"Sin datos"})),/Sin datos/);
     assert.match(renderToStaticMarkup(createElement(CraftToast,{items:[{id:"a",title:"Guardado"}],onDismiss:()=>{}})),/Cerrar notificación: Guardado/);
+    const modal={open:false,onOpenChange:()=>{},title:"Detalle"};
+    assert.doesNotMatch(renderToStaticMarkup(createElement(CraftDialog,modal,"Contenido")),/role="dialog"/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(CraftConfirmDialog,{...modal,description:"Confirmar",onConfirm:()=>{}})),/role="alertdialog"/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(CraftDrawer,{...modal,position:"end"},"Contenido")),/role="dialog"/);
+    assert.match(renderToStaticMarkup(createElement(CraftPopover,{label:"Información",title:"Detalle"},"Contenido")),/Información/);
+    assert.match(renderToStaticMarkup(createElement(CraftTooltip,{content:"Información"},createElement(CraftButton,null,"Ayuda"))),/Ayuda/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);

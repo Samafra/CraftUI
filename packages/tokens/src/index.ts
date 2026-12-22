@@ -34,7 +34,7 @@ export const craftFoundationTokens = {
   "--craft-control-lg": "52px",
   "--craft-focus-width": "2px",
   "--craft-focus-offset": "3px",
-  "--craft-z-popover": "20",
+  "--craft-z-popover": "50",
   "--craft-z-modal": "50",
 } as const;
 

@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a E.1 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Las fases A a E están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -118,3 +118,15 @@ CraftPagination presenta rangos de registros, navegación numérica acotada o co
 ## E.4
 
 Alert y Badge representan severidad y estados mediante texto, iconos y tokens propios; Toast gestiona la presentación de una colección controlada con anuncios y cierre manual u opcionalmente temporizado; Spinner, Progress y Skeleton representan la carga; EmptyState compone texto, icono y acciones. Incluye reducción de movimiento, temas y catálogo. Próxima subfase: E.5, Dialog ampliado, ConfirmDialog, Drawer, Popover y Tooltip.
+
+## E.5
+
+Dialog mantiene la API de A.1 y añade tamaño, descripción, pie configurable, confirmación controlada y política de cierre. ConfirmDialog incorpora alertdialog y foco inicial no destructivo; Drawer reutiliza el modal en posición inicial, final o inferior; Popover y Tooltip emplean los activadores y posicionamiento de React Aria. Con E.5 finaliza la implementación de E; la confirmación en el equipo del usuario sigue pendiente.
+
+## F (subdivisión propuesta)
+
+- F.1: DataTable avanzado local (filtros, ordenación, selección y acciones por fila; conservar la API existente).
+- F.2: contratos controlados para datos remotos (paginación, ordenación, filtros, carga, error y vacío, sin acoplar la librería a un servicio).
+- F.3: List y Tree, selección y operaciones de colecciones.
+
+Se propone esta separación para reducir el tamaño y riesgo de los cambios; se concretará el alcance en cada subfase. F.1 es la siguiente.

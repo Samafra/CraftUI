@@ -22,10 +22,10 @@ const variants=cva("craft-button craft-action-icon",{
     size:{small:"craft-action-icon-small",medium:"craft-action-icon-medium",large:"craft-action-icon-large"},
   }
 });
-export function CraftIconButton({icon,label,variant,size,disabled,loading=false,loadingLabel="Procesando…",type="button",onPress,id,className,ref,"aria-describedby":ariaDescribedby}:CraftIconButtonProps) {
+export function CraftIconButton({icon,label,variant,size,disabled,autoFocus,loading=false,loadingLabel="Procesando…",type="button",onPress,id,className,ref,"aria-describedby":ariaDescribedby}:CraftIconButtonProps) {
   const state=useActionDefaults({disabled,variant,size});
   const iconSize={small:16,medium:20,large:24}[state.size];
-  return <Button id={id} ref={ref} type={type} onPress={onPress} isDisabled={state.disabled} isPending={loading}
+  return <Button id={id} ref={ref} type={type} onPress={onPress} isDisabled={state.disabled} autoFocus={autoFocus} isPending={loading}
     aria-label={loading?`${label}: ${loadingLabel}`:label} aria-describedby={ariaDescribedby}
     className={variants({variant:state.variant,size:state.size})+(className?` ${className}`:"")}>
     <CraftIcon name={loading?"refresh":icon} size={iconSize}/>

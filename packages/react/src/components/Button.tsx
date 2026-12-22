@@ -13,6 +13,7 @@ export interface CraftButtonProps {
   variant?: CraftButtonVariant;
   size?: CraftButtonSize;
   disabled?: boolean;
+  autoFocus?: boolean;
   loading?: boolean;
   loadingLabel?: string;
   type?: "button" | "submit" | "reset";
@@ -51,7 +52,7 @@ const buttonStyle = cva(
 const iconSize:Record<CraftButtonSize,number>={small:16,medium:18,large:20};
 
 export function CraftButton({
-  children, variant, size, disabled, loading = false,
+  children, variant, size, disabled, autoFocus, loading = false,
   loadingLabel = "Procesando…", type = "button", onPress, startIcon,endIcon,fullWidth=false,
   id,className,ref,"aria-label":ariaLabel,"aria-labelledby":ariaLabelledby,"aria-describedby":ariaDescribedby,
 }: CraftButtonProps) {
@@ -63,6 +64,7 @@ export function CraftButton({
       aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby}
       className={buttonStyle({ variant:state.variant, size:state.size }) + " craft-button" + (fullWidth?" craft-button-full":"") + (className?` ${className}`:"")}
       isDisabled={state.disabled}
+      autoFocus={autoFocus}
       isPending={loading}
       onPress={onPress}
     >

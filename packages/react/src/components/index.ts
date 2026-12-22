@@ -36,3 +36,4 @@ export * from "./Stepper.js";
 export * from "./Feedback.js";
 export * from "./Loading.js";
 export * from "./Toast.js";
+export * from "./Overlays.js";
