@@ -104,3 +104,7 @@ Select y MultiSelect utilizan la primitiva Select con sus modos tipados; ComboBo
 ## Fechas y horas D.3
 
 DatePicker, DateRangePicker y TimeField comparten los segmentos localizados de React Aria y las propiedades de formulario. DatePicker y DateRangePicker comparten el calendario, gestionado por el motor, y el conversor interno de límites. La frontera pública sigue siendo texto ISO sin zona horaria, objetos de dos extremos o null; no se exponen CalendarDate, Time ni Date. La aplicación controla los valores. Ver [fechas y horas](DATES.md).
+
+## Formularios complejos D.4
+
+Slider utiliza las primitivas Slider, SliderTrack, SliderFill y SliderThumb de React Aria, con entrada de tipo range real y contrato controlado de número o tupla de dos números. FileUpload utiliza un input file nativo, no intenta escribir una selección desde el componente React; así conserva los objetos File reales y la validación del navegador. La selección inválida se rechaza atómicamente. CraftForm compone Form de React Aria con restricciones nativas y reglas síncronas de negocio sobre FormData; presenta los errores cruzados en un resumen enfocable para evitar bloquear inconscientemente la corrección de otro campo. No carga archivos ni almacena secretos/datos de negocio. Ver [formularios complejos](COMPLEX-FORMS.md).

@@ -24,3 +24,6 @@ export * from "./MultiSelect.js";
 export type {CraftCalendarProps} from "./dateParts.js";
 export * from "./DateRangePicker.js";
 export * from "./TimeField.js";
+export * from "./Slider.js";
+export * from "./FileUpload.js";
+export * from "./Form.js";

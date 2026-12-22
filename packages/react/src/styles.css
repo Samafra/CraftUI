@@ -307,3 +307,30 @@
 .craft-calendar-popover { box-sizing:border-box; max-inline-size:calc(100vw - 16px); overflow:auto; }
 .craft-calendar-grid { max-inline-size:100%; table-layout:fixed; }
 .craft-calendar-cell { width:clamp(24px, 8vw, var(--craft-control-sm)); }
+
+/* Slider: generous track target, semantic thumb/fill states, native range inputs in RAC. */
+.craft-slider-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--craft-space-2); }
+.craft-slider-output { font-variant-numeric:tabular-nums; color:var(--craft-color-ink); font-size:var(--craft-font-sm); }
+.craft-slider-inset { padding-inline:var(--craft-space-4); }
+.craft-slider-track { position:relative; height:var(--craft-control-md); cursor:pointer; touch-action:none; }
+.craft-slider-track::before { content:""; position:absolute; inset-inline:0; top:50%; transform:translateY(-50%); height:8px; border-radius:var(--craft-radius-pill); background:var(--craft-color-line); }
+.craft-slider-fill { border-radius:var(--craft-radius-pill); background:var(--craft-color-primary); pointer-events:none; }
+.craft-slider-thumb { top:50%; width:var(--craft-space-8); height:var(--craft-space-8); box-sizing:border-box; border:2px solid var(--craft-color-primary); border-radius:50%; background:var(--craft-color-surface); cursor:grab; }
+.craft-slider-thumb[data-dragging] { cursor:grabbing; background:var(--craft-color-selected); }
+.craft-slider-thumb[data-focus-visible] { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:var(--craft-focus-offset); z-index:1; }
+.craft-slider[data-disabled] .craft-slider-track, .craft-slider-thumb[data-disabled] { cursor:not-allowed; }
+.craft-slider-thumb[data-disabled] { border-color:var(--craft-color-disabled-ink); background:var(--craft-color-disabled-bg); }
+.craft-slider-fill[data-disabled] { background:var(--craft-color-disabled-ink); }
+.craft-slider[data-invalid] .craft-slider-thumb { border-color:var(--craft-color-error); }
+
+/* Native file input: preserve browser file-picker, keyboard, validation and FormData. */
+.craft-file-input { min-inline-size:0; max-inline-size:100%; overflow:hidden; padding:var(--craft-space-1); text-overflow:ellipsis; }
+.craft-file-input::file-selector-button { font:inherit; font-size:var(--craft-font-sm); margin-inline-end:var(--craft-space-2); border:1px solid var(--craft-color-line); background:var(--craft-color-soft); color:var(--craft-color-ink); border-radius:var(--craft-radius-small); padding:var(--craft-space-2); cursor:pointer; }
+.craft-file-input:disabled::file-selector-button { background:var(--craft-color-disabled-bg); color:var(--craft-color-disabled-ink); cursor:not-allowed; }
+.craft-file-list { margin:0; padding:0; list-style:none; display:grid; gap:var(--craft-space-1); }
+.craft-file-item { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--craft-space-2); font-size:var(--craft-font-sm); overflow-wrap:anywhere; padding:var(--craft-space-2); border:1px solid var(--craft-color-divider); border-radius:var(--craft-radius-small); }
+.craft-file-item span:last-child { color:var(--craft-color-muted); }
+.craft-form { min-inline-size:0; display:grid; gap:var(--craft-space-4); }
+.craft-form-summary { grid-column:1/-1; background:var(--craft-color-surface); color:var(--craft-color-error); border:1px solid var(--craft-color-error); border-radius:var(--craft-radius-control); padding:var(--craft-space-3); overflow-wrap:anywhere; }
+.craft-form-summary:focus { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:var(--craft-focus-offset); }
+.craft-form-issues { margin:var(--craft-space-2) 0 0; padding-inline-start:var(--craft-space-5); }

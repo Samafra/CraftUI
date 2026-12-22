@@ -34,7 +34,7 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
@@ -57,6 +57,10 @@ try {
     const dates=renderToStaticMarkup(createElement(CraftProvider,{locale:"es-ES"},createElement(CraftDatePicker,{label:"Fecha",value:"2024-02-29",onChange:()=>{}}),createElement(CraftDateRangePicker,{label:"Periodo",value:{start:"2024-02-29",end:"2024-03-01"},onChange:()=>{}}),createElement(CraftTimeField,{label:"Hora",value:"09:30:00",onChange:()=>{}})));
     assert.match(dates,/2024-02-29/);
     assert.match(dates,/09:30:00/);
+    const complex=renderToStaticMarkup(createElement(CraftForm,{label:"Ficha",onSubmit:()=>{}},createElement(CraftSlider,{label:"Rango",range:true,name:"range",value:[20,80],onChange:()=>{}}),createElement(CraftFileUpload,{label:"Adjuntos",name:"files"})));
+    assert.match(complex,/type="range"/);
+    assert.match(complex,/type="file"/);
+    assert.match(complex,/<form/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);

@@ -4,6 +4,7 @@ import {readThemePreference, updateThemePreference} from "./themePreference";
 import {Foundations} from "./Foundations";
 import {SelectorExamples} from "./SelectorExamples";
 import {DateExamples} from "./DateExamples";
+import {ComplexFormExamples} from "./ComplexFormExamples";
 import {SpecializedFormExamples} from "./SpecializedFormExamples";
 import {FormExamples} from "./FormExamples";
 import {ActionExamples} from "./ActionExamples";
@@ -50,7 +51,7 @@ export function App() {
           <a href="#fundamentos">Fundamentos</a>
           <a href="#layout">Layout</a>
         </nav>
-        <div className="sidebar-footer">Fase D.3 · Catálogo</div>
+        <div className="sidebar-footer">Fase D.4 · Catálogo</div>
       </aside>
 
       <main id="inicio">
@@ -102,6 +103,7 @@ export function App() {
           <SpecializedFormExamples/>
           <SelectorExamples/>
           <DateExamples/>
+          <ComplexFormExamples/>
         </section>
 
         <section id="datos" className="demo-card">

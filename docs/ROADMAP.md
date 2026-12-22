@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a D.3 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a D.4 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -88,3 +88,17 @@ Se amplió Select con propiedades de formulario y limpieza; se incorporaron Comb
 ## D.3
 
 DatePicker ampliado con límites, días no disponibles, validación y FormData; DateRangePicker con extremos inclusivos y TimeField con edición segmentada. Próxima subfase: D.4, Slider, FileUpload y composición/validación de formularios complejos.
+
+## D.4
+
+Slider de uno o dos valores, FileUpload mediante selector de archivos nativo y CraftForm que compone controles, validación nativa, reglas cruzadas y datos de formulario. El catálogo demuestra la preparación de una solicitud con adjuntos ficticia. Con D.4 finaliza la implementación de la fase D; la validación en el equipo del usuario sigue pendiente de confirmación.
+
+## E (subdivisión propuesta)
+
+- E.1: Link, Breadcrumb y Tabs.
+- E.2: Menu de navegación, Sidebar y NavigationBar.
+- E.3: Pagination y Stepper.
+- E.4: Alert, Badge, Toast, Spinner, Progress, Skeleton y EmptyState.
+- E.5: Dialog ampliado, ConfirmDialog, Drawer, Popover y Tooltip.
+
+La fase E se subdivide por familias para limitar el tamaño de cada cambio; podrá ajustarse según la complejidad. Próxima subfase: E.1.

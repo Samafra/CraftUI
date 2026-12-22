@@ -394,3 +394,66 @@ test("calendario oscuro a ancho móvil, Escape y foco restaurado",async({page})=
   await expect(range).toBeFocused();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("formulario complejo: sliders, validación cruzada, archivos reales y reset",async({page})=>{
+  const form=page.getByRole("form",{name:"Solicitud con adjuntos"});
+  const submit=form.getByRole("button",{name:"Preparar solicitud"});
+  const title=form.getByRole("textbox",{name:"Asunto"});
+  const priority=form.getByRole("slider",{name:/^Prioridad de solicitud/});
+  const maximum=form.getByRole("slider",{name:/Máximo/});
+  const input=form.getByLabel("Adjuntos de solicitud");
+  await submit.click();
+  await expect(title).toHaveAttribute("aria-invalid","true");
+  await expect(form.getByRole("status").filter({hasText:"Solicitud preparada"})).toHaveCount(0);
+  await title.fill("Solicitud de prueba");
+  await form.getByRole("checkbox",{name:"Confirmo los datos de solicitud"}).press("Space");
+  await submit.click();
+  await expect(input).toHaveAttribute("aria-invalid","true");
+  await expect(form.getByRole("status").filter({hasText:"Solicitud preparada"})).toHaveCount(0);
+  await input.setInputFiles([{name:"a.txt",mimeType:"text/plain",buffer:Buffer.from("uno")},{name:"b.pdf",mimeType:"application/pdf",buffer:Buffer.from("dos")}]);
+  const files=await input.evaluate(element=>{
+    const data=new FormData((element as HTMLInputElement).form!);
+    return data.getAll("attachments").map(value=>typeof value==="string"?value:{name:value.name,size:value.size,type:value.type});
+  });
+  expect(files).toEqual([{name:"a.txt",size:3,type:"text/plain"},{name:"b.pdf",size:3,type:"application/pdf"}]);
+  await priority.focus();
+  await page.keyboard.press("End");
+  await expect(priority).toHaveValue("100");
+  await submit.click();
+  const summary=form.getByRole("alert");
+  await expect(summary).toContainText("La prioridad no puede superar");
+  await expect(summary).toBeFocused();
+  await maximum.focus();
+  await page.keyboard.press("End");
+  await expect(maximum).toHaveValue("100");
+  await submit.click();
+  await expect(form.getByRole("status").filter({hasText:"Solicitud preparada"})).toContainText("Prioridad 100 · Intervalo 20–100 · Archivos: a.txt, b.pdf");
+  await form.getByRole("button",{name:"Restablecer solicitud"}).click();
+  await expect(title).toHaveValue("");
+  await expect(priority).toHaveValue("40");
+  await expect(maximum).toHaveValue("80");
+  await expect(input).toHaveValue("");
+  await expect(form.getByRole("list",{name:"Archivos seleccionados"})).toHaveCount(0);
+});
+
+test("adjuntos inválidos, limpieza y slider con puntero en oscuro y móvil",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const form=page.getByRole("form",{name:"Solicitud con adjuntos"});
+  const input=form.getByLabel("Adjuntos de solicitud");
+  await input.setInputFiles({name:"no.exe",mimeType:"application/octet-stream",buffer:Buffer.from("no")});
+  await expect(form.getByRole("alert")).toContainText("Tipo de archivo no permitido");
+  await expect(input).toHaveValue("");
+  expect(await input.evaluate(element=>(element as HTMLInputElement).validity.valid)).toBe(false);
+  await form.getByRole("button",{name:"Quitar archivos"}).click();
+  await expect(input).toBeFocused();
+  await expect(form.getByRole("alert")).toHaveCount(0);
+  await input.setInputFiles({name:"ok.txt",mimeType:"text/plain",buffer:Buffer.from("ok")});
+  await expect(form.getByRole("list",{name:"Archivos seleccionados"})).toContainText("ok.txt");
+  const track=form.locator(".craft-slider-track").first();
+  await track.scrollIntoViewIfNeeded();
+  const box=await track.boundingBox();
+  await track.click({position:{x:box!.width*0.7,y:box!.height/2}});
+  await expect(form.getByRole("slider",{name:/^Prioridad de solicitud/})).toHaveValue("70");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
