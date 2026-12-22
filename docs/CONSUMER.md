@@ -1,4 +1,4 @@
-# Consumir CraftUI (D.1)
+# Consumir CraftUI (D.2)
 
 Los cuatro paquetes están marcados como privados: pueden empaquetarse localmente, pero no se publican en npm. No es una release estable.
 
@@ -55,6 +55,8 @@ Consulta también [componentes de acción](ACTIONS.md) para botones, grupos y me
 Consulta [formularios](FORMS.md) para utilizar los campos controlados con validación y FormData.
 
 Consulta también [campos especializados](SPECIALIZED-FIELDS.md) para importes, contraseñas y búsquedas.
+
+Consulta también [selectores avanzados](SELECTORS.md) para selección simple, filtrable y múltiple.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

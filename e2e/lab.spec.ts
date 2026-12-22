@@ -283,3 +283,65 @@ test("búsqueda de productos con Enter, Escape, botón de limpieza y tema oscuro
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("select avanzado, combobox filtrable y multiselect envían identificadores",async({page})=>{
+  const priority=page.getByRole("button",{name:/Prioridad/});
+  await page.getByRole("button",{name:"Guardar selección"}).click();
+  await expect(priority).toBeFocused();
+  await expect(page.getByText("Selección guardada (demostración):",{exact:false})).toHaveCount(0);
+  await priority.click();
+  const list=page.getByRole("listbox");
+  await expect(list.getByRole("option",{name:"En pausa"})).toBeDisabled();
+  await list.getByRole("option",{name:"Urgente"}).click();
+  await expect(priority).toContainText("Urgente");
+  await page.getByRole("button",{name:"Limpiar selección",exact:true}).click();
+  await expect(priority).toContainText("Seleccionar");
+  await expect(priority).toBeFocused();
+  await priority.press("Enter");
+  await list.getByRole("option",{name:"Normal",exact:true}).click();
+
+  const city=page.getByRole("combobox",{name:"Ciudad de entrega"});
+  await city.fill("malaga");
+  await expect(list.getByRole("option",{name:"Málaga"})).toBeVisible();
+  await expect(list.getByRole("option",{name:"Barcelona"})).toHaveCount(0);
+  await city.press("ArrowDown");
+  await city.press("Enter");
+  await expect(city).toHaveValue("Málaga");
+  await city.fill("zzzzz");
+  await expect(page.getByText("No hay coincidencias",{exact:true})).toBeVisible();
+  await city.press("Escape");
+  await expect(city).toHaveValue("Málaga");
+
+  const teams=page.getByRole("button",{name:/Equipos responsables/});
+  await teams.click();
+  await expect(list).toHaveAttribute("aria-multiselectable","true");
+  await expect(list.getByRole("option",{name:"Ventas"})).toHaveAttribute("aria-selected","true");
+  await list.getByRole("option",{name:"Soporte"}).click();
+  await expect(list).toBeVisible();
+  await expect(list.getByRole("option",{name:"Soporte"})).toHaveAttribute("aria-selected","true");
+  await expect(list.getByRole("option",{name:"Auditoría"})).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(teams).toContainText("Soporte");
+  await page.getByRole("button",{name:"Guardar selección"}).click();
+  await expect(page.getByText("Selección guardada (demostración): normal · mal · sales, support")).toBeVisible();
+  await page.getByRole("button",{name:"Limpiar selección múltiple"}).click();
+  await expect(teams).toContainText("Seleccionar opciones");
+  await page.getByRole("button",{name:"Guardar selección"}).click();
+  await expect(teams).toBeFocused();
+});
+test("selectores avanzados mantienen teclado, tema oscuro y ancho móvil",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const teams=page.getByRole("button",{name:/Equipos responsables/});
+  await teams.focus();
+  await page.keyboard.press("ArrowDown");
+  const list=page.getByRole("listbox");
+  await expect(list).toBeVisible();
+  await expect(page.locator(".craft-selector-popover")).toHaveCSS("background-color","rgb(32, 49, 46)");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Space");
+  await expect(list.getByRole("option",{name:"Soporte"})).toHaveAttribute("aria-selected","true");
+  await page.keyboard.press("Escape");
+  await expect(teams).toBeFocused();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a D.1 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a D.2 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -80,3 +80,7 @@ El alcance podrá subdividirse según la complejidad; no constituye funcionalida
 ## D.1
 
 Se añadieron CurrencyField, PasswordField y SearchField; el campo numérico comparte la implementación interna de la edición localizada. El catálogo ofrece ejemplos de moneda, contraseña y filtrado local. Próxima subfase: D.2, Select ampliado, ComboBox y MultiSelect.
+
+## D.2
+
+Se amplió Select con propiedades de formulario y limpieza; se incorporaron ComboBox con filtrado local y MultiSelect con selección múltiple y envío de ids. Próxima subfase: D.3, DatePicker ampliado, DateRangePicker y TimeField.

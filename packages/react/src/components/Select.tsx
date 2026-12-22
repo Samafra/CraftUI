@@ -1,33 +1,25 @@
-import { Button, Label, ListBox, ListBoxItem, Popover, Select, SelectValue } from "react-aria-components";
-import { CraftIcon } from "@craftui/icons";
+import {useRef} from "react";
+import {Select} from "react-aria-components";
+import {FieldLabel,FieldMessages,fieldProps} from "./fieldParts.js";
+import {SelectorOptions,SelectorTrigger} from "./selectParts.js";
+import type {CraftClearableSelectorProps,CraftOption} from "./selectParts.js";
+export type {CraftOption} from "./selectParts.js";
 
-export interface CraftOption { id: string; label: string; disabled?: boolean }
-export interface CraftSelectProps {
-  label: string;
-  options: readonly CraftOption[];
-  value: string | null;
-  onChange: (value: string | null) => void;
-  placeholder?: string;
-  disabled?: boolean;
+export interface CraftSelectProps extends CraftClearableSelectorProps {
+  value:string|null;
+  onChange:(value:string|null)=>void;
 }
 
-export function CraftSelect({ label, options, value, onChange, placeholder = "Seleccionar", disabled }: CraftSelectProps) {
-  return (
-    <Select className="craft-field" selectedKey={value} onSelectionChange={(key) => onChange(key === null ? null : String(key))}
-      isDisabled={disabled} placeholder={placeholder}>
-      <Label className="craft-label">{label}</Label>
-      <Button className="craft-control craft-select-trigger">
-        <SelectValue/><CraftIcon name="chevron-down" size={16}/>
-      </Button>
-      <Popover className="craft-popover">
-        <ListBox className="craft-listbox" items={options}>
-          {(option) => (
-            <ListBoxItem id={option.id} textValue={option.label} isDisabled={option.disabled} className="craft-option">
-              {({isSelected}) => <>{option.label}{isSelected && <CraftIcon name="check" size={16}/>}</>}
-            </ListBoxItem>
-          )}
-        </ListBox>
-      </Popover>
-    </Select>
-  );
+export function CraftSelect(props:CraftSelectProps) {
+  const {label,options,value,onChange,placeholder="Seleccionar",emptyLabel="No hay opciones",disabled,required,
+    description,error,clearable=false,clearLabel="Limpiar selección"}=props;
+  const trigger=useRef<HTMLButtonElement>(null);
+  return <Select<CraftOption> {...fieldProps(props)} value={value}
+    onChange={key=>onChange(key===null?null:String(key))} placeholder={placeholder} allowsEmptyCollection>
+    <FieldLabel label={label} required={required}/>
+    <SelectorTrigger buttonRef={trigger} clearable={clearable} clearLabel={clearLabel}
+      clearDisabled={Boolean(disabled || value===null)} onClear={()=>{onChange(null);trigger.current?.focus();}}/>
+    <SelectorOptions options={options} emptyLabel={emptyLabel}/>
+    <FieldMessages description={description} error={error}/>
+  </Select>;
 }

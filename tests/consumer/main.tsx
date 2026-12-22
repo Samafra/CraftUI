@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
+import {CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -26,6 +26,9 @@ createRoot(document.getElementById("root")!).render(
     <CraftCurrencyField label="Importe" currency="EUR" value={19.99} onChange={()=>{}}/>
     <CraftPasswordField label="Clave" value="" onChange={()=>{}}/>
     <CraftSearchField label="Buscar" value="" onChange={()=>{}}/>
+    <CraftSelect label="Prioridad" options={[{id:"a",label:"Normal"}]} value={null} onChange={()=>{}}/>
+    <CraftComboBox label="Ciudad" options={[{id:"b",label:"Barcelona"}]} value="b" onChange={()=>{}}/>
+    <CraftMultiSelect label="Equipos" options={[{id:"c",label:"Ventas"}]} value={["c"]} onChange={()=>{}}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );

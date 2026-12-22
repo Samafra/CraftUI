@@ -18,3 +18,6 @@ export * from "./Switch.js";
 export * from "./CurrencyField.js";
 export * from "./PasswordField.js";
 export * from "./SearchField.js";
+export type {CraftSelectorProps,CraftClearableSelectorProps} from "./selectParts.js";
+export * from "./ComboBox.js";
+export * from "./MultiSelect.js";

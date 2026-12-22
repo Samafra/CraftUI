@@ -96,3 +96,7 @@ Los campos de texto, número, radio, checkbox y switch comparten el contrato Cra
 ## Campos especializados D.1
 
 CurrencyField y NumberField utilizan una implementación privada común, con Intl y React Aria para la edición y formato numéricos. PasswordField compone TextField y un botón accesorio con estado de visibilidad local. SearchField usa la primitiva homónima de React Aria para Enter, Escape y limpieza conservando foco. No hay conversión de divisas, autenticación, ni peticiones de búsqueda en la biblioteca. Ver [campos especializados](SPECIALIZED-FIELDS.md).
+
+## Selectores D.2
+
+Select y MultiSelect utilizan la primitiva Select con sus modos tipados; ComboBox utiliza la colección de ListBox y el filtrado local de React Aria. Una implementación privada común comparte el listado, opciones y activador con botón de limpieza. Los ids controlados son independientes del texto y el consumidor controla la colección. Se conserva la API de Select de A.1 y se reutiliza el contrato de campos. Ver [selectores](SELECTORS.md).

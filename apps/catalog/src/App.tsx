@@ -2,6 +2,7 @@ import { useState } from "react";
 import {isCraftThemeMode} from "@craftui/theme";
 import {readThemePreference, updateThemePreference} from "./themePreference";
 import {Foundations} from "./Foundations";
+import {SelectorExamples} from "./SelectorExamples";
 import {SpecializedFormExamples} from "./SpecializedFormExamples";
 import {FormExamples} from "./FormExamples";
 import {ActionExamples} from "./ActionExamples";
@@ -48,7 +49,7 @@ export function App() {
           <a href="#fundamentos">Fundamentos</a>
           <a href="#layout">Layout</a>
         </nav>
-        <div className="sidebar-footer">Fase D.1 · Catálogo</div>
+        <div className="sidebar-footer">Fase D.2 · Catálogo</div>
       </aside>
 
       <main id="inicio">
@@ -98,6 +99,7 @@ export function App() {
           </form>
           <FormExamples/>
           <SpecializedFormExamples/>
+          <SelectorExamples/>
         </section>
 
         <section id="datos" className="demo-card">

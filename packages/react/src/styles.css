@@ -278,3 +278,16 @@
 .craft-search-icon { position:absolute; inset-inline-start:var(--craft-space-3); inset-block-start:50%; transform:translateY(-50%); color:var(--craft-color-muted); pointer-events:none; }
 .craft-search-input { padding-inline-start:calc(var(--craft-space-3) + 18px + var(--craft-space-2)); }
 .craft-search-input::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
+
+/* D.2 selection: long labels wrap and options scroll inside the overlay. */
+.craft-select-value { min-inline-size:0; overflow-wrap:anywhere; text-align:start; }
+.craft-select-value[data-placeholder] { color:var(--craft-color-muted); }
+.craft-select-trigger > svg, .craft-option > svg { flex:none; }
+.craft-selector-popover { width:var(--trigger-width); min-width:0; max-width:calc(100vw - 24px); overflow:auto; }
+.craft-selector-listbox { max-block-size: min(320px, 60vh); overflow:auto; }
+.craft-selector-listbox .craft-option { min-block-size:var(--craft-control-sm); box-sizing:border-box; }
+.craft-selector-listbox .craft-option[data-focus-visible] { outline-offset:-2px; }
+.craft-option-text { display:flex; flex-direction:column; min-inline-size:0; overflow-wrap:anywhere; }
+.craft-option-description, .craft-selector-empty { font-size:var(--craft-font-sm); color:var(--craft-color-muted); }
+.craft-selector-empty { padding:var(--craft-space-3); overflow-wrap:anywhere; }
+.craft-option[data-disabled] .craft-option-description { color:var(--craft-color-disabled-ink); }
