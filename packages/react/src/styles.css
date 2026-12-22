@@ -61,7 +61,6 @@
 .craft-calendar-cell { cursor:pointer; display:grid; place-items:center; width:var(--craft-control-sm); height:var(--craft-control-sm); border-radius:var(--craft-radius-small); }
 .craft-calendar-cell[data-selected] { background:var(--craft-color-primary); color:var(--craft-color-on-primary); }
 .craft-calendar-cell[data-unavailable], .craft-calendar-cell[data-outside-month] { color:var(--craft-color-muted); }
-.craft-calendar-cell[data-hovered]:not([data-selected]) { background:var(--craft-color-soft); }
 .craft-overlay { position:fixed; inset:0; display:grid; place-items:center; padding:var(--craft-space-4); background:var(--craft-color-overlay); z-index:var(--craft-z-modal); }
 .craft-modal { width:min(440px,100%); background:var(--craft-color-surface); border-radius:var(--craft-radius-panel); box-shadow:var(--craft-shadow-modal); color:var(--craft-color-ink); }
 .craft-dialog { padding:var(--craft-space-6); outline:none; }
@@ -291,3 +290,20 @@
 .craft-option-description, .craft-selector-empty { font-size:var(--craft-font-sm); color:var(--craft-color-muted); }
 .craft-selector-empty { padding:var(--craft-space-3); overflow-wrap:anywhere; }
 .craft-option[data-disabled] .craft-option-description { color:var(--craft-color-disabled-ink); }
+
+/* Localized segmented dates and time. Range values may wrap on narrow columns. */
+.craft-date-input { flex-wrap:wrap; min-inline-size:0; }
+.craft-date-input.craft-control { justify-content:flex-start; }
+.craft-date-range-values { display:flex; flex-wrap:wrap; align-items:center; gap:var(--craft-space-2); min-inline-size:0; }
+.craft-date-range-values .craft-date-input { flex:none; }
+.craft-date-group .craft-icon-button { flex:none; }
+.craft-date-group .craft-icon-button[data-disabled], .craft-calendar-header .craft-icon-button[data-disabled] {
+  background:transparent; color:var(--craft-color-disabled-ink); cursor:not-allowed;
+}
+.craft-calendar-cell[data-disabled], .craft-calendar-cell[data-unavailable] { cursor:not-allowed; text-decoration:line-through; }
+.craft-calendar-cell[data-disabled]:not([data-selected]), .craft-calendar-cell[data-unavailable]:not([data-selected]) { color:var(--craft-color-muted); }
+.craft-calendar-cell[data-hovered]:not([data-selected]):not([data-disabled]):not([data-unavailable]) { background:var(--craft-color-soft); }
+.craft-segment[data-placeholder] { color:var(--craft-color-muted); }
+.craft-calendar-popover { box-sizing:border-box; max-inline-size:calc(100vw - 16px); overflow:auto; }
+.craft-calendar-grid { max-inline-size:100%; table-layout:fixed; }
+.craft-calendar-cell { width:clamp(24px, 8vw, var(--craft-control-sm)); }

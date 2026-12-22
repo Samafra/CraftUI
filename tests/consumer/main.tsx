@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
+import {CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -29,6 +29,9 @@ createRoot(document.getElementById("root")!).render(
     <CraftSelect label="Prioridad" options={[{id:"a",label:"Normal"}]} value={null} onChange={()=>{}}/>
     <CraftComboBox label="Ciudad" options={[{id:"b",label:"Barcelona"}]} value="b" onChange={()=>{}}/>
     <CraftMultiSelect label="Equipos" options={[{id:"c",label:"Ventas"}]} value={["c"]} onChange={()=>{}}/>
+    <CraftDatePicker label="Fecha" value="2024-02-29" onChange={()=>{}}/>
+    <CraftDateRangePicker label="Periodo" value={{start:"2024-02-29",end:"2024-03-01"}} onChange={()=>{}}/>
+    <CraftTimeField label="Hora" value="09:30:00" onChange={()=>{}}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );

@@ -29,7 +29,7 @@ test("selección accesible, calendario y tabla", async ({page}) => {
   await expect(page.getByRole("listbox")).toBeVisible();
   await page.getByRole("option", {name:"Empresa"}).click();
   await expect(selector).toContainText("Empresa");
-  await page.getByRole("button", {name:"Abrir calendario"}).click();
+  await page.getByRole("button", {name:"Abrir calendario Fecha de alta",exact:true}).click();
   await expect(page.getByRole("grid", {name:/diciembre/i})).toBeVisible();
   await page.getByRole("button", {name:"Mes siguiente"}).click();
   await expect(page.getByRole("grid", {name:/enero/i})).toBeVisible();
@@ -86,7 +86,7 @@ test("tema oscuro persistente, contraste, formulario y overlays", async ({page})
   await page.getByRole("button",{name:/Tipo de cliente/}).click();
   await expect(page.locator(".craft-popover")).toHaveCSS("background-color","rgb(32, 49, 46)");
   await page.getByRole("option",{name:"Empresa"}).click();
-  await page.getByRole("button",{name:"Abrir calendario"}).click();
+  await page.getByRole("button",{name:"Abrir calendario Fecha de alta",exact:true}).click();
   await expect(page.locator(".craft-calendar-popover")).toHaveCSS("background-color","rgb(32, 49, 46)");
   await page.keyboard.press("Escape");
   await page.getByRole("button",{name:"Revisar datos"}).click();
@@ -344,4 +344,53 @@ test("selectores avanzados mantienen teclado, tema oscuro y ancho móvil",async(
   await page.keyboard.press("Escape");
   await expect(teams).toBeFocused();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test("fechas y horas: obligatoriedad, límites, calendario de intervalo y FormData ISO",async({page})=>{
+  const date=page.getByRole("button",{name:"Calendario de entrega Fecha de entrega",exact:true});
+  const save=page.getByRole("button",{name:"Guardar reserva"});
+  await save.click();
+  await expect(page.getByText("Reserva de ejemplo:",{exact:false})).toHaveCount(0);
+  await date.click();
+  const calendar=page.getByRole("grid",{name:/diciembre/i});
+  await expect(calendar).toBeVisible();
+  const holiday=calendar.getByRole("button",{name:/25 de diciembre/i});
+  await expect(holiday).toHaveAttribute("aria-disabled","true");
+  await calendar.getByRole("button",{name:/22 de diciembre/i}).click();
+  await expect(calendar).toHaveCount(0);
+  const range=page.getByRole("button",{name:"Abrir calendario de intervalo Periodo de reserva",exact:true});
+  await range.click();
+  const rangeGrid=page.getByRole("grid",{name:/diciembre/i});
+  await rangeGrid.getByRole("button",{name:/23 de diciembre/i}).click();
+  await page.getByRole("button",{name:"Mes siguiente"}).click();
+  await page.getByRole("grid",{name:/enero/i}).getByRole("button",{name:/\b2 de enero/i}).click();
+  await expect(page.locator(".craft-calendar-popover")).toHaveCount(0);
+  const hour=page.getByRole("spinbutton",{name:"hora, Hora de entrega",exact:true});
+  await hour.focus();
+  await hour.press("End");
+  await save.click();
+  await expect(page.getByText("Reserva de ejemplo:",{exact:false})).toHaveCount(0);
+  await expect(hour).toHaveAttribute("aria-invalid","true");
+  // Use keyboard digits to enter a valid hour after exercising an out-of-range value.
+  await hour.press("1");
+  await hour.press("0");
+  await save.click();
+  await expect(page.getByText("Reserva de ejemplo: 2026-12-22 · 2026-12-23 → 2027-01-02 · 10:30:00")).toBeVisible();
+});
+
+test("calendario oscuro a ancho móvil, Escape y foco restaurado",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const range=page.getByRole("button",{name:"Abrir calendario de intervalo Periodo de reserva",exact:true});
+  await range.click();
+  const popup=page.locator(".craft-calendar-popover");
+  await expect(popup).toBeVisible();
+  await expect(popup).toHaveCSS("background-color","rgb(32, 49, 46)");
+  const rect=await popup.boundingBox();
+  expect(rect!.x).toBeGreaterThanOrEqual(0);
+  expect(rect!.x+rect!.width).toBeLessThanOrEqual(390);
+  await page.keyboard.press("Escape");
+  await expect(popup).toHaveCount(0);
+  await expect(range).toBeFocused();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

@@ -100,3 +100,7 @@ CurrencyField y NumberField utilizan una implementación privada común, con Int
 ## Selectores D.2
 
 Select y MultiSelect utilizan la primitiva Select con sus modos tipados; ComboBox utiliza la colección de ListBox y el filtrado local de React Aria. Una implementación privada común comparte el listado, opciones y activador con botón de limpieza. Los ids controlados son independientes del texto y el consumidor controla la colección. Se conserva la API de Select de A.1 y se reutiliza el contrato de campos. Ver [selectores](SELECTORS.md).
+
+## Fechas y horas D.3
+
+DatePicker, DateRangePicker y TimeField comparten los segmentos localizados de React Aria y las propiedades de formulario. DatePicker y DateRangePicker comparten el calendario, gestionado por el motor, y el conversor interno de límites. La frontera pública sigue siendo texto ISO sin zona horaria, objetos de dos extremos o null; no se exponen CalendarDate, Time ni Date. La aplicación controla los valores. Ver [fechas y horas](DATES.md).
