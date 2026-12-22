@@ -67,6 +67,8 @@ Consulta también [navegación](NAVIGATION.md) para enlaces, rutas y pestañas.
 Consulta también [menús y barras de navegación](NAVIGATION-SHELL.md) para composición de navegación empresarial.
  
 Consulta también [paginación y pasos](PAGINATION-STEPPER.md) para listados y procesos guiados.
+ 
+Consulta también [feedback y estados visuales](FEEDBACK.md) para notificaciones, avisos y estados de carga.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

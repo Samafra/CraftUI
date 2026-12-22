@@ -34,7 +34,7 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftAlert,CraftBadge,CraftEmptyState,CraftProgress,CraftSkeleton,CraftSpinner,CraftToast,CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
@@ -79,6 +79,14 @@ try {
     const stepper=renderToStaticMarkup(createElement(CraftStepper,{label:"Proceso",steps:[{id:"a",label:"Datos"},{id:"b",label:"Confirmar"}],currentId:"b"}));
     assert.match(stepper,/<ol/);
     assert.match(stepper,/aria-current="step"/);
+    const feedback=renderToStaticMarkup(createElement(CraftAlert,{title:"Aviso",tone:"warning",announce:"assertive"}));
+    assert.match(feedback,/role="alert"/);
+    assert.match(renderToStaticMarkup(createElement(CraftBadge,{tone:"success"},"Activo")),/craft-feedback-success/);
+    assert.match(renderToStaticMarkup(createElement(CraftSpinner,{label:"Cargando"})),/role="status"/);
+    assert.match(renderToStaticMarkup(createElement(CraftProgress,{label:"Carga",value:50})),/aria-valuenow="50"/);
+    assert.match(renderToStaticMarkup(createElement(CraftSkeleton,{lines:2})),/aria-hidden="true"/);
+    assert.match(renderToStaticMarkup(createElement(CraftEmptyState,{title:"Sin datos"})),/Sin datos/);
+    assert.match(renderToStaticMarkup(createElement(CraftToast,{items:[{id:"a",title:"Guardado"}],onDismiss:()=>{}})),/Cerrar notificación: Guardado/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);
@@ -88,7 +96,9 @@ try {
   // Styles shipped by the library must not contain resets or selectors on host elements.
   const css = await readFile(join(temp,"node_modules/@craftui/react/dist/styles.css"),"utf8");
   const parsed = postcss.parse(css);
+  parsed.walkAtRules(/keyframes$/,rule=>assert.match(rule.params,/^craft-/));
   parsed.walkRules(rule => {
+    if(rule.parent?.type==="atrule"&&/keyframes$/.test(rule.parent.name)) return;
     for(const selector of rule.selectors) assert.match(selector,/^\.(?:craft-|cu-|hover\\:cu-)/, `Global selector: ${selector}`);
   });
   assert.match(css,/\.cu-bg-primary\{/);

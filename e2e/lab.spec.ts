@@ -603,3 +603,58 @@ test("stepper con error, revisión, finalización y tema oscuro móvil",async({p
   await expect(confirm).toContainText("Completado");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("avisos, estado vacío y notificaciones: cierre con teclado, pausa y expiración",async({page})=>{
+  const section=page.locator("#feedback");
+  await section.getByRole("button",{name:"Cerrar aviso"}).click();
+  await expect(section.getByText("Revisión pendiente",{exact:true})).toHaveCount(0);
+  await section.getByRole("button",{name:"Mostrar aviso de revisión"}).click();
+  await expect(section.getByText("Revisión pendiente",{exact:true})).toBeVisible();
+  await section.getByRole("button",{name:"Crear expediente de ejemplo"}).click();
+  await expect(section.getByText("Expediente creado",{exact:true})).toBeVisible();
+  const trigger=section.getByRole("button",{name:"Mostrar notificación persistente"});
+  await trigger.click();
+  const region=section.getByRole("region",{name:"Notificaciones"});
+  const dismiss=region.getByRole("button",{name:"Cerrar notificación: Cambios guardados"});
+  await expect(region.getByRole("status")).toContainText("Cambios guardados");
+  await page.keyboard.press("Tab");
+  // The next button is the other notification trigger, then the close control.
+  await page.keyboard.press("Tab");
+  await expect(dismiss).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(region).toHaveCount(0);
+  await expect(section.getByRole("button",{name:"Mostrar notificación temporal"})).toBeFocused();
+  await page.clock.install();
+  await section.getByRole("button",{name:"Mostrar notificación temporal"}).click();
+  const item=region.getByRole("listitem");
+  await item.hover();
+  await page.clock.fastForward(6000);
+  await expect(item).toBeVisible();
+  await section.getByRole("heading",{name:"Feedback y estados visuales"}).hover();
+  await page.clock.fastForward(6000);
+  await expect(region).toHaveCount(0);
+});
+
+test("feedback en tema oscuro y móvil; progreso y movimiento reducido",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const section=page.locator("#feedback");
+  await expect(section.getByRole("progressbar",{name:"Sincronización sin duración conocida"}).locator(".craft-progress-fill")).toHaveCSS("animation-name","craft-feedback-progress");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  const progress=section.getByRole("progressbar",{name:"Preparación del expediente"});
+  await expect(progress).toHaveAttribute("aria-valuenow","35");
+  await section.getByRole("button",{name:"Avanzar progreso"}).click();
+  await expect(progress).toHaveAttribute("aria-valuenow","60");
+  const indeterminate=section.getByRole("progressbar",{name:"Sincronización sin duración conocida"});
+  expect(await indeterminate.getAttribute("aria-valuenow")).toBeNull();
+  await expect(indeterminate.locator(".craft-progress-fill")).toHaveCSS("animation-name","none");
+  expect(await indeterminate.locator(".craft-progress-fill").evaluate(fill=>fill.getBoundingClientRect().width/fill.parentElement!.getBoundingClientRect().width)).toBeLessThan(0.5);
+  await expect(section.locator(".craft-spinner-ring")).toHaveCSS("animation-name","none");
+  await expect(section.locator(".craft-skeleton-part").first()).toHaveCSS("animation-name","none");
+  await section.getByRole("button",{name:"Mostrar notificación persistente"}).click();
+  const region=section.getByRole("region",{name:"Notificaciones"});
+  await expect(region).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await region.getByRole("button",{name:"Cerrar notificación: Cambios guardados"}).click();
+  await expect(region).toHaveCount(0);
+});

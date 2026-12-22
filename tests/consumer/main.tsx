@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
+import {CraftAlert,CraftBadge,CraftEmptyState,CraftProgress,CraftSkeleton,CraftSpinner,CraftToast,CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -36,6 +36,7 @@ createRoot(document.getElementById("root")!).render(
     <CraftLink href="#inicio">Inicio</CraftLink><CraftBreadcrumb items={[{id:"a",label:"Inicio",href:"/"},{id:"b",label:"Ficha"}]}/><CraftTabs label="Pestañas" items={[{id:"a",label:"Uno",panel:<p>Contenido</p>}]}/>
     <CraftMenu label="Menú" items={[{id:"a",label:"Inicio",href:"#inicio"}]}/><CraftSidebar label="Lateral" collapsible items={[{id:"g",kind:"group",label:"Grupo",children:[{id:"b",label:"Ficha",href:"#ficha"}]}]}/><CraftNavigationBar label="Barra" currentId="a" items={[{id:"a",label:"Inicio",href:"#inicio"}]}/>
     <CraftPagination totalItems={21} page={2} pageSize={10} onPageChange={()=>{}}/><CraftStepper label="Proceso" steps={[{id:"a",label:"Datos",status:"complete"},{id:"b",label:"Confirmar"}]} currentId="b"/>
+    <CraftAlert title="Aviso" tone="warning"/><CraftBadge tone="success">Activo</CraftBadge><CraftEmptyState title="Sin datos"/><CraftProgress label="Carga" value={50}/><CraftSkeleton lines={2}/><CraftSpinner label="Cargando"/><CraftToast items={[]} onDismiss={()=>{}}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );

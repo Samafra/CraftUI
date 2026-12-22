@@ -114,3 +114,7 @@ CraftMenu representa enlaces de navegación y grupos desplegables; CraftSidebar 
 ## E.3
 
 CraftPagination presenta rangos de registros, navegación numérica acotada o compacta y selección opcional de tamaño. CraftDataTable reutiliza su modo compacto sin cambiar la API de la tabla. CraftStepper representa pasos ordenados con estados de negocio y navegación controlada, limitada a pasos anteriores por defecto o libre si se solicita. El catálogo incluye un listado y un proceso de alta ficticio. Próxima subfase: E.4, Alert, Badge, Toast, Spinner, Progress, Skeleton y EmptyState.
+
+## E.4
+
+Alert y Badge representan severidad y estados mediante texto, iconos y tokens propios; Toast gestiona la presentación de una colección controlada con anuncios y cierre manual u opcionalmente temporizado; Spinner, Progress y Skeleton representan la carga; EmptyState compone texto, icono y acciones. Incluye reducción de movimiento, temas y catálogo. Próxima subfase: E.5, Dialog ampliado, ConfirmDialog, Drawer, Popover y Tooltip.
