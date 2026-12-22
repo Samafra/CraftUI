@@ -108,3 +108,7 @@ DatePicker, DateRangePicker y TimeField comparten los segmentos localizados de R
 ## Formularios complejos D.4
 
 Slider utiliza las primitivas Slider, SliderTrack, SliderFill y SliderThumb de React Aria, con entrada de tipo range real y contrato controlado de número o tupla de dos números. FileUpload utiliza un input file nativo, no intenta escribir una selección desde el componente React; así conserva los objetos File reales y la validación del navegador. La selección inválida se rechaza atómicamente. CraftForm compone Form de React Aria con restricciones nativas y reglas síncronas de negocio sobre FormData; presenta los errores cruzados en un resumen enfocable para evitar bloquear inconscientemente la corrección de otro campo. No carga archivos ni almacena secretos/datos de negocio. Ver [formularios complejos](COMPLEX-FORMS.md).
+
+## Navegación E.1
+
+CraftLink conserva la semántica de ancla de React Aria y añade protección de contexto para enlaces en nueva pestaña. CraftBreadcrumb compone Breadcrumbs y un landmark nav con separadores decorativos, ancestros enlazables y último elemento no interactivo. CraftTabs utiliza Tabs, TabList, Tab y TabPanel de React Aria; resuelve ids inválidos antes de renderizar, admite selección interna o controlada, activación automática o manual y montaje opcional de paneles inactivos. Se mantiene la independencia del enrutador; la aplicación controla las rutas y contenidos. Ver [navegación](NAVIGATION.md).

@@ -34,7 +34,7 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
@@ -61,6 +61,10 @@ try {
     assert.match(complex,/type="range"/);
     assert.match(complex,/type="file"/);
     assert.match(complex,/<form/);
+    const navigation=renderToStaticMarkup(createElement(CraftProvider,null,createElement(CraftLink,{href:"#inicio"},"Inicio"),createElement(CraftBreadcrumb,{items:[{id:"a",label:"Inicio",href:"/"},{id:"b",label:"Ficha"}]}),createElement(CraftTabs,{label:"Pestañas",items:[{id:"a",label:"Uno",panel:"Contenido"}]})));
+    assert.match(navigation,/href="#inicio"/);
+    assert.match(navigation,/aria-current="page"/);
+    assert.match(navigation,/role="tablist"/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);

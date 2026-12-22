@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
+import {CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -33,6 +33,7 @@ createRoot(document.getElementById("root")!).render(
     <CraftDateRangePicker label="Periodo" value={{start:"2024-02-29",end:"2024-03-01"}} onChange={()=>{}}/>
     <CraftTimeField label="Hora" value="09:30:00" onChange={()=>{}}/>
     <CraftForm label="Ficha" onSubmit={()=>{}}><CraftSlider label="Rango" range value={[20,80]} onChange={()=>{}}/><CraftFileUpload label="Adjuntos" name="files"/></CraftForm>
+    <CraftLink href="#inicio">Inicio</CraftLink><CraftBreadcrumb items={[{id:"a",label:"Inicio",href:"/"},{id:"b",label:"Ficha"}]}/><CraftTabs label="Pestañas" items={[{id:"a",label:"Uno",panel:<p>Contenido</p>}]}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );

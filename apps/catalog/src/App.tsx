@@ -2,6 +2,7 @@ import { useState } from "react";
 import {isCraftThemeMode} from "@craftui/theme";
 import {readThemePreference, updateThemePreference} from "./themePreference";
 import {Foundations} from "./Foundations";
+import {NavigationExamples} from "./NavigationExamples";
 import {SelectorExamples} from "./SelectorExamples";
 import {DateExamples} from "./DateExamples";
 import {ComplexFormExamples} from "./ComplexFormExamples";
@@ -48,10 +49,11 @@ export function App() {
           <a href="#acciones">Acciones</a>
           <a href="#formularios">Formularios</a>
           <a href="#datos">Datos</a>
+          <a href="#navegacion">Navegación</a>
           <a href="#fundamentos">Fundamentos</a>
           <a href="#layout">Layout</a>
         </nav>
-        <div className="sidebar-footer">Fase D.4 · Catálogo</div>
+        <div className="sidebar-footer">Fase E.1 · Catálogo</div>
       </aside>
 
       <main id="inicio">
@@ -111,6 +113,7 @@ export function App() {
           <CraftDataTable label="Clientes" rows={customers} columns={columns} selectedId={selectedId} onSelectionChange={setSelectedId}/>
           <p className="selection" aria-live="polite">{selectedId ? "Seleccionado: " + customers.find(c => c.id === selectedId)?.name : "Ningún cliente seleccionado"}</p>
         </section>
+        <NavigationExamples/>
         <LayoutExamples/>
         <Foundations/>
       </main>

@@ -1,4 +1,4 @@
-# Consumir CraftUI (D.4)
+# Consumir CraftUI (E.1)
 
 Los cuatro paquetes están marcados como privados: pueden empaquetarse localmente, pero no se publican en npm. No es una release estable.
 
@@ -61,6 +61,8 @@ Consulta también [selectores avanzados](SELECTORS.md) para selección simple, f
 Consulta también [fechas y horas](DATES.md) para fechas ISO, intervalos y tiempos locales.
  
 Consulta también [formularios complejos](COMPLEX-FORMS.md) para sliders, adjuntos y validación cruzada.
+ 
+Consulta también [navegación](NAVIGATION.md) para enlaces, rutas y pestañas.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

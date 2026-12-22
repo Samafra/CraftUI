@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Los componentes posteriores a D.4 son objetivos, no funcionalidad implementada.
+El alcance funcional se planifica por incrementos. Los componentes posteriores a E.1 son objetivos, no funcionalidad implementada.
 
 ## Catálogo
 
@@ -102,3 +102,7 @@ Slider de uno o dos valores, FileUpload mediante selector de archivos nativo y C
 - E.5: Dialog ampliado, ConfirmDialog, Drawer, Popover y Tooltip.
 
 La fase E se subdivide por familias para limitar el tamaño de cada cambio; podrá ajustarse según la complejidad. Próxima subfase: E.1.
+
+## E.1
+
+Link utiliza navegación de ancla real; Breadcrumb representa la jerarquía de ancestros y la página actual; Tabs combina paneles con selección controlada o interna, modos de activación y orientación. El catálogo incluye enlaces entre secciones, una ruta de expediente y pestañas horizontales y verticales. Próxima subfase: E.2, Menu de navegación, Sidebar y NavigationBar.

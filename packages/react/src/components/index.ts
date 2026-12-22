@@ -27,3 +27,6 @@ export * from "./TimeField.js";
 export * from "./Slider.js";
 export * from "./FileUpload.js";
 export * from "./Form.js";
+export * from "./Link.js";
+export * from "./Breadcrumb.js";
+export * from "./Tabs.js";
