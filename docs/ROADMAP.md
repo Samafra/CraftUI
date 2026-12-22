@@ -110,3 +110,7 @@ Link utiliza navegación de ancla real; Breadcrumb representa la jerarquía de a
 ## E.2
 
 CraftMenu representa enlaces de navegación y grupos desplegables; CraftSidebar incorpora cabecera, pie y contracción opcional; CraftNavigationBar organiza enlaces horizontalmente con salto de línea. La ruta actual pertenece al consumidor y el catálogo la sincroniza con los fragmentos nativos del navegador. La validación local del usuario queda pendiente. Próxima subfase: E.3, Pagination y Stepper.
+
+## E.3
+
+CraftPagination presenta rangos de registros, navegación numérica acotada o compacta y selección opcional de tamaño. CraftDataTable reutiliza su modo compacto sin cambiar la API de la tabla. CraftStepper representa pasos ordenados con estados de negocio y navegación controlada, limitada a pasos anteriores por defecto o libre si se solicita. El catálogo incluye un listado y un proceso de alta ficticio. Próxima subfase: E.4, Alert, Badge, Toast, Spinner, Progress, Skeleton y EmptyState.

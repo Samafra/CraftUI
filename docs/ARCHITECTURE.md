@@ -116,3 +116,7 @@ CraftLink conserva la semántica de ancla de React Aria y añade protección de 
 ## Navegación E.2
 
 CraftMenu y CraftNavigationBar componen CraftLink en listas dentro de landmarks nav. Los grupos del menú usan Button de React Aria como disclosure, no el patrón de menú de acciones: Tab/Shift+Tab recorren los destinos, Enter activa enlaces y Enter/Espacio abren grupos. CraftSidebar reutiliza CraftMenu y gestiona su contracción controlada o interna con aria-expanded/aria-controls. CSS conserva el contenido dentro del ancho disponible y retira contenido oculto de la navegación. No se añade router ni motor de permisos: las rutas, identidades y autorizaciones pertenecen al consumidor. Ver [menús y barras](NAVIGATION-SHELL.md).
+
+## Paginación y pasos E.3
+
+CraftPagination deriva un rango desde totalItems, page (base uno) y pageSize, normaliza valores y acota la ventana numérica independientemente del número de páginas. No solicita datos ni emite cambios de corrección durante el renderizado. Los botones utilizan React Aria; el selector de tamaño es un select HTML nativo. CraftDataTable comparte el cálculo de página y reutiliza el componente compacto, manteniendo su API. CraftStepper utiliza una lista ordenada con aria-current="step", botones de React Aria en modo interactivo, y estados explícitos del consumidor. El consumidor decide las transiciones de negocio, registra errores y renderiza los formularios/paneles, sin acoplar la librería a un router, servicios ni reglas de validación concretas. Ver [paginación y pasos](PAGINATION-STEPPER.md).

@@ -1,5 +1,5 @@
 import {createRoot} from "react-dom/client";
-import {CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
+import {CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
 import type {CraftButtonProps, CraftColumn} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
@@ -35,6 +35,7 @@ createRoot(document.getElementById("root")!).render(
     <CraftForm label="Ficha" onSubmit={()=>{}}><CraftSlider label="Rango" range value={[20,80]} onChange={()=>{}}/><CraftFileUpload label="Adjuntos" name="files"/></CraftForm>
     <CraftLink href="#inicio">Inicio</CraftLink><CraftBreadcrumb items={[{id:"a",label:"Inicio",href:"/"},{id:"b",label:"Ficha"}]}/><CraftTabs label="Pestañas" items={[{id:"a",label:"Uno",panel:<p>Contenido</p>}]}/>
     <CraftMenu label="Menú" items={[{id:"a",label:"Inicio",href:"#inicio"}]}/><CraftSidebar label="Lateral" collapsible items={[{id:"g",kind:"group",label:"Grupo",children:[{id:"b",label:"Ficha",href:"#ficha"}]}]}/><CraftNavigationBar label="Barra" currentId="a" items={[{id:"a",label:"Inicio",href:"#inicio"}]}/>
+    <CraftPagination totalItems={21} page={2} pageSize={10} onPageChange={()=>{}}/><CraftStepper label="Proceso" steps={[{id:"a",label:"Datos",status:"complete"},{id:"b",label:"Confirmar"}]} currentId="b"/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );

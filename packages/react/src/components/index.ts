@@ -31,3 +31,5 @@ export * from "./Link.js";
 export * from "./Breadcrumb.js";
 export * from "./Tabs.js";
 export * from "./Navigation.js";
+export * from "./Pagination.js";
+export * from "./Stepper.js";

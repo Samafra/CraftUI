@@ -38,7 +38,7 @@ test("selección accesible, calendario y tabla", async ({page}) => {
 
   const table = page.getByRole("grid", {name:"Clientes"}).or(page.getByRole("table", {name:"Clientes"}));
   await expect(table).toBeVisible();
-  await page.getByRole("button", {name:"Siguiente"}).click();
+  await page.getByRole("navigation",{name:"Paginación de Clientes"}).getByRole("button",{name:"Siguiente",exact:true}).click();
   await expect(table.getByText("David Ruiz")).toBeVisible();
   await page.getByRole("columnheader", {name:/Cliente/}).click();
   await expect(table.getByText("Ana García")).toBeVisible();
@@ -557,5 +557,49 @@ test("menús adaptados a 390 px en tema oscuro",async({page})=>{
   const menu=section.getByRole("navigation",{name:"Menú secundario"});
   await expect(menu.getByRole("link",{name:"Informes"})).toHaveAttribute("aria-current","page");
   await expect(section.getByRole("complementary")).toHaveCSS("background-color","rgb(32, 49, 46)");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test("paginación numérica, salto por teclado y tamaño de página controlado",async({page})=>{
+  const section=page.locator("#paginacion-pasos");
+  const nav=section.getByRole("navigation",{name:"Paginación de expedientes"});
+  const last=nav.getByRole("button",{name:"Página 25",exact:true});
+  await last.focus();
+  await page.keyboard.press("Enter");
+  await expect(last).toHaveAttribute("aria-current","page");
+  await expect(section.getByText("Expediente 123",{exact:true})).toBeVisible();
+  await expect(nav.getByText("121–123 de 123 registros")).toBeVisible();
+  await expect(nav.getByRole("button",{name:"Siguiente listado"})).toBeDisabled();
+  await nav.getByRole("combobox",{name:"Registros por página"}).selectOption("10");
+  await expect(nav.getByRole("button",{name:"Página 1",exact:true})).toHaveAttribute("aria-current","page");
+  await expect(nav.getByText("1–10 de 123 registros")).toBeVisible();
+  await nav.getByRole("button",{name:"Siguiente listado"}).click();
+  await expect(nav.getByText("11–20 de 123 registros")).toBeVisible();
+});
+test("stepper con error, revisión, finalización y tema oscuro móvil",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const section=page.locator("#paginacion-pasos");
+  const steps=section.getByRole("list",{name:"Pasos del alta"});
+  const data=steps.getByRole("button",{name:/Datos/});
+  const review=steps.getByRole("button",{name:/Revisión/});
+  const confirm=steps.getByRole("button",{name:/Confirmación/});
+  await expect(data).toHaveAttribute("aria-current","step");
+  await expect(review).toBeDisabled();
+  await section.getByRole("button",{name:"Simular error"}).click();
+  await expect(data).toContainText("Actual · Error");
+  await expect(section.getByRole("button",{name:"Paso siguiente"})).toBeDisabled();
+  await section.getByRole("button",{name:"Corregir datos"}).click();
+  await section.getByRole("button",{name:"Paso siguiente"}).click();
+  await expect(review).toHaveAttribute("aria-current","step");
+  await data.focus();
+  await page.keyboard.press("Enter");
+  await expect(data).toHaveAttribute("aria-current","step");
+  await section.getByRole("button",{name:"Paso siguiente"}).click();
+  await section.getByRole("button",{name:"Paso siguiente"}).click();
+  await expect(confirm).toHaveAttribute("aria-current","step");
+  await section.getByRole("button",{name:"Finalizar alta"}).click();
+  await expect(section.getByRole("status")).toContainText("Solicitud finalizada.");
+  await expect(confirm).toContainText("Completado");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

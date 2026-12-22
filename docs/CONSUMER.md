@@ -65,6 +65,8 @@ Consulta también [formularios complejos](COMPLEX-FORMS.md) para sliders, adjunt
 Consulta también [navegación](NAVIGATION.md) para enlaces, rutas y pestañas.
  
 Consulta también [menús y barras de navegación](NAVIGATION-SHELL.md) para composición de navegación empresarial.
+ 
+Consulta también [paginación y pasos](PAGINATION-STEPPER.md) para listados y procesos guiados.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 
