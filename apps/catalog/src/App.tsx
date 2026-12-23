@@ -7,6 +7,7 @@ import {NavigationShellExamples} from "./NavigationShellExamples";
 import {PaginationStepperExamples} from "./PaginationStepperExamples";
 import {FeedbackExamples} from "./FeedbackExamples";
 import {OverlayExamples} from "./OverlayExamples";
+import {DataTableExamples} from "./DataTableExamples";
 import {SelectorExamples} from "./SelectorExamples";
 import {DateExamples} from "./DateExamples";
 import {ComplexFormExamples} from "./ComplexFormExamples";
@@ -53,6 +54,7 @@ export function App() {
           <a href="#acciones">Acciones</a>
           <a href="#formularios">Formularios</a>
           <a href="#datos">Datos</a>
+          <a href="#tabla-avanzada">Tabla avanzada</a>
           <a href="#navegacion">Navegación</a>
           <a href="#menus">Menús y barras</a>
           <a href="#paginacion-pasos">Paginación y pasos</a>
@@ -61,7 +63,7 @@ export function App() {
           <a href="#fundamentos">Fundamentos</a>
           <a href="#layout">Layout</a>
         </nav>
-        <div className="sidebar-footer">Fase E.5 · Catálogo</div>
+        <div className="sidebar-footer">Fase F.1 · Catálogo</div>
       </aside>
 
       <main id="inicio">
@@ -126,6 +128,7 @@ export function App() {
         <PaginationStepperExamples/>
         <FeedbackExamples/>
         <OverlayExamples/>
+        <DataTableExamples/>
         <LayoutExamples/>
         <Foundations/>
       </main>

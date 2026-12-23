@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a E están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a E y la subfase F.1 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -129,4 +129,8 @@ Dialog mantiene la API de A.1 y añade tamaño, descripción, pie configurable, 
 - F.2: contratos controlados para datos remotos (paginación, ordenación, filtros, carga, error y vacío, sin acoplar la librería a un servicio).
 - F.3: List y Tree, selección y operaciones de colecciones.
 
-Se propone esta separación para reducir el tamaño y riesgo de los cambios; se concretará el alcance en cada subfase. F.1 es la siguiente.
+Esta separación reduce el tamaño y riesgo de los cambios; se concretará el alcance en cada subfase.
+
+## F.1
+
+CraftDataTable conserva la API de selección simple y paginación compacta; añade búsqueda por texto explícito, filtros combinables, ordenación interna o controlada, selección múltiple que se conserva entre páginas y filtros, exclusión de filas no seleccionables, acciones por fila y paginación numérica opcional. El catálogo demuestra edición y eliminación de expedientes ficticios con confirmación. Próxima subfase: F.2, contratos controlados para datos remotos.

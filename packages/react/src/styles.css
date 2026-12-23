@@ -509,3 +509,13 @@
   .craft-dialog { padding:var(--craft-space-4); }
   .craft-modal.craft-drawer:not([data-position="bottom"]) { width:min(100%,440px); }
 }
+
+/* F.1: local collection controls and page-local selection. */
+.craft-table-filters { display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--craft-space-3); padding-block-end:var(--craft-space-3); }
+.craft-table-filters > .craft-field { flex:1 1 200px; min-inline-size:0; max-inline-size:100%; }
+.craft-table-selection { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--craft-space-2); padding:var(--craft-space-2); background:var(--craft-color-soft); border-block-end:1px solid var(--craft-color-divider); font-size:var(--craft-font-sm); }
+.craft-table-utility { inline-size:1%; white-space:nowrap; text-align:center; }
+.craft-table-check { display:inline-flex; min-block-size:var(--craft-control-sm); align-items:center; justify-content:center; cursor:pointer; padding:var(--craft-space-1); }
+.craft-table-check[data-disabled] { cursor:not-allowed; }
+.craft-cell[data-focus-visible] { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:-2px; }
+.craft-table [data-empty] .craft-cell { text-align:center; }

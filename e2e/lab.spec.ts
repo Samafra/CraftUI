@@ -751,3 +751,65 @@ test("popover anclado, cierre y tooltip por foco y puntero",async({page})=>{
   await help.hover();
   await expect(tooltip).toBeVisible();
 });
+
+test("tabla avanzada filtra, ordena y pagina la colección local",async({page})=>{
+  const section=page.locator("#tabla-avanzada");
+  const table=section.getByRole("grid",{name:"Expedientes avanzados"});
+  const pagination=section.getByRole("navigation",{name:"Paginación de Expedientes avanzados"});
+  await pagination.getByRole("button",{name:"Página 2",exact:true}).click();
+  await expect(table.getByText("Daniel López")).toBeVisible();
+  const search=section.getByRole("searchbox",{name:"Buscar expedientes"});
+  await search.fill("ALVARO RUIZ");
+  await expect(table.getByText("Álvaro Ruiz")).toBeVisible();
+  await expect(pagination.getByText("1–1 de 1 registros")).toBeVisible();
+  await search.fill("");
+  const filter=section.getByRole("button",{name:"Todos Situación del expediente",exact:true});
+  await filter.click();
+  await page.getByRole("option",{name:"Cerrado",exact:true}).click();
+  await expect(pagination.getByText("1–3 de 3 registros")).toBeVisible();
+  await expect(table.getByText("Beatriz Martín")).toBeVisible();
+  await expect(table.getByText("Álvaro Ruiz")).toHaveCount(0);
+  await table.getByRole("columnheader",{name:"Importe"}).click();
+  await expect(table.getByRole("row").nth(1)).toContainText("Elena García");
+  await pagination.getByRole("combobox",{name:"Registros por página"}).selectOption("5");
+  await expect(pagination.getByRole("button",{name:"Página 1",exact:true})).toHaveAttribute("aria-current","page");
+  await search.fill("No existe");
+  await expect(table.getByText("No hay registros que coincidan con los filtros.")).toBeVisible();
+  await expect(pagination.getByRole("button",{name:"Siguiente",exact:true})).toBeDisabled();
+});
+
+test("selección por página, acciones de fila y tabla avanzada móvil en oscuro",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const section=page.locator("#tabla-avanzada");
+  const table=section.getByRole("grid",{name:"Expedientes avanzados"});
+  const pagination=section.getByRole("navigation",{name:"Paginación de Expedientes avanzados"});
+  const header=table.getByRole("checkbox",{name:"Seleccionar página"});
+  await expect(table.getByRole("checkbox",{name:/^Seleccionar EX-002/})).toBeDisabled();
+  await header.focus();
+  // La entrada inicial al grid activa su gestor de foco; después se enfoca la casilla.
+  await header.press("Space");
+  await expect(section.getByText("2 seleccionados")).toBeVisible();
+  await pagination.getByRole("button",{name:"Página 2",exact:true}).click();
+  await table.getByRole("checkbox",{name:/^Seleccionar EX-004/}).press("Space");
+  await expect(section.getByText("3 seleccionados")).toBeVisible();
+  const menu=table.getByRole("button",{name:"Acciones de EX-004"});
+  await menu.click();
+  await page.getByRole("menuitem",{name:"Editar titular"}).click();
+  const dialog=page.getByRole("dialog",{name:"Editar titular"});
+  await dialog.getByRole("textbox",{name:"Titular editado"}).fill("Titular actualizado");
+  await dialog.getByRole("button",{name:"Guardar titular"}).click();
+  await expect(table.getByText("Titular actualizado",{exact:true})).toBeVisible();
+  await expect(section.getByText("3 seleccionados")).toBeVisible();
+  await menu.click();
+  await page.getByRole("menuitem",{name:"Eliminar registro"}).click();
+  const confirm=page.getByRole("alertdialog",{name:"Eliminar registro"});
+  await confirm.getByRole("button",{name:"Eliminar registro",exact:true}).click();
+  await expect(table.getByText("Titular actualizado",{exact:true})).toHaveCount(0);
+  await expect(section.getByText("2 seleccionados")).toBeVisible();
+  await pagination.getByRole("button",{name:"Página 1",exact:true}).click();
+  await expect(table.getByRole("checkbox",{name:/^Seleccionar EX-001/})).toBeChecked();
+  await section.getByRole("button",{name:"Limpiar selección de tabla"}).click();
+  await expect(section.getByText("0 seleccionados")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

@@ -71,6 +71,8 @@ Consulta también [paginación y pasos](PAGINATION-STEPPER.md) para listados y p
 Consulta también [feedback y estados visuales](FEEDBACK.md) para notificaciones, avisos y estados de carga.
  
 Consulta también [diálogos y paneles superpuestos](OVERLAYS.md) para confirmaciones, paneles, popover y ayuda contextual.
+ 
+Consulta también [tabla avanzada de datos](DATA-TABLE.md) para búsqueda, filtros, selección, ordenación y acciones por registro.
 
 ## Comprobar empaquetado sin crear archivos permanentes
 

@@ -1,7 +1,7 @@
 body { margin:0; background:var(--craft-color-page); font-family:var(--craft-font-family); color:var(--craft-color-ink); color-scheme:var(--craft-color-scheme); line-height:var(--craft-leading-body); }
 * { box-sizing:border-box; }
 .lab { min-height:100vh; display:grid; grid-template-columns:230px minmax(0,1fr); }
-.sidebar { position:sticky; top:0; height:100vh; padding:var(--craft-space-8) var(--craft-space-5); background:var(--craft-color-sidebar); color:var(--craft-color-sidebar-ink); display:flex; flex-direction:column; }
+.sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; padding:var(--craft-space-8) var(--craft-space-5); background:var(--craft-color-sidebar); color:var(--craft-color-sidebar-ink); display:flex; flex-direction:column; }
 .brand { display:flex; align-items:center; gap:var(--craft-space-3); font-size:var(--craft-font-xl); color:var(--craft-color-sidebar-ink); font-weight:var(--craft-weight-bold); text-decoration:none; }
 .sidebar-subtitle { color:var(--craft-color-sidebar-muted); font-size:var(--craft-font-xs); margin:var(--craft-space-2) 0 var(--craft-space-10); }
 .sidebar nav { display:flex; flex-direction:column; gap:var(--craft-space-2); }

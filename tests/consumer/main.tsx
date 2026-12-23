@@ -38,6 +38,7 @@ createRoot(document.getElementById("root")!).render(
     <CraftPagination totalItems={21} page={2} pageSize={10} onPageChange={()=>{}}/><CraftStepper label="Proceso" steps={[{id:"a",label:"Datos",status:"complete"},{id:"b",label:"Confirmar"}]} currentId="b"/>
     <CraftAlert title="Aviso" tone="warning"/><CraftBadge tone="success">Activo</CraftBadge><CraftEmptyState title="Sin datos"/><CraftProgress label="Carga" value={50}/><CraftSkeleton lines={2}/><CraftSpinner label="Cargando"/><CraftToast items={[]} onDismiss={()=>{}}/>
     <CraftDialog open={false} onOpenChange={()=>{}} title="Detalle">Contenido</CraftDialog><CraftConfirmDialog open={false} onOpenChange={()=>{}} title="Eliminar" description="Confirmación" onConfirm={()=>{}}/><CraftDrawer open={false} onOpenChange={()=>{}} title="Panel">Contenido</CraftDrawer><CraftPopover label="Información" title="Detalle">Contenido</CraftPopover><CraftTooltip content="Ayuda"><CraftButton>Ayuda</CraftButton></CraftTooltip>
+    <CraftDataTable label="Avanzada" rows={[{id:"a",name:"Ana"}]} columns={[{id:"name",label:"Nombre",render:r=>r.name,searchText:r=>r.name}]} searchable selectionMode="multiple" selectedIds={["a"]} onSelectedIdsChange={()=>{}} rowActions={()=>[{id:"edit",label:"Editar"}]} onRowAction={()=>{}} filters={[{id:"name",label:"Nombre",options:[{id:"ana",label:"Ana"}],matches:(r,id)=>r.name.toLowerCase()===id}]}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );
