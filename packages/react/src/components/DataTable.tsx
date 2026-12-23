@@ -15,6 +15,8 @@ export interface CraftColumn<T> {
   label:string;
   render:(row:T)=>ReactNode;
   compare?:(left:T,right:T)=>number;
+  /** Remote sorting capability, independent of any local comparator. */
+  sortable?:boolean;
   /** Explicit searchable text; JSX is never converted to text implicitly. */
   searchText?:(row:T)=>string|number|null|undefined;
 }
@@ -22,17 +24,42 @@ export interface CraftTableSort {
   columnId:string;
   direction:"ascending"|"descending";
 }
-export interface CraftTableFilter<T> {
+export interface CraftTableFilterDefinition {
   id:string;
   label:string;
   options:readonly {id:string;label:string}[];
+}
+export interface CraftTableFilter<T> extends CraftTableFilterDefinition {
   matches:(row:T,optionId:string)=>boolean;
 }
 export type CraftTableFilterValues=Readonly<Record<string,string|null|undefined>>;
+/** A single controlled query prevents separate page/filter events from racing. */
+export interface CraftRemoteTableQuery {
+  page:number;
+  pageSize:number;
+  search:string;
+  filters:CraftTableFilterValues;
+  sort:CraftTableSort|null;
+}
+export type CraftRemoteTableState=
+  {status:"ready"|"loading"}|
+  {status:"error";message?:string;onRetry?:()=>void};
+export interface CraftRemoteTableOptions {
+  query:CraftRemoteTableQuery;
+  onQueryChange:(query:CraftRemoteTableQuery)=>void;
+  /** Total matching records across all pages, not rows.length. */
+  totalItems:number;
+  state:CraftRemoteTableState;
+  filters?:readonly CraftTableFilterDefinition[];
+  loadingLabel?:string;
+  retryLabel?:string;
+}
 export interface CraftDataTableProps<T extends {id:string}> {
   label:string;
   rows:readonly T[];
   columns:readonly CraftColumn<T>[];
+  /** When set, rows are the already processed page and all query changes are controlled. */
+  remote?:CraftRemoteTableOptions;
   pageSize?:number;
   pageSizeOptions?:readonly number[];
   onPageSizeChange?:(size:number)=>void;
@@ -81,8 +108,8 @@ function SelectionCheckbox({label,disabled}:{label:string;disabled?:boolean}){
   </Checkbox>;
 }
 
-/** Local collection: filter → sort → paginate. The consumer owns its data and business actions. */
-export function CraftDataTable<T extends {id:string}>({label,rows,columns,pageSize=3,pageSizeOptions,onPageSizeChange,
+/** Local collection or controlled remote page; the consumer owns network and business actions. */
+export function CraftDataTable<T extends {id:string}>({label,rows,columns,remote,pageSize=3,pageSizeOptions,onPageSizeChange,
   paginationVariant="compact",selectedId,onSelectionChange,selectionMode,selectedIds,onSelectedIdsChange,isRowSelectable,
   rowSelectionLabel=defaultRowSelectionLabel,searchable=false,searchValue,onSearchChange,searchLabel="Buscar registros",
   filters=emptyFilters as readonly CraftTableFilter<T>[],filterValues,onFilterChange,sort,onSortChange,
@@ -95,27 +122,41 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,pageSi
   const [ownMultiple,setOwnMultiple]=useState<readonly string[]>([]);
   const mode=selectionMode??(onSelectionChange?"single":"none");
   const singleControlled=selectedId!==undefined||(selectionMode===undefined&&Boolean(onSelectionChange));
-  const size=positiveInteger(pageSize,3);
+  const size=positiveInteger(remote?.query.pageSize??pageSize,3);
+  const ready=!remote||remote.state.status==="ready";
+  const loading=remote?.state.status==="loading";
+  const failure=remote?.state.status==="error"?remote.state:undefined;
+  const remoteMode=Boolean(remote);
   const searchColumns=columns.filter(column=>column.searchText);
-  const showSearch=searchable&&searchColumns.length>0;
-  const query=searchValue??ownQuery;
+  const showSearch=searchable&&(remoteMode||searchColumns.length>0);
+  const query=remote?.query.search??searchValue??ownQuery;
   const normalized=showSearch?normalize(query):"";
-  const values=filterValues??ownFilters;
-  const activeFilters=filters.map(filter=>{
+  const values=remote?.query.filters??filterValues??ownFilters;
+  const filterDefinitions=remote?remote.filters??[]:filters;
+  const activeFilters=filterDefinitions.map(filter=>{
     const value=values[filter.id];
     return {filter,value:value!=null&&filter.options.some(option=>option.id===value)?value:null};
   });
-  const requestedSort=sort===undefined?ownSort:sort;
-  const compare=columns.find(column=>column.id===requestedSort?.columnId)?.compare;
-  const activeSort=compare?requestedSort:null;
+  const requestedSort=remote?remote.query.sort:sort===undefined?ownSort:sort;
+  const sortColumn=columns.find(column=>column.id===requestedSort?.columnId);
+  const canSort=(column:CraftColumn<T>)=>remoteMode?(column.sortable??Boolean(column.compare)):Boolean(column.compare);
+  const compare=sortColumn?.compare;
+  const activeSort=sortColumn&&canSort(sortColumn)?requestedSort:null;
+  function requestQuery(change:Partial<CraftRemoteTableQuery>){
+    if(remote) remote.onQueryChange({...remote.query,...change});
+  }
   // A changed query, filter, sort or page size immediately resets the local page,
   // even when a controlled value was modified outside the table.
   const pageKey=JSON.stringify([normalized,activeFilters.map(({filter,value})=>[filter.id,value]),activeSort?.columnId,activeSort?.direction,size]);
   const [pageState,setPageState]=useState({key:pageKey,page:1});
   const sorted=useMemo(()=>{
+    if(remoteMode) return rows; // Never run local predicates or comparators on a remote page.
     const words=normalized.split(/\s+/).filter(Boolean);
     const filtered=rows.filter(row=>{
-      if(!activeFilters.every(({filter,value})=>value===null||filter.matches(row,value))) return false;
+      if(!filters.every(filter=>{
+        const value=values[filter.id];
+        return value==null||!filter.options.some(option=>option.id===value)||filter.matches(row,value);
+      })) return false;
       if(!words.length) return true;
       const text=normalize(searchColumns.map(column=>column.searchText?.(row)??"").join(" "));
       return words.every(word=>text.includes(word));
@@ -123,20 +164,24 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,pageSi
     if(compare&&activeSort) filtered.sort((a,b)=>compare(a,b)*(activeSort.direction==="descending"?-1:1));
     return filtered;
   // Filter definitions and column callbacks are consumer inputs, not inferred from rendered cells.
-  },[rows,columns,filters,values,normalized,compare,activeSort]);
-  const {current:page}=paginationState(sorted.length,size,pageState.key===pageKey?pageState.page:1);
+  },[remoteMode,rows,columns,filters,values,normalized,compare,activeSort]);
+  const total=remote?remote.totalItems:sorted.length;
+  const {current:page}=paginationState(total,size,remote?.query.page??(pageState.key===pageKey?pageState.page:1));
   useEffect(()=>{
-    if(pageState.key!==pageKey||pageState.page!==page) setPageState({key:pageKey,page});
-  },[pageKey,page,pageState]);
-  const visible=sorted.slice((page-1)*size,page*size);
+    if(!remoteMode&&(pageState.key!==pageKey||pageState.page!==page)) setPageState({key:pageKey,page});
+  },[remoteMode,pageKey,page,pageState]);
+  const visible=remoteMode?(ready?rows:[]):sorted.slice((page-1)*size,page*size);
   const eligible=useMemo(()=>new Set(rows.filter(row=>!isRowSelectable||isRowSelectable(row)).map(row=>row.id)),[rows,isRowSelectable]);
+  const knownIds=useMemo(()=>new Set(rows.map(row=>row.id)),[rows]);
+  // Only the application knows whether off-page ids still exist on the server.
+  const retain=(id:string)=>remoteMode?(!ready||!knownIds.has(id)||eligible.has(id)):eligible.has(id);
   useEffect(()=>{
-    if(ownMultiple.some(id=>!eligible.has(id))) setOwnMultiple(ids=>ids.filter(id=>eligible.has(id)));
-    if(ownSingle!==null&&!eligible.has(ownSingle)) setOwnSingle(null);
-  },[eligible,ownMultiple,ownSingle]);
-  const multiple=[...new Set(selectedIds??ownMultiple)].filter(id=>eligible.has(id));
+    if(ownMultiple.some(id=>!retain(id))) setOwnMultiple(ids=>ids.filter(retain));
+    if(ownSingle!==null&&!retain(ownSingle)) setOwnSingle(null);
+  },[remoteMode,ready,knownIds,eligible,ownMultiple,ownSingle]);
+  const multiple=[...new Set(selectedIds??ownMultiple)].filter(retain);
   const single=(singleControlled?selectedId??null:ownSingle);
-  const selected=mode==="multiple"?multiple:single!==null&&eligible.has(single)?[single]:[];
+  const selected=mode==="multiple"?multiple:single!==null&&retain(single)?[single]:[];
   const pageIds=new Set(visible.map(row=>row.id));
   const selectablePage=visible.filter(row=>eligible.has(row.id)).map(row=>row.id);
   // RAC's collection is one page; only send visible selected keys and merge its
@@ -158,33 +203,38 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,pageSi
   if(!columns.length) return <div className="craft-table-wrapper"><p role="status">No hay columnas configuradas.</p></div>;
   const filtering=Boolean(normalized||activeFilters.some(filter=>filter.value!==null));
   return <div className="craft-table-wrapper">
-    {(showSearch||filters.length>0)&&<div className="craft-table-filters">
+    {(showSearch||filterDefinitions.length>0)&&<div className="craft-table-filters">
       {showSearch&&<CraftSearchField label={searchLabel} placeholder="Buscar…" value={query} onChange={value=>{
-        if(searchValue===undefined) setOwnQuery(value);
-        onSearchChange?.(value);
+        if(remote) requestQuery({search:value,page:1});
+        else {if(searchValue===undefined) setOwnQuery(value);onSearchChange?.(value);}
       }}/>}
       {activeFilters.map(({filter,value})=><CraftSelect key={filter.id} label={filter.label} options={filter.options}
         placeholder="Todos" value={value} clearable clearLabel={"Limpiar filtro: "+filter.label} onChange={next=>{
-          if(filterValues===undefined) setOwnFilters(current=>({...current,[filter.id]:next}));
-          onFilterChange?.(filter.id,next);
+          if(remote) requestQuery({filters:{...values,[filter.id]:next},page:1});
+          else {if(filterValues===undefined) setOwnFilters(current=>({...current,[filter.id]:next}));onFilterChange?.(filter.id,next);}
         }}/>)}
     </div>}
     {mode==="multiple"&&<div className="craft-table-selection">
       <span role="status">{multiple.length} {multiple.length===1?"seleccionado":"seleccionados"}</span>
       <CraftButton variant="tertiary" size="small" disabled={!multiple.length} onPress={()=>updateMultiple([])}>Limpiar selección de tabla</CraftButton>
     </div>}
-    <div className="craft-table-scroll">
+    {loading&&<div className="craft-table-status" role="status">{remote?.loadingLabel??"Cargando registros…"}</div>}
+    {failure&&<div className="craft-table-status">
+      <span role="alert">{failure.message??"No se han podido cargar los registros."}</span>
+      {failure.onRetry&&<CraftButton variant="secondary" size="small" onPress={failure.onRetry}>{remote?.retryLabel??"Reintentar"}</CraftButton>}
+    </div>}
+    <div className="craft-table-scroll" aria-busy={loading||undefined}>
       <Table aria-label={label} className="craft-table"
         sortDescriptor={activeSort?{column:activeSort.columnId,direction:activeSort.direction}:undefined}
         onSortChange={descriptor=>{
           const next:CraftTableSort={columnId:String(descriptor.column),direction:descriptor.direction};
-          if(!columns.some(column=>column.id===next.columnId&&column.compare)) return;
-          if(sort===undefined) setOwnSort(next);
-          onSortChange?.(next);
+          if(!columns.some(column=>column.id===next.columnId&&canSort(column))) return;
+          if(remote) requestQuery({sort:next,page:1});
+          else {if(sort===undefined) setOwnSort(next);onSortChange?.(next);}
         }}
         selectionMode={mode} selectedKeys={mode!=="none"?visibleSelected:undefined}
         disabledKeys={visible.filter(row=>!eligible.has(row.id)).map(row=>row.id)} disabledBehavior="selection"
-        onSelectionChange={mode==="none"?undefined:keys=>{
+        onSelectionChange={mode==="none"||!ready?undefined:keys=>{
           const requested=keys==="all"?selectablePage:[...keys].map(String).filter(id=>pageIds.has(id)&&eligible.has(id));
           if(mode==="multiple") updateMultiple([...multiple.filter(id=>!pageIds.has(id)),...requested]);
           else {
@@ -193,9 +243,9 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,pageSi
             onSelectionChange?.(next);
           }
         }}>
-        <TableHeader columns={tableColumns} dependencies={[selectablePage.length]}>
+        <TableHeader columns={tableColumns} dependencies={[selectablePage.length,remoteMode]}>
           {col=><Column id={col.id} isRowHeader={col.kind==="data"&&col.id===columns[0]?.id}
-            allowsSorting={col.kind==="data"&&Boolean(col.column.compare)}
+            allowsSorting={col.kind==="data"&&canSort(col.column)}
             className={"craft-column"+(col.kind!=="data"?" craft-table-utility":"")}>
             {({sortDirection})=>col.kind==="selection"
               ?<SelectionCheckbox label="Seleccionar página" disabled={!selectablePage.length}/>
@@ -203,7 +253,7 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,pageSi
               :<>{col.column.label}{sortDirection&&<span aria-hidden="true"> {sortDirection==="ascending"?"↑":"↓"}</span>}</>}
           </Column>}
         </TableHeader>
-        <TableBody items={visible} dependencies={[tableColumns,rowActions,onRowAction,rowActionLabel,rowSelectionLabel]} renderEmptyState={()=>filtering?filteredEmptyLabel:emptyLabel}>
+        <TableBody items={visible} dependencies={[tableColumns,rowActions,onRowAction,rowActionLabel,rowSelectionLabel]} renderEmptyState={()=>!ready?<span aria-hidden="true">—</span>:remoteMode?<span role="status">{filtering?filteredEmptyLabel:emptyLabel}</span>:filtering?filteredEmptyLabel:emptyLabel}>
           {row=><Row id={row.id} columns={tableColumns} dependencies={[rowActions,onRowAction,rowActionLabel,rowSelectionLabel]} className="craft-row">
             {col=><Cell className={"craft-cell"+(col.kind!=="data"?" craft-table-utility":"")}>
               {col.kind==="selection"?<SelectionCheckbox label={rowSelectionLabel(row)}/>
@@ -215,8 +265,9 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,pageSi
         </TableBody>
       </Table>
     </div>
-    <CraftPagination label={"Paginación de "+label} totalItems={sorted.length} page={page} pageSize={size}
-      onPageChange={next=>setPageState({key:pageKey,page:next})} variant={paginationVariant}
-      pageSizeOptions={pageSizeOptions} onPageSizeChange={onPageSizeChange}/>
+    <CraftPagination label={"Paginación de "+label} totalItems={total} page={page} pageSize={size}
+      onPageChange={next=>remote?requestQuery({page:next}):setPageState({key:pageKey,page:next})} variant={paginationVariant}
+      disabled={!ready} rangeLabel={!ready?"Total pendiente de actualización":undefined}
+      pageSizeOptions={pageSizeOptions} onPageSizeChange={remote?next=>requestQuery({pageSize:next,page:1}):onPageSizeChange}/>
   </div>;
 }

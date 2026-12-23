@@ -1,6 +1,6 @@
 import {createRoot} from "react-dom/client";
 import {CraftDialog,CraftConfirmDialog,CraftDrawer,CraftPopover,CraftTooltip,CraftAlert,CraftBadge,CraftEmptyState,CraftProgress,CraftSkeleton,CraftSpinner,CraftToast,CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton, CraftIconButton, CraftButtonGroup, CraftDropdownMenu, CraftSplitButton, CraftProvider, CraftDataTable, CraftIcon, CraftContainer, CraftGrid, CraftGridItem, CraftStack, CraftSpacer, CraftDivider, CraftPanel} from "@craftui/react";
-import type {CraftButtonProps, CraftColumn} from "@craftui/react";
+import type {CraftButtonProps, CraftColumn, CraftRemoteTableOptions} from "@craftui/react";
 import {craftTokens} from "@craftui/tokens";
 import {craftLightTheme, craftDarkTheme, applyCraftTheme} from "@craftui/theme";
 import "@craftui/theme/styles.css";
@@ -8,6 +8,7 @@ import "@craftui/react/styles.css";
 
 type Record = {id:string; name:string};
 const cols: CraftColumn<Record>[] = [{id:"name",label:"Nombre",render:r=>r.name}];
+const remote:CraftRemoteTableOptions={query:{page:2,pageSize:3,search:"",filters:{},sort:null},state:{status:"ready"},totalItems:8,onQueryChange:()=>{}};
 const button: CraftButtonProps = {children:"Aceptar",variant:"primary"};
 if(craftTokens["--craft-color-primary"] !== craftLightTheme["--craft-color-primary"]) throw new Error("Tokens y tema incoherentes");
 if(craftDarkTheme["--craft-color-scheme"] !== "dark") throw new Error("Tema oscuro ausente");
@@ -39,6 +40,7 @@ createRoot(document.getElementById("root")!).render(
     <CraftAlert title="Aviso" tone="warning"/><CraftBadge tone="success">Activo</CraftBadge><CraftEmptyState title="Sin datos"/><CraftProgress label="Carga" value={50}/><CraftSkeleton lines={2}/><CraftSpinner label="Cargando"/><CraftToast items={[]} onDismiss={()=>{}}/>
     <CraftDialog open={false} onOpenChange={()=>{}} title="Detalle">Contenido</CraftDialog><CraftConfirmDialog open={false} onOpenChange={()=>{}} title="Eliminar" description="Confirmación" onConfirm={()=>{}}/><CraftDrawer open={false} onOpenChange={()=>{}} title="Panel">Contenido</CraftDrawer><CraftPopover label="Información" title="Detalle">Contenido</CraftPopover><CraftTooltip content="Ayuda"><CraftButton>Ayuda</CraftButton></CraftTooltip>
     <CraftDataTable label="Avanzada" rows={[{id:"a",name:"Ana"}]} columns={[{id:"name",label:"Nombre",render:r=>r.name,searchText:r=>r.name}]} searchable selectionMode="multiple" selectedIds={["a"]} onSelectedIdsChange={()=>{}} rowActions={()=>[{id:"edit",label:"Editar"}]} onRowAction={()=>{}} filters={[{id:"name",label:"Nombre",options:[{id:"ana",label:"Ana"}],matches:(r,id)=>r.name.toLowerCase()===id}]}/>
+    <CraftDataTable label="Remota" rows={[{id:"4",name:"Eva"}]} columns={cols} searchable remote={remote}/>
     <CraftDataTable label="Registros" rows={[{id:"1",name:"Ana"}]} columns={cols}/>
   </CraftProvider>
 );

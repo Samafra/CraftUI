@@ -519,3 +519,6 @@
 .craft-table-check[data-disabled] { cursor:not-allowed; }
 .craft-cell[data-focus-visible] { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:-2px; }
 .craft-table [data-empty] .craft-cell { text-align:center; }
+
+/* Remote request feedback stays outside the busy grid so it can be announced. */
+.craft-table-status { display:flex; flex-wrap:wrap; align-items:center; gap:var(--craft-space-3); padding:var(--craft-space-3); background:var(--craft-color-soft); color:var(--craft-color-ink); border-block-end:1px solid var(--craft-color-divider); }

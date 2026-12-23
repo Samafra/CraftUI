@@ -813,3 +813,49 @@ test("selección por página, acciones de fila y tabla avanzada móvil en oscuro
   await expect(section.getByText("0 seleccionados")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("tabla remota consulta páginas, filtros y orden; cancela búsqueda anterior",async({page})=>{
+  const section=page.locator("#tabla-remota");
+  const table=section.getByRole("grid",{name:"Expedientes remotos"});
+  const pagination=section.getByRole("navigation",{name:"Paginación de Expedientes remotos"});
+  await expect(table.getByText("Álvaro Ruiz")).toBeVisible();
+  await expect(pagination.getByText("1–3 de 12 registros")).toBeVisible();
+  await table.getByRole("checkbox",{name:/^Seleccionar RM-001/}).locator("xpath=ancestor::label").click();
+  await expect(section.getByText("1 seleccionado")).toBeVisible();
+  await pagination.getByRole("button",{name:"Página 2",exact:true}).click();
+  await expect(table.getByText("Daniel López")).toBeVisible();
+  await expect(section.getByText("1 seleccionado")).toBeVisible();
+  const search=section.getByRole("searchbox",{name:"Buscar expedientes remotos"});
+  await search.fill("ALVARO");
+  await search.fill("Jorge");
+  await expect(table.getByText("Jorge Ferrer")).toBeVisible();
+  await expect(table.getByText("Álvaro Ruiz")).toHaveCount(0);
+  await expect(pagination.getByText("1–1 de 1 registros")).toBeVisible();
+  await search.fill("");
+  await section.getByRole("button",{name:"Todos Situación remota",exact:true}).click();
+  await page.getByRole("option",{name:"Cerrado",exact:true}).click();
+  await expect(pagination.getByText("1–3 de 5 registros")).toBeVisible();
+  await table.getByRole("columnheader",{name:"Importe"}).click();
+  await expect(table.getByRole("row").nth(1)).toContainText("Jorge Ferrer");
+  await pagination.getByRole("combobox",{name:"Registros por página"}).selectOption("5");
+  await expect(pagination.getByText("1–5 de 5 registros")).toBeVisible();
+});
+
+test("tabla remota carga, error y reintento sin filas obsoletas; vacío en tema oscuro móvil",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const section=page.locator("#tabla-remota");
+  const table=section.getByRole("grid",{name:"Expedientes remotos"});
+  const pagination=section.getByRole("navigation",{name:"Paginación de Expedientes remotos"});
+  await expect(table.getByText("Álvaro Ruiz")).toBeVisible();
+  await section.getByRole("button",{name:"Simular error remoto"}).click();
+  await expect(section.getByRole("alert")).toHaveText("No se pudo consultar el servicio de ejemplo.");
+  await expect(table.getByText("Álvaro Ruiz")).toHaveCount(0);
+  await expect(pagination.getByRole("button",{name:"Siguiente",exact:true})).toBeDisabled();
+  await section.getByRole("button",{name:"Reintentar",exact:true}).click();
+  await expect(table.getByText("Álvaro Ruiz")).toBeVisible();
+  await section.getByRole("searchbox",{name:"Buscar expedientes remotos"}).fill("No existe");
+  await expect(table.getByText("No hay registros que coincidan con los filtros.")).toBeVisible();
+  await expect(pagination.getByText("0–0 de 0 registros")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

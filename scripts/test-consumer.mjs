@@ -96,6 +96,9 @@ try {
     const table=renderToStaticMarkup(createElement(CraftDataTable,{label:"Avanzada",rows:[{id:"a",name:"Ana"}],columns:[{id:"name",label:"Nombre",render:r=>r.name,searchText:r=>r.name}],searchable:true,selectionMode:"multiple",selectedIds:["a"],rowActions:()=>[{id:"edit",label:"Editar"}],onRowAction:()=>{}}));
     assert.match(table,/Buscar registros/);
     assert.match(table,/1 seleccionado/);
+    const remote=renderToStaticMarkup(createElement(CraftDataTable,{label:"Remota",rows:[],columns:[{id:"name",label:"Nombre",render:r=>r.name,sortable:true}],remote:{query:{page:2,pageSize:3,search:"",filters:{},sort:null},totalItems:8,state:{status:"loading"},onQueryChange:()=>{}}}));
+    assert.match(remote,/Cargando registros/);
+    assert.match(remote,/aria-busy="true"/);
     const layout = renderToStaticMarkup(createElement(CraftContainer,null,createElement(CraftGrid,{columns:{base:1,md:2}},createElement(CraftGridItem,{span:"full"},createElement(CraftPanel,{as:"section",heading:"Ficha"},createElement(CraftStack,null,createElement(CraftSpacer),createElement(CraftDivider)))))));
     assert.match(layout,/craft-grid-item/);
     assert.match(layout,/aria-labelledby/);
