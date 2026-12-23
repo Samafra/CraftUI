@@ -1,4 +1,6 @@
-# Consumir CraftUI (E.1)
+# Consumir CraftUI (G.3)
+
+Si estás empezando, consulta la [guía práctica](GETTING-STARTED.md) y los [ejemplos completos copiables](EXAMPLES.md).
 
 Los cuatro paquetes están marcados como privados: pueden empaquetarse localmente, pero no se publican en npm. No es una release estable.
 

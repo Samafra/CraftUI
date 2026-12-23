@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a F, G.1 y G.2 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a G están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -143,13 +143,13 @@ CraftDataTable incorpora un contrato remoto controlado con consulta atómica y d
 
 CraftList y CraftTree incorporan colecciones interactivas locales mediante GridList y Tree de React Aria, con selección simple/múltiple, expansión controlada o interna, acciones por elemento, contenido personalizado y estados vacío/deshabilitado. El catálogo demuestra retirada confirmada de documentos y ramas y restaura datos ficticios. Finaliza la implementación de F; sigue pendiente la confirmación local del usuario.
 
-## G (subdivisión propuesta)
+## G (subdivisión implementada)
 
 - G.1: revisión del catálogo y auditoría transversal de accesibilidad y adaptación.
 - G.2: contratos de internacionalización, textos y formatos.
 - G.3: documentación y ejemplos de consumo; preparación de la aplicación CRUD de H.
 
-Se concretará cada subfase según los hallazgos de la anterior.
+Se concretó cada subfase según los hallazgos de la anterior.
 
 ## G.1
 
@@ -158,3 +158,16 @@ Auditoría del catálogo completo con axe-core, dos temas y cuatro anchos (320, 
 ## G.2
 
 CraftProvider coordina un diccionario propio tipado y la región utilizada por React Aria. Se incorporan español, catalán e inglés, sustitución parcial de mensajes, formatos Intl y cambio de región sin reinicializar el estado del consumidor. La muestra regional mantiene el resto del catálogo en español. Ver [internacionalización](I18N.md) y [validación](VALIDATION-G2.md). Próxima subfase: G.3, documentación y ejemplos de consumo; preparación del CRUD de H.
+
+## G.3
+
+Guía práctica de uso, ejemplos completos para construir un consumidor React independiente (alta local y listado asíncrono simulado), y diseño del CRUD empresarial. Ver [guía](GETTING-STARTED.md), [ejemplos](EXAMPLES.md), [contrato y plan CRUD](CRUD-PLAN.md) y [validación](VALIDATION-G3.md). La fase G queda implementada; no se presupone confirmación local de G.1 o G.2.
+
+## H (subdivisión propuesta)
+
+- H.1: workspace independiente, shell de navegación, rutas y contratos de dominio/servicio.
+- H.2: servicio HTTP local con datos ficticios, tabla asíncrona remota y consulta de detalle.
+- H.3: alta y edición remotas, formulario reutilizable y gestión de errores.
+- H.4: baja confirmada remota, integración y auditoría del flujo completo.
+
+El plan detallado y los criterios están en [CRUD-PLAN.md](CRUD-PLAN.md). I abordará la integración del compilador CraftScript sobre el consumidor y servicio de H, con pruebas reales de compatibilidad. Próxima subfase: H.1.

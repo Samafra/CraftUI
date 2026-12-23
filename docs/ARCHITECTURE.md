@@ -148,3 +148,7 @@ El catálogo mantiene la navegación nativa por fragmentos: el enlace de salto p
 ## Internacionalización G.2
 
 CraftProvider delimita el contexto propio y el I18nProvider de React Aria sin introducir un elemento DOM ni desmontar hijos al cambiar locale. createCraftI18n normaliza el locale, selecciona un catálogo por lengua primaria y combina sustituciones explícitas; useCraftI18n proporciona mensajes y formateadores Intl tipados. Las API de formularios continúan emitiendo números, fechas ISO, horas ISO e identificadores, no textos formateados. Las etiquetas explícitas del consumidor prevalecen sobre los valores por defecto. Los portales de CraftUI marcan la región con lang. En las tablas las dependencias de las colecciones se invalidan al cambiar el traductor; los errores de archivo rechazados se conservan estructurados para reformularse al cambiar de idioma. La traducción de datos de negocio, ordenación de dominio y rutas sigue siendo responsabilidad de la aplicación. Ver [internacionalización](I18N.md).
+
+## Documentación y preparación del consumidor G.3
+
+La [guía práctica](GETTING-STARTED.md) reúne los patrones públicos y los [ejemplos](EXAMPLES.md) permiten practicar estado controlado y consultas asíncronas sin integrar aún un servicio real. El [plan de H](CRUD-PLAN.md) separa dominio, servicio HTTP y aplicación consumidora; fija el contrato de consulta atómica y las reglas de reconciliación de las escrituras. No se modifica la API ni el runtime de CraftUI en G.3.
