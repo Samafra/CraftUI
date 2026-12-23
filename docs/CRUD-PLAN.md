@@ -1,6 +1,6 @@
 # Fase H — Aplicación CRUD empresarial de referencia
 
-Plan fijado en G.3. H.1 y H.2 están implementadas: consulta la [guía del workspace](../apps/crud/README.md). H.3–H.4 siguen siendo objetivos previstos. El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operarán contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
+Plan fijado en G.3. H.1, H.2 y H.3 están implementadas: consulta la [guía del workspace](../apps/crud/README.md). H.4 sigue siendo un objetivo previsto. El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operarán contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
 
 ## Alcance funcional
 
@@ -49,7 +49,7 @@ Se propone navegación por fragmentos con enlaces reales, sincronizada con el hi
 | registrationDate | string ISO YYYY-MM-DD | Fecha sin zona |
 | creditLimit | number o null | Importe demostrativo en EUR, no conversión ni cálculo financiero |
 
-Alta y edición comparten un tipo NewCustomer/CustomerInput sin id. El servidor valida entradas, normaliza espacios, comprueba los estados permitidos, fecha, formato y límites numéricos. El id se toma de la ruta para editar, no de un valor libre del formulario. Para el ejemplo, si se exige un correo único, la regla se aplicará en ambas operaciones y se documentará. Los valores formateados y las etiquetas traducidas no pertenecen al cuerpo de datos.
+Alta y edición comparten un tipo NewCustomer/CustomerInput sin id. El servidor valida entradas, normaliza espacios, comprueba los estados permitidos, fecha, formato y límites numéricos. El id se toma de la ruta para editar, no de un valor libre del formulario. Desde H.3 el correo es único sin distinguir mayúsculas y minúsculas, tanto en alta como en edición (excluyendo el propio registro). Los valores formateados y las etiquetas traducidas no pertenecen al cuerpo de datos.
 
 ## Contrato HTTP propuesto
 

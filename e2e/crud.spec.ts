@@ -128,3 +128,95 @@ test("no muestra una respuesta obsoleta al cambiar búsqueda o abandonar detalle
   await expect(page.getByRole("heading",{level:1})).toHaveText("Nuevo cliente");
   await expect(page.getByRole("textbox",{name:"Nombre",exact:true})).toHaveValue("");
 });
+
+test("alta y edición reales: validación, conflicto, error recuperable, bloqueo y refresco",async({page})=>{
+  await page.goto("/#/clientes/nuevo");
+  let writes=0;
+  page.on("request",r=>{if(["POST","PUT"].includes(r.method())&&r.url().includes("/api/customers"))writes++;});
+  const name=page.getByRole("textbox",{name:"Nombre",exact:true});
+  const email=page.getByRole("textbox",{name:"Correo electrónico",exact:true});
+  const save=page.getByRole("button",{name:"Guardar",exact:true});
+  await save.click();
+  expect(writes).toBe(0);
+  await expect(page.getByText("Introduce una fecha válida.")).toBeVisible();
+  await name.fill("Cliente H3");
+  await email.fill("ana@example.test");
+  await page.getByRole("button",{name:"Abrir calendario Fecha de alta",exact:true}).click();
+  await page.getByRole("grid").getByRole("button",{name:/, 15 de /}).click();
+  await expect(page.locator(".craft-calendar-popover")).toHaveCount(0);
+  const conflict=page.waitForResponse(r=>r.request().method()==="POST"&&r.status()===409,{timeout:6000});
+  await save.click();await conflict;
+  await expect(page.getByText("Ya existe un cliente con ese correo.")).toBeVisible();
+  await expect(name).toHaveValue("Cliente H3");
+  await email.fill("h3@example.test");
+  const simulate=page.getByRole("checkbox",{name:"Simular error HTTP al guardar"});
+  await simulate.focus();await page.keyboard.press("Space");await expect(simulate).toBeChecked();
+  const failed=page.waitForResponse(r=>r.request().method()==="POST"&&r.status()===500,{timeout:6000});
+  await save.click();await failed;
+  await expect(page.getByText("No se ha podido confirmar el guardado.")).toBeVisible();
+  await expect(email).toHaveValue("h3@example.test");
+  // Submit twice in the same event turn, even before React renders pending.
+  const posted=page.waitForResponse(r=>r.request().method()==="POST"&&r.status()===201,{timeout:6000});
+  await page.getByRole("form",{name:"Nuevo cliente"}).evaluate(form=>{
+    (form as HTMLFormElement).requestSubmit();(form as HTMLFormElement).requestSubmit();
+  });
+  const result=await (await posted).json();
+  await expect(page.getByText("Cliente creado correctamente.")).toBeVisible();
+  await expect(page.getByText("1–5 de 13 registros")).toBeVisible();
+  expect(writes).toBe(3);
+  const search=page.getByRole("searchbox",{name:"Buscar registros"});
+  await search.fill("Cliente H3");
+  await expect(page.getByRole("grid").getByText("Cliente H3")).toBeVisible();
+  await page.getByRole("button",{name:"Acciones de "+result.id}).click();
+  await page.getByRole("menuitem",{name:"Editar"}).click();
+  await expect(name).toHaveValue("Cliente H3");
+  await name.fill("Cliente actualizado H3");
+  let failRefresh=true;
+  await page.route(/\/api\/customers\?/,async route=>{
+    if(failRefresh){failRefresh=false;await route.fulfill({status:500,json:{code:"demo_failure"}});}
+    else await route.continue();
+  });
+  const updated=page.waitForResponse(r=>r.request().method()==="PUT"&&r.status()===200,{timeout:6000});
+  await save.click();await updated;
+  await expect(page.getByText("Cliente modificado correctamente.")).toBeVisible();
+  await expect(page.getByText("No se han podido cargar los datos.")).toBeVisible();
+  await page.getByRole("button",{name:"Reintentar"}).click();
+  await expect(page.getByText("1–5 de 13 registros")).toBeVisible();
+  await search.fill("Cliente actualizado H3");
+  await expect(page.getByRole("grid").getByText("Cliente actualizado H3")).toBeVisible();
+  expect(writes).toBe(4);
+  // Cancel a later draft; no PUT and the server record stays unchanged.
+  await page.getByRole("button",{name:"Acciones de "+result.id}).click();
+  await page.getByRole("menuitem",{name:"Editar"}).click();
+  await expect(name).toHaveValue("Cliente actualizado H3");
+  await name.fill("No guardar");
+  await page.getByRole("button",{name:"Cancelar",exact:true}).click();
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Clientes");
+  expect(writes).toBe(4);
+  // A pending write survives navigation and must not redirect the new page.
+  await page.getByRole("searchbox",{name:"Buscar registros"}).fill("Cliente actualizado H3");
+  await page.getByRole("button",{name:"Acciones de "+result.id}).click();
+  await page.getByRole("menuitem",{name:"Editar"}).click();
+  await expect(name).toHaveValue("Cliente actualizado H3");
+  await name.fill("Guardado al navegar H3");
+  let release:()=>void=()=>{};
+  const held=new Promise<void>(resolve=>{release=resolve;});
+  await page.route("**/api/customers/"+result.id,async route=>{
+    if(route.request().method()!=="PUT"){await route.continue();return;}
+    const response=await route.fetch();
+    await held;
+    await route.fulfill({response});
+  });
+  const put=page.waitForRequest(r=>r.method()==="PUT");
+  try{
+    await save.click();await put;
+    await expect(page.getByText("Hay un guardado en curso. No se cancelará al navegar.")).toBeVisible();
+    await page.getByRole("navigation",{name:"Navegación principal"}).getByRole("link",{name:"Inicio",exact:true}).click();
+    await expect(page.getByRole("heading",{level:1})).toHaveText("Inicio");
+  }finally{release();}
+  await expect(page.getByText("Cliente modificado correctamente.")).toBeVisible();
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Inicio");
+  expect(writes).toBe(5);
+  await page.goto("/#/clientes/"+result.id);
+  await expect(page.getByRole("heading",{name:"Guardado al navegar H3"})).toBeVisible();
+});

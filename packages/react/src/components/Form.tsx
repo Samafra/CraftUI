@@ -8,7 +8,10 @@ export interface CraftFormProps {
   label?:string;
   id?:string;
   className?:string;
-  /** Called after native constraints pass. Return an empty array if valid. */
+  /** Native validation by default; application mode delegates submission validation
+   * to the consumer while retaining required/invalid semantics for assistive technology. */
+  validationMode?:"native"|"application";
+  /** Called after native constraints pass (or on every submit in application mode). Return an empty array if valid. */
   validate?:(data:FormData)=>readonly string[];
   /** A snapshot including real File entries and repeated keys. No network request is performed. */
   onSubmit:(data:FormData)=>void;
@@ -19,13 +22,13 @@ export interface CraftFormProps {
 
 /** Compose native validation with cross-field rules. Keep cross-field errors at form
  * level so a stale field-level constraint cannot prevent rechecking another field. */
-export function CraftForm({children,label,id,className,validate,onSubmit,onReset,errorTitle:customErrorTitle}:CraftFormProps) {
+export function CraftForm({children,label,id,className,validate,onSubmit,onReset,errorTitle:customErrorTitle,validationMode="native"}:CraftFormProps) {
   const {t}=useCraftI18n();
   const errorTitle=customErrorTitle??t("formError");
   const [issues,setIssues]=useState<readonly string[]>([]);
   const summary=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(issues.length) summary.current?.focus();},[issues]);
-  return <Form id={id} aria-label={label} validationBehavior="native"
+  return <Form id={id} aria-label={label} validationBehavior={validationMode==="native"?"native":"aria"}
     className={"craft-form"+(className?" "+className:"")}
     onSubmit={event=>{
       event.preventDefault();

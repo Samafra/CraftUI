@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a G, H.1 y H.2 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a G, H.1, H.2 y H.3 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -179,3 +179,8 @@ Workspace independiente @craftui/crud, navegación nativa por fragmentos, Inicio
 ## H.2
 
 Servicio HTTP Node local con proxy Vite, doce clientes ficticios propiedad del servidor, contratos GET de listado y detalle, paginación, búsqueda, filtro y ordenación en backend. Adaptador fetch con decodificación JSON, peticiones cancelables y estados carga/error/vacío/reintento. Inicio y edición leen datos remotos. Las escrituras devuelven 405 y los borradores aún no guardan. Ver [guía del workspace](../apps/crud/README.md) y [validación](VALIDATION-H2.md). Próxima subfase: H.3, alta y modificación.
+
+
+## H.3
+
+Alta POST y modificación PUT mediante el servicio HTTP de demostración, almacenamiento en memoria por instancia, validación de JSON y dominio, correo único y rechazo de conflictos. Formulario CraftForm compartido, conservación del borrador ante error, bloqueo de múltiples envíos y confirmación separada del refresco de lectura. Sin nuevas dependencias. DELETE sigue devolviendo 405. Ver [guía del workspace](../apps/crud/README.md) y [validación](VALIDATION-H3.md). Próxima subfase: H.4, baja e integración completa.

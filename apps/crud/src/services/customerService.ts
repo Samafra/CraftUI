@@ -18,7 +18,7 @@ export interface CustomerServiceError {
   message:string;
   fieldErrors?:CustomerFieldErrors;
 }
-/** HTTP implementation and response validation arrive in H.2–H.4.
+/** HTTP implementation: reads H.2, create/update H.3, remove H.4.
  * Reads are cancellable; cancellation of a write cannot guarantee rollback. */
 export interface CustomerService {
   list(query:CustomerQuery,signal:AbortSignal):Promise<CustomerPage>;
@@ -35,3 +35,4 @@ export function isSortColumn(value:unknown):value is CustomerSortColumn{
   return value==="name"||value==="email"||value==="status"||value==="registrationDate"||value==="creditLimit";
 }
 export type CustomerReader=Pick<CustomerService,"list"|"get">;
+export type CustomerWriter=Pick<CustomerService,"create"|"update">;

@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from "react";
-import {CraftBreadcrumb,CraftContainer,CraftIcon,CraftNavigationBar,CraftProvider,CraftSidebar} from "@craftui/react";
+import {CraftAlert,CraftBreadcrumb,CraftContainer,CraftIcon,CraftNavigationBar,CraftProvider,CraftSidebar} from "@craftui/react";
 import type {CraftBreadcrumbItem,CraftNavigationLinkItem} from "@craftui/react";
 import {applyCraftTheme,isCraftThemeMode} from "@craftui/theme";
 import {appCopy} from "./copy";
@@ -7,8 +7,11 @@ import {isAppLocale,readLocale,readTheme,savePreference} from "./preferences";
 import {parseRoute,paths} from "./routes";
 import {useRequest} from "../features/useRequest";
 import {loadCustomer} from "../features/customerRead";
-import {CustomerHttpError} from "../services/httpCustomerReader";
-import {CustomersPage,DetailPage,DraftPage,HomePage,MissingPage,ReadFeedback} from "../pages/CustomerPages";
+import {createHttpCustomerReader,customerReader,CustomerHttpError} from "../services/httpCustomerReader";
+import {CustomersPage,DetailPage,HomePage,MissingPage,ReadFeedback} from "../pages/CustomerPages";
+
+import {CustomerForm} from "../pages/CustomerForm";
+import type {SaveCustomer} from "../pages/CustomerForm";
 
 function subscribe(callback:()=>void){
   window.addEventListener("hashchange",callback);
@@ -23,7 +26,28 @@ export function App(){
   const copy=appCopy[locale];
   const id="id" in route?route.id:null;
   const [attempt,setAttempt]=useState(0);
-  const request=useMemo(()=>id===null?null:{id,hash,attempt},[id,hash,attempt]);
+  const [revision,setRevision]=useState(0);
+  const [pending,setPending]=useState(false);
+  const [notice,setNotice]=useState<"created"|"updated"|"saveError"|null>(null);
+  const locked=useRef(false);
+  // Writes are not aborted on route change. Keep one lock across all forms,
+  // refresh the active read and only navigate if the originating form is still current.
+  const save:SaveCustomer=async(input,id,simulate,isCurrent)=>{
+    if(locked.current)throw new Error("write_pending");
+    locked.current=true;setPending(true);setNotice(null);
+    try{
+      const writer=simulate?createHttpCustomerReader("/api/customers",true):customerReader;
+      if(id===undefined)await writer.create(input);else await writer.update(id,input);
+      const current=isCurrent();
+      setRevision(value=>value+1);
+      setNotice(id===undefined?"created":"updated");
+      if(current)window.location.hash=paths.customers;
+    }catch(error){
+      if(!isCurrent())setNotice("saveError");
+      throw error;
+    }finally{locked.current=false;setPending(false);}
+  };
+  const request=useMemo(()=>id===null?null:{id,hash,attempt,revision},[id,hash,attempt,revision]);
   const result=useRequest(request,loadCustomer);
   const customer=result.status==="ready"?result.data:undefined;
   const missing=id!==null&&result.status==="error"&&result.error instanceof CustomerHttpError&&result.error.status===404;
@@ -75,12 +99,17 @@ export function App(){
       <CraftContainer as="main" id="crud-main" size="xl" padding={0} className="crud-main">
         <CraftBreadcrumb items={crumbs} label={copy.breadcrumb}/>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
+        {notice&&<CraftAlert title={copy[notice]} tone={notice==="saveError"?"error":"success"}
+          announce={notice==="saveError"?"assertive":"polite"} onDismiss={()=>setNotice(null)}>
+          {notice==="saveError"?copy.checkBeforeRetry:undefined}
+        </CraftAlert>}
+        {pending&&<CraftAlert title={copy.savePending} announce="polite"/>}
         <div key={hash}>
-          {route.kind==="home"?<HomePage copy={copy}/>:
-            route.kind==="customers"?<CustomersPage copy={copy}/>:
-            route.kind==="new"?<DraftPage copy={copy}/>:
+          {route.kind==="home"?<HomePage key={revision} copy={copy}/>:
+            route.kind==="customers"?<CustomersPage key={revision} copy={copy}/>:
+            route.kind==="new"?<CustomerForm copy={copy} pending={pending} save={save}/>:
             route.kind==="detail"&&customer?<DetailPage customer={customer} copy={copy}/>:
-            route.kind==="edit"&&customer?<DraftPage customer={customer} copy={copy}/>:
+            route.kind==="edit"&&customer?<CustomerForm customer={customer} copy={copy} pending={pending} save={save}/>:
             missing||route.kind==="notFound"?<MissingPage copy={copy} customer={missing}/>:
             <ReadFeedback copy={copy} failed={result.status==="error"} retry={()=>setAttempt(a=>a+1)}/>}
         </div>

@@ -23,14 +23,15 @@ curl 'http://127.0.0.1:5174/api/customers/c001'
 
 La versión compilada se puede previsualizar con `npm run build -w @craftui/crud` y `npm run preview -w @craftui/crud` (también inicia el backend). Los assets estáticos por sí solos no incluyen el servicio; no es una aplicación de producción.
 
-## Estado H.2
+## Estado H.3
 
-- Inicio con recuentos consultados al servidor, doce clientes ficticios, tabla remota, detalle HTTP y edición con datos precargados del servicio.
+- Inicio con recuentos consultados al servidor, doce clientes ficticios iniciales, tabla remota, detalle HTTP y edición con datos precargados del servicio.
 - Peticiones GET mediante fetch; paginación, búsqueda por nombre/correo insensible a tildes y caso, filtro estado, ordenación por columnas. La API calcula totalItems antes de paginar y usa id como desempate estable.
 - Estado de carga, error y vacío, botón Simular error HTTP (devuelve realmente 500) y Reintentar. Cancelación con AbortController, identificación de solicitudes, ocultación de filas obsoletas, ajustes de página si el total disminuye.
-- Distinción de ruta inválida, cliente inexistente (404) y error de lectura. El borrador de edición conserva los valores del registro consultado, sin guardarlos.
+- Distinción de ruta inválida, cliente inexistente (404) y error de lectura. El formulario compartido de edición carga los valores del registro consultado.
 - Preferencias y navegación de H.1 sin cambios.
-- **Servicio de solo lectura:** POST, PUT, DELETE y otros métodos devuelven 405. Guardado y baja corresponden a H.3/H.4. No hay persistencia, autenticación ni datos reales.
+- Alta y modificación reales mediante POST/PUT. Guardar valida, bloquea envíos repetidos, conserva los campos ante error y vuelve al listado tras el éxito. Cancelar descarta el borrador sin escribir.
+- El servicio mantiene cambios en memoria hasta reiniciarlo. DELETE y métodos no admitidos devuelven 405; la baja corresponde a H.4. No hay base de datos, autenticación ni datos reales.
 
 ## Rutas
 
@@ -38,9 +39,9 @@ La versión compilada se puede previsualizar con `npm run build -w @craftui/crud
 |---|---|
 | #/ | Inicio |
 | #/clientes | Listado |
-| #/clientes/nuevo | Alta (borrador) |
+| #/clientes/nuevo | Alta |
 | #/clientes/c001 | Detalle de un cliente de ejemplo |
-| #/clientes/c001/editar | Edición (borrador) |
+| #/clientes/c001/editar | Edición |
 
 Los identificadores válidos emplean de 1 a 64 caracteres ASCII alfanuméricos, guion o guion bajo, comenzando por letra o número; nuevo está reservado.
 
@@ -61,15 +62,34 @@ Se rechazan parámetros repetidos, desconocidos, valores no válidos y orden inc
 
 El encabezado de demostración X-CraftUI-demo-failure: 1 provoca un HTTP 500 solo para esa petición; no cambia el servicio global ni los registros. La latencia simulada se aplica en el backend para observar estados de carga/cancelación. Los mensajes visibles se traducen en la app; no se muestran trazas ni mensajes técnicos del servicio.
 
+## Contrato de escritura
+
+| Operación | Método | Resultado |
+|---|---|---|
+| Alta | POST /api/customers | 201 Customer, encabezado Location |
+| Modificación | PUT /api/customers/:id | 200 Customer con el mismo id |
+
+Ambas reciben JSON (Content-Type application/json, máximo 16 KiB) con exactamente name, email, status, registrationDate y creditLimit. El id no se envía en el cuerpo. El servidor recorta espacios de nombre/correo, comprueba los tipos y reglas de dominio, y asigna ids únicos. Correo único sin distinguir mayúsculas/minúsculas; en edición se excluye el propio registro. Los errores se devuelven como {code,message,fieldErrors?}: 400 cuerpo o valores inválidos, 404 id inexistente, 409 correo duplicado, 405 método no admitido y 500 fallo de demostración. La interfaz traduce únicamente códigos de campo conocidos.
+
+Ejemplo (usar datos ficticios):
+
+```bash
+curl -X POST 'http://127.0.0.1:5174/api/customers' \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Cliente de prueba","email":"prueba@example.test","status":"active","registrationDate":"2026-12-23","creditLimit":null}'
+```
+
+Para actualizar, usar PUT y la ruta con el id recibido; enviar los cinco campos. El botón Guardar envía la operación apropiada. La casilla Simular error HTTP al guardar falla una sola petición con 500 y no modifica los registros; queda desmarcada tras el envío. El formulario mantiene los valores para corregirlos. Durante el guardado se bloquea otro envío incluso si se cambia de página. Navegar no cancela la escritura; si se abandona el formulario, el resultado se anuncia sin forzar otra navegación. Los errores de red o respuesta inválida no permiten asegurar si se aplicó una escritura: antes de repetirla conviene verificar el listado, y no hay reintento automático. Si el guardado fue correcto pero el listado falla, Reintentar solo repite la lectura.
+
 ## Estructura
 
 - src/app: rutas, preferencias, mensajes, shell.
 - src/domain: modelos y reglas de validación.
 - src/pages: composición de las páginas.
-- src/services: contrato CustomerService, adaptador HTTP de lectura y decodificación.
+- src/services: contrato CustomerService, adaptador HTTP de lectura/escritura y decodificación.
 - src/features: identidad/cancelación de peticiones, mapeo de consulta y resumen.
 - server: fixtures (solo servidor), validación de parámetros, filtro/orden/paginación y servidor HTTP de Node.
 
-Los datos de cliente son de solo lectura en H.2, incluso en los formularios visuales. Los recuentos de inicio son tres consultas de lectura sobre el servicio de demostración estático; no son una transacción de base de datos.
+Los recuentos de inicio son tres consultas de lectura sobre el servicio de demostración mutable; no son una transacción de base de datos. Reiniciar Vite restablece los fixtures.
 
-[Hoja de ruta](../../docs/CRUD-PLAN.md) · [Validación H.2](../../docs/VALIDATION-H2.md).
+[Hoja de ruta](../../docs/CRUD-PLAN.md) · [Validación H.2](../../docs/VALIDATION-H2.md) · [Validación H.3](../../docs/VALIDATION-H3.md).

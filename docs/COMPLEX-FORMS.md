@@ -70,10 +70,13 @@ Usa data.getAll("attachments") para recuperar los File. Si el campo opcional est
 </CraftForm>
 ```
 
-CraftForm renderiza un formulario HTML (no anidar formularios). Conserva la validación nativa de los campos, ejecuta validate solo si aquella pasa y presenta los errores de negocio como una lista enfocada y anunciada. El resumen corresponde al último intento de envío y se sustituye al volver a validar o restablecer. Si no hay errores llama onSubmit con FormData; cancela la navegación y no ejecuta ninguna petición. onReset permite restaurar los valores controlados; el input file se vacía de forma nativa. errorTitle personaliza el título del resumen.
+CraftForm renderiza un formulario HTML (no anidar formularios). Por defecto conserva la validación nativa de los campos, ejecuta validate solo si aquella pasa y presenta los errores de negocio como una lista enfocada y anunciada. El resumen corresponde al último intento de envío y se sustituye al volver a validar o restablecer. Si no hay errores llama onSubmit con FormData; cancela la navegación y no ejecuta ninguna petición. onReset permite restaurar los valores controlados; el input file se vacía de forma nativa. errorTitle personaliza el título del resumen.
 
 Mantén el estado y la lógica asíncrona de una operación de negocio en el consumidor, incluida la prevención de envíos duplicados, los mensajes del servidor y el uso de CraftButton loading/disabled. No se implementa todavía un gestor de estado de formulario global, validación asíncrona o reintentos de carga. Para validación de negocio específica del slider, usa validate; los errores mostrados mediante sus props no constituyen una restricción HTML.
 
 ## Catálogo
 
 Formularios → Solicitud con adjuntos: asunto, prioridad, intervalo, archivos y consentimiento. La prioridad no debe superar el máximo del intervalo. Preparar solicitud muestra los datos y nombres de archivo localmente; no se hace ninguna llamada a un servicio.
+
+
+Desde H.3, `validationMode="application"` permite asumir la validación del envío en el consumidor, conservando las indicaciones ARIA de obligatoriedad e invalidez. En este modo el formulario no bloquea el envío por restricciones nativas: `validate` se ejecuta en cada intento y `onSubmit` solo se ejecuta si no devuelve errores. Si se valida directamente en `onSubmit` (como en el CRUD), **no iniciar peticiones hasta comprobar todos los valores**. Útil cuando los errores son traducidos, de dominio o vienen del servidor. El modo predeterminado sigue siendo `native`. El servidor siempre revalida.

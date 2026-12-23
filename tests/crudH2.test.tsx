@@ -29,7 +29,7 @@ it("filtra antes de paginar, ordena con desempate estable y no muta fixtures",()
   expect(queryCustomers(demoCustomers,{...input,page:99}).rows).toEqual([]);
   expect(demoCustomers[0].id).toBe("c001");
 });
-it("GET real pagina y filtra, obtiene detalle, 404, 400 y bloquea escrituras",async()=>{
+it("GET real pagina y filtra, obtiene detalle, 404, 400 y bloquea métodos no admitidos",async()=>{
   const base=await service(),reader=createHttpCustomerReader(base),signal=new AbortController().signal;
   const first=await reader.list(initial,signal),second=await reader.list({...initial,page:2},signal);
   expect(first.totalItems).toBe(12);expect(first.rows).toHaveLength(5);
@@ -39,7 +39,7 @@ it("GET real pagina y filtra, obtiene detalle, 404, 400 y bloquea escrituras",as
   expect(await reader.list({...initial,search:"imposible"},signal)).toEqual({rows:[],totalItems:0});
   await expect(reader.get("no-existe",signal)).rejects.toMatchObject({status:404});
   expect((await fetch(base+"?page=0")).status).toBe(400);
-  expect((await fetch(base,{method:"POST"})).status).toBe(405);
+  expect((await fetch(base,{method:"PATCH"})).status).toBe(405);
   expect((await fetch(base+"/c001",{method:"DELETE"})).status).toBe(405);
   expect((await fetch(base+"/%ZZ")).status).toBe(400);
 });

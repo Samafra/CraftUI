@@ -1,13 +1,12 @@
 import {useEffect,useState} from "react";
 import {
-  CraftAlert,CraftButton,CraftSpinner,CraftBadge,CraftContainer,CraftCurrencyField,CraftDataTable,CraftDatePicker,
-  CraftGrid,CraftGridItem,CraftLink,CraftPanel,CraftSelect,CraftStack,CraftTextField,useCraftI18n
+  CraftAlert,CraftButton,CraftSpinner,CraftBadge,CraftContainer,CraftDataTable,
+  CraftGrid,CraftGridItem,CraftLink,CraftPanel,CraftStack,useCraftI18n
 } from "@craftui/react";
 import type {CraftColumn,CraftRemoteTableState} from "@craftui/react";
 import type {AppCopy} from "../app/copy";
 import {paths} from "../app/routes";
-import {emptyCustomer} from "../domain/customer";
-import type {Customer,CustomerInput} from "../domain/customer";
+import type {Customer} from "../domain/customer";
 import {initialCustomerQuery} from "../services/customerService";
 import {useRequest} from "../features/useRequest";
 import {fromTableQuery,loadCustomers,loadSummary,toTableQuery} from "../features/customerRead";
@@ -94,33 +93,6 @@ export function DetailPage({customer,copy}:{customer:Customer;copy:AppCopy}){
         <div><dt>{copy.date}</dt><dd>{formatDate(customer.registrationDate,{dateStyle:"long"})}</dd></div>
         <div><dt>{copy.limit}</dt><dd>{customer.creditLimit===null?copy.notSet:formatCurrency(customer.creditLimit,"EUR")}</dd></div>
       </dl>
-    </CraftPanel>
-    <CraftLink href={paths.customers} startIcon="chevron-left">{copy.back}</CraftLink>
-  </CraftStack>;
-}
-/** H.1 illustrates the future form layout only. No submit handler or save action
- * until the service and mutation flow are implemented. */
-export function DraftPage({copy,customer}:{copy:AppCopy;customer?:Customer}){
-  const [draft,setDraft]=useState<CustomerInput>(()=>customer?{
-    name:customer.name,email:customer.email,status:customer.status,
-    registrationDate:customer.registrationDate,creditLimit:customer.creditLimit
-  }:{...emptyCustomer});
-  function set<K extends keyof CustomerInput>(key:K,value:CustomerInput[K]){
-    setDraft(current=>({...current,[key]:value}));
-  }
-  return <CraftStack gap={4}>
-    <CraftAlert title={copy.draft}>{copy.draftText}</CraftAlert>
-    <CraftPanel as={customer?"section":"div"} heading={customer?.name}>
-      <CraftGrid columns={{base:1,md:2}}>
-        <CraftGridItem><CraftTextField label={copy.name} value={draft.name} onChange={value=>set("name",value)}/></CraftGridItem>
-        <CraftGridItem><CraftTextField label={copy.email} type="email" value={draft.email} onChange={value=>set("email",value)}/></CraftGridItem>
-        <CraftGridItem><CraftSelect label={copy.status} value={draft.status}
-          options={[{id:"active",label:copy.activeOne},{id:"inactive",label:copy.inactiveOne}]}
-          onChange={value=>{if(value==="active"||value==="inactive")set("status",value);}}/></CraftGridItem>
-        <CraftGridItem><CraftDatePicker label={copy.date} value={draft.registrationDate||null} onChange={value=>set("registrationDate",value??"")}/></CraftGridItem>
-        <CraftGridItem><CraftCurrencyField label={copy.limit} value={draft.creditLimit} currency="EUR" min={0} max={1_000_000}
-          onChange={value=>set("creditLimit",value)}/></CraftGridItem>
-      </CraftGrid>
     </CraftPanel>
     <CraftLink href={paths.customers} startIcon="chevron-left">{copy.back}</CraftLink>
   </CraftStack>;
