@@ -50,7 +50,10 @@
 .craft-option[data-disabled] { color:var(--craft-color-disabled-ink); background:var(--craft-color-disabled-bg); cursor:not-allowed; }
 .craft-date-input { display:flex; align-items:center; gap:1px; }
 .craft-segment { border-radius: var(--craft-radius-small); font-variant-numeric: tabular-nums; }
-.craft-segment[data-focused] { outline: var(--craft-focus-width) solid var(--craft-color-focus); }
+/* Editable date/time segments need a stable pointer target even for one digit.
+ * Literals (slashes/colons) retain their compact natural size. */
+.craft-segment[role="spinbutton"] { box-sizing:border-box; min-inline-size:24px; min-block-size:24px; padding-inline:var(--craft-space-1); text-align:center; }
+.craft-segment[data-focused] { outline: var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:-1px; }
 .craft-icon-button { display:inline-grid; place-items:center; background:var(--craft-color-surface); border:0; color:var(--craft-color-accent); border-radius:var(--craft-radius-small); width:var(--craft-space-8); height:var(--craft-space-8); cursor:pointer; padding:0; }
 .craft-icon-button[data-hovered] { background:var(--craft-color-soft); }
 .craft-date-group { padding-block: var(--craft-space-1); }

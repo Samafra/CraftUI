@@ -14,7 +14,7 @@ export function FeedbackExamples(){
       :{id,title:"Cambios guardados",description:"El expediente de ejemplo se ha actualizado.",tone:"success"};
     setToasts(items=>[...items,item]);
   }
-  return <section id="feedback" className="demo-card">
+  return <section id="feedback" tabIndex={-1} className="demo-card">
     <h2>Feedback y estados visuales</h2>
     <div className="foundation-group">
       <h3>Avisos y etiquetas</h3>

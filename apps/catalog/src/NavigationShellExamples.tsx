@@ -23,7 +23,7 @@ export function NavigationShellExamples(){
     update();
     return ()=>window.removeEventListener("hashchange",update);
   },[]);
-  return <section id="menus" className="demo-card">
+  return <section id="menus" tabIndex={-1} className="demo-card">
     <h2>Menús y barras de navegación</h2>
     <p>Enlaces reales sincronizados con la ruta del navegador.</p>
     <div className="foundation-group">

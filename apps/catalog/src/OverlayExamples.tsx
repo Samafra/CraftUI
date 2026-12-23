@@ -19,7 +19,7 @@ export function OverlayExamples(){
       setDialog(false);
     } finally {setBusy(false);}
   }
-  return <section id="overlays" className="demo-card">
+  return <section id="overlays" tabIndex={-1} className="demo-card">
     <h2>Diálogos y paneles</h2>
     <div className="foundation-group">
       <h3>Diálogo y confirmación</h3>

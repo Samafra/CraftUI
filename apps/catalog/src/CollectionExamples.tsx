@@ -38,7 +38,7 @@ export function CollectionExamples(){
     if(action==="view")setMessage("Detalle: "+item.label);
     if(action==="remove")setPending({kind,item});
   }
-  return <section id="colecciones" className="demo-card">
+  return <section id="colecciones" tabIndex={-1} className="demo-card">
     <h2>Listas y árboles</h2>
     <p>Selecciona documentos o navega por categorías. Las acciones modifican únicamente los datos ficticios del catálogo.</p>
     <h3>Documentos</h3>

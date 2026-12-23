@@ -9,7 +9,7 @@ const colors: {name:string;token:CraftColorTokenName}[] = [
 ];
 
 export function Foundations() {
-  return <section id="fundamentos" className="demo-card">
+  return <section id="fundamentos" tabIndex={-1} className="demo-card">
     <h2>Fundamentos visuales</h2>
     <div className="foundation-group">
       <h3>Paleta semántica</h3>

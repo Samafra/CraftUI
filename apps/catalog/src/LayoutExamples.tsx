@@ -11,7 +11,7 @@ const summary = [
 /** The example itself uses public primitives, not CSS replicas of their layout. */
 export function LayoutExamples() {
   const [detail,setDetail] = useState(false);
-  return <section id="layout" className="demo-card">
+  return <section id="layout" tabIndex={-1} className="demo-card">
     <h2>Distribución y layout</h2>
     <p>Contenedores, cuadrículas, pilas, separadores y paneles adaptables al ancho de la pantalla.</p>
     <CraftContainer size="full" padding={0}>

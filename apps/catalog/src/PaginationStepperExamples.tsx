@@ -21,7 +21,7 @@ export function PaginationStepperExamples(){
   function go(next:number){
     setIndex(next);setCompleted(false);setError(false);
   }
-  return <section id="paginacion-pasos" className="demo-card">
+  return <section id="paginacion-pasos" tabIndex={-1} className="demo-card">
     <h2>Paginación y pasos</h2>
     <div className="foundation-group">
       <h3>Listado de expedientes</h3>

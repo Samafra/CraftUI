@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a F están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a F y G.1 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -150,3 +150,7 @@ CraftList y CraftTree incorporan colecciones interactivas locales mediante GridL
 - G.3: documentación y ejemplos de consumo; preparación de la aplicación CRUD de H.
 
 Se concretará cada subfase según los hallazgos de la anterior.
+
+## G.1
+
+Auditoría del catálogo completo con axe-core, dos temas y cuatro anchos (320, 390, 768 y 1280 px), navegación por teclado y estados dinámicos. Se corrigen las áreas de interacción de segmentos de fecha y hora y se incorpora salto al contenido, foco de sección y ubicación actual sincronizada con el historial nativo. La revisión automatizada no equivale a una certificación de accesibilidad; queda pendiente la comprobación en macOS. Ver [validación G.1](VALIDATION-G1.md). Próxima subfase: G.2, contratos de internacionalización, textos y formatos.

@@ -35,7 +35,7 @@ export function DataTableExamples(){
   const [deleting,setDeleting]=useState<RecordRow|null>(null);
   const [name,setName]=useState("");
   const [message,setMessage]=useState("");
-  return <section id="tabla-avanzada" className="demo-card">
+  return <section id="tabla-avanzada" tabIndex={-1} className="demo-card">
     <h2>Tabla avanzada de expedientes</h2>
     <p>Filtra, ordena y selecciona expedientes de ejemplo. Los cerrados no se pueden seleccionar ni modificar.</p>
     <CraftDataTable label="Expedientes avanzados" rows={rows} columns={columns} searchable searchLabel="Buscar expedientes"

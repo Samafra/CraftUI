@@ -32,7 +32,7 @@ export function RemoteTableExamples(){
   const current=result?.attempt===attempt?result:null;
   const retry=()=>setAttempt(previous=>({query:previous.query,fail:false}));
   const state:CraftRemoteTableState=!current?{status:"loading"}:current.data?{status:"ready"}:{status:"error",message:current.error,onRetry:retry};
-  return <section id="tabla-remota" className="demo-card">
+  return <section id="tabla-remota" tabIndex={-1} className="demo-card">
     <h2>Tabla de expedientes remotos</h2>
     <p>Servicio asíncrono simulado: cada consulta devuelve solo una página y el total de coincidencias.</p>
     <CraftDataTable label="Expedientes remotos" columns={columns} rows={current?.data?.rows??[]}

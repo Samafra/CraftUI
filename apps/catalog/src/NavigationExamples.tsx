@@ -14,7 +14,7 @@ export function NavigationExamples() {
     {id:"notes",label:"Notas",icon:"edit",panel:<NotesPanel/>},
     {id:"history",label:"Historial de movimientos",panel:<p>Todavía no hay movimientos.</p>},
   ];
-  return <section id="navegacion" className="demo-card">
+  return <section id="navegacion" tabIndex={-1} className="demo-card">
     <h2>Navegación</h2>
     <div className="foundation-group">
       <h3>Enlaces</h3>

@@ -140,3 +140,7 @@ La opción remote define una consulta completa controlada, total de coincidencia
 ## Colecciones F.3
 
 GridList y Tree de React Aria proporcionan navegación y celdas que admiten botones de acción. Los tipos públicos usan ids string y arrays readonly, sin exponer claves ni el sentinel all de React Aria. Un índice único normaliza los elementos, sus permisos y las ramas; los ids ya visitados cortan referencias repetidas. La selección múltiple del árbol mergea claves visibles con las de descendientes contraídos; la expansión conserva las ramas internas al cerrar sus ancestros. Las operaciones de negocio pertenecen al consumidor. Los estilos están acotados a las clases CraftUI y la sangría es lógica y limitada. Ver [colecciones](COLLECTIONS.md).
+
+## Accesibilidad transversal G.1
+
+El catálogo mantiene la navegación nativa por fragmentos: el enlace de salto permite omitir la navegación lateral; el contenido y las secciones admiten foco programático sin añadir paradas a Tab. El estado hashchange determina aria-current="location" y el orden del índice coincide con el del documento. Los segmentos editables de fecha y hora tienen áreas mínimas de 24 × 24 píxeles CSS, conservando el comportamiento de React Aria. Los separadores literales no se convierten en controles. La auditoría usa axe-core en el navegador existente, sin dependencias nuevas, y comprueba el desbordamiento de la página y límites de overlays. Ver [validación G.1](VALIDATION-G1.md).

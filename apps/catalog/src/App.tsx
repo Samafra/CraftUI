@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {isCraftThemeMode} from "@craftui/theme";
 import {readThemePreference, updateThemePreference} from "./themePreference";
 import {Foundations} from "./Foundations";
@@ -36,8 +36,23 @@ const columns: CraftColumn<Customer>[] = [
   { id: "active", label: "Estado", render: (r) => <span className={r.active ? "status active" : "status inactive"}>{r.active ? "Activo" : "Inactivo"}</span> },
 ];
 
+// Keep the sidebar in the same order as the sections in the document.
+const catalogSections=[
+  {id:"inicio",label:"Introducción"},{id:"acciones",label:"Acciones"},{id:"formularios",label:"Formularios"},
+  {id:"datos",label:"Datos"},{id:"tabla-avanzada",label:"Tabla avanzada"},{id:"tabla-remota",label:"Tabla remota"},
+  {id:"colecciones",label:"Listas y árboles"},{id:"navegacion",label:"Navegación"},{id:"menus",label:"Menús y barras"},
+  {id:"paginacion-pasos",label:"Paginación y pasos"},{id:"feedback",label:"Feedback y estados"},
+  {id:"overlays",label:"Diálogos y paneles"},{id:"fundamentos",label:"Fundamentos"},{id:"layout",label:"Layout"},
+];
+const currentHash=()=>window.location.hash.slice(1)||"inicio";
 export function App() {
   const [theme, setTheme] = useState(readThemePreference);
+  const [currentSection,setCurrentSection]=useState(currentHash);
+  useEffect(()=>{
+    const sync=()=>setCurrentSection(currentHash());
+    window.addEventListener("hashchange",sync);
+    return ()=>window.removeEventListener("hashchange",sync);
+  },[]);
   const [name, setName] = useState("");
   const [type, setType] = useState<string | null>("personal");
   const [date, setDate] = useState<string | null>("2026-12-21");
@@ -48,29 +63,18 @@ export function App() {
 
   return (
     <div className="lab">
+      <a className="catalog-skip-link" href="#inicio">Saltar al contenido principal</a>
       <aside className="sidebar">
         <a className="brand" href="#inicio"><CraftIcon name="layers" size={25}/> CraftUI</a>
         <p className="sidebar-subtitle">Laboratorio de componentes</p>
         <nav aria-label="Secciones">
-          <a href="#inicio">Introducción</a>
-          <a href="#acciones">Acciones</a>
-          <a href="#formularios">Formularios</a>
-          <a href="#datos">Datos</a>
-          <a href="#tabla-avanzada">Tabla avanzada</a>
-          <a href="#tabla-remota">Tabla remota</a>
-          <a href="#colecciones">Listas y árboles</a>
-          <a href="#navegacion">Navegación</a>
-          <a href="#menus">Menús y barras</a>
-          <a href="#paginacion-pasos">Paginación y pasos</a>
-          <a href="#feedback">Feedback y estados</a>
-          <a href="#overlays">Diálogos y paneles</a>
-          <a href="#fundamentos">Fundamentos</a>
-          <a href="#layout">Layout</a>
+          {catalogSections.map(section=><a key={section.id} href={"#"+section.id}
+            aria-current={currentSection===section.id?"location":undefined}>{section.label}</a>)}
         </nav>
-        <div className="sidebar-footer">Fase F.3 · Catálogo</div>
+        <div className="sidebar-footer">Fase G.1 · Catálogo</div>
       </aside>
 
-      <main id="inicio">
+      <main id="inicio" tabIndex={-1}>
         <header className="page-heading">
           <div><h1>Biblioteca empresarial</h1><p>Componentes React e identidad visual propia.</p></div>
           <div className="theme-picker">
@@ -85,7 +89,7 @@ export function App() {
         </header>
         <div className="notice"><CraftIcon name="check-circle" size={20}/><div><strong>Controles y layout, una API coherente.</strong><p>Prueba los controles con el teclado o el trackpad.</p></div></div>
 
-        <section id="acciones" className="demo-card">
+        <section id="acciones" tabIndex={-1} className="demo-card">
           <h2>Acciones y diálogos</h2>
           <p>Variantes, estados y confirmación de una acción.</p>
           <div className="button-row">
@@ -99,7 +103,7 @@ export function App() {
           <ActionExamples/>
         </section>
 
-        <section id="formularios" className="demo-card">
+        <section id="formularios" tabIndex={-1} className="demo-card">
           <h2>Formulario de registro</h2>
           <p>Campos tipados, selección y fecha de alta.</p>
           <form onSubmit={(event) => {
@@ -122,21 +126,21 @@ export function App() {
           <ComplexFormExamples/>
         </section>
 
-        <section id="datos" className="demo-card">
+        <section id="datos" tabIndex={-1} className="demo-card">
           <div className="section-heading"><div><h2>Clientes de ejemplo</h2><p>Organiza, selecciona y pagina registros.</p></div><span className="tag">{customers.length} registros</span></div>
           <CraftDataTable label="Clientes" rows={customers} columns={columns} selectedId={selectedId} onSelectionChange={setSelectedId}/>
           <p className="selection" aria-live="polite">{selectedId ? "Seleccionado: " + customers.find(c => c.id === selectedId)?.name : "Ningún cliente seleccionado"}</p>
         </section>
+        <DataTableExamples/>
+        <RemoteTableExamples/>
+        <CollectionExamples/>
         <NavigationExamples/>
         <NavigationShellExamples/>
         <PaginationStepperExamples/>
         <FeedbackExamples/>
         <OverlayExamples/>
-        <DataTableExamples/>
-        <RemoteTableExamples/>
-        <CollectionExamples/>
-        <LayoutExamples/>
         <Foundations/>
+        <LayoutExamples/>
       </main>
 
       <CraftDialog open={dialog} onOpenChange={setDialog} title="Confirmar registro" confirmLabel="Confirmar"
