@@ -25,3 +25,9 @@ Ejecuta `npm run validate && npm run dev:catalog`. En «Listas y árboles»:
 3. Revisa tema oscuro, ventana estrecha y Restaurar colecciones.
 
 Pendiente de confirmación en el Mac del usuario, incluidas las últimas fases no confirmadas explícitamente.
+
+## Ajuste posterior: timeout de Vitest en macOS Monterey
+
+23 de diciembre de 2026. El usuario informó un timeout de 5000 ms en la prueba de búsqueda, ordenación y paginación de `dataTableAdvanced.test.tsx` durante F.2. En Linux x86_64 con Node 24.24.0, la prueba aislada pasó en 643 ms con el código de F.3 (6/6 pruebas del archivo), por lo que no se reprodujo el timeout. La saturación por concurrencia es una hipótesis razonable, no una causa confirmada en macOS.
+
+Se limitó Vitest a dos workers simultáneos y 15 segundos por prueba; no se modificaron las pruebas, las aserciones, las dependencias, el código de ejecución ni se añadieron reintentos. `npm run validate` pasó completo: compilación, tipado, 103/103 pruebas (17 archivos, 20,13 s de Vitest) y consumidor externo. No se repitió Playwright por ser un cambio exclusivamente en la configuración de Vitest y documentación. Falta validar en el Mac del usuario.

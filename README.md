@@ -31,6 +31,8 @@ npm run dev:catalog
 
 Abre la URL que muestra Vite (habitualmente <http://localhost:5173>). Finaliza el servidor con Ctrl+C. Se requiere Node 22.12 o posterior dentro de la serie 22, o Node 24. En macOS Monterey Intel, probar primero con Node 22.x (no se garantiza soporte oficial de un sistema operativo fuera de mantenimiento).
 
+La validación de Vitest limita la concurrencia a dos workers y el tiempo máximo individual a 15 segundos para reducir fallos por saturación en equipos Intel antiguos. No se omiten pruebas ni se reintentan fallos automáticamente. Si el equipo continúa agotando el tiempo, prueba de forma aislada con `npx vitest run tests/dataTableAdvanced.test.tsx --maxWorkers=1` después de compilar.
+
 El catálogo muestra botones, grupos y menús de acción, campos de texto, texto multilínea, número, moneda, contraseña, búsqueda, checkbox, radio, switch, selector simple, combobox, selector múltiple, fecha, diálogo, tabla, fundamentos visuales y siete componentes de layout. El selector Tema permite elegir Claro, Oscuro o Sistema y guarda la preferencia en el navegador. Usa registros ficticios en memoria; no se comunica con un servicio ni persiste datos. `npm run dev` compila previamente la biblioteca. Si cambias un paquete, vuelve a compilarlo para actualizar el catálogo; las modificaciones del propio catálogo se recargan con Vite.
 
 ## Paquetes
