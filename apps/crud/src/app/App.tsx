@@ -1,12 +1,14 @@
-import {useEffect,useRef,useState,useSyncExternalStore} from "react";
+import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from "react";
 import {CraftBreadcrumb,CraftContainer,CraftIcon,CraftNavigationBar,CraftProvider,CraftSidebar} from "@craftui/react";
 import type {CraftBreadcrumbItem,CraftNavigationLinkItem} from "@craftui/react";
 import {applyCraftTheme,isCraftThemeMode} from "@craftui/theme";
 import {appCopy} from "./copy";
 import {isAppLocale,readLocale,readTheme,savePreference} from "./preferences";
 import {parseRoute,paths} from "./routes";
-import {previewCustomers} from "../domain/previewCustomers";
-import {CustomersPage,DetailPage,DraftPage,HomePage,MissingPage} from "../pages/CustomerPages";
+import {useRequest} from "../features/useRequest";
+import {loadCustomer} from "../features/customerRead";
+import {CustomerHttpError} from "../services/httpCustomerReader";
+import {CustomersPage,DetailPage,DraftPage,HomePage,MissingPage,ReadFeedback} from "../pages/CustomerPages";
 
 function subscribe(callback:()=>void){
   window.addEventListener("hashchange",callback);
@@ -19,8 +21,12 @@ export function App(){
   const [theme,setTheme]=useState(readTheme);
   const [locale,setLocale]=useState(readLocale);
   const copy=appCopy[locale];
-  const customer="id" in route?previewCustomers.find(row=>row.id===route.id):undefined;
-  const missing=("id" in route&&!customer);
+  const id="id" in route?route.id:null;
+  const [attempt,setAttempt]=useState(0);
+  const request=useMemo(()=>id===null?null:{id,hash,attempt},[id,hash,attempt]);
+  const result=useRequest(request,loadCustomer);
+  const customer=result.status==="ready"?result.data:undefined;
+  const missing=id!==null&&result.status==="error"&&result.error instanceof CustomerHttpError&&result.error.status===404;
   const title=missing?copy.missing:copy[route.kind];
   const heading=useRef<HTMLHeadingElement>(null);
   const lastHash=useRef(hash);
@@ -75,7 +81,8 @@ export function App(){
             route.kind==="new"?<DraftPage copy={copy}/>:
             route.kind==="detail"&&customer?<DetailPage customer={customer} copy={copy}/>:
             route.kind==="edit"&&customer?<DraftPage customer={customer} copy={copy}/>:
-            <MissingPage copy={copy} customer={missing}/>}
+            missing||route.kind==="notFound"?<MissingPage copy={copy} customer={missing}/>:
+            <ReadFeedback copy={copy} failed={result.status==="error"} retry={()=>setAttempt(a=>a+1)}/>}
         </div>
       </CraftContainer>
     </div>

@@ -60,6 +60,7 @@ test("tema e idioma persistentes, adaptación y auditoría de la nueva aplicaci�
   for(const route of ["Nou client","Clients"]){
     await page.getByRole("navigation",{name:"Navegació principal"}).getByRole("link",{name:route,exact:true}).click();
     await expect(page.getByRole("heading",{level:1})).toHaveText(route);
+    if(route==="Clients")await expect(page.getByText("Ana García")).toBeVisible();
     const report=await page.evaluate(async()=>{
       const axe=(window as unknown as {axe:{run:(options:unknown)=>Promise<{violations:unknown[]}>}}).axe;
       return (await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}})).violations;
@@ -67,4 +68,63 @@ test("tema e idioma persistentes, adaptación y auditoría de la nueva aplicaci�
     expect(report).toEqual([]);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
+});
+
+test("lectura HTTP real: páginas, filtros, orden, error y reintento",async({page})=>{
+  const first=page.waitForResponse(r=>r.url().includes("/api/customers?")&&r.status()===200);
+  await page.goto("/#/clientes");
+  expect((await first).request().method()).toBe("GET");
+  const grid=page.getByRole("grid",{name:"Clientes"});
+  await expect(grid.getByText("Ana García")).toBeVisible();
+  await expect(page.getByText("1–5 de 12 registros")).toBeVisible();
+  await page.getByRole("button",{name:"Siguiente",exact:true}).click();
+  await expect(grid.getByText("Álvaro López")).toBeVisible();
+  await expect(grid.getByText("Ana García")).toHaveCount(0);
+  await page.getByRole("columnheader",{name:"Nombre"}).click();
+  await expect(grid.getByText("Álvaro López")).toBeVisible();
+  await expect(page.getByText("1–5 de 12 registros")).toBeVisible();
+  await page.getByRole("button",{name:"Todos Estado"}).click();
+  await page.getByRole("option",{name:"Inactivo",exact:true}).click();
+  await expect(page.getByText("1–4 de 4 registros")).toBeVisible();
+  const search=page.getByRole("searchbox",{name:"Buscar registros"});
+  await search.fill("Sin resultados");
+  await expect(page.getByText("No hay registros que coincidan con los filtros.")).toBeVisible();
+  await search.fill("");
+  await expect(page.getByText("1–4 de 4 registros")).toBeVisible();
+  const failure=page.waitForResponse(r=>r.url().includes("/api/customers?")&&r.status()===500);
+  await page.getByRole("button",{name:"Simular error HTTP"}).click();
+  await failure;
+  await expect(page.getByRole("alert")).toHaveText("No se han podido cargar los datos.");
+  await page.getByRole("button",{name:"Reintentar"}).click();
+  await expect(page.getByText("1–4 de 4 registros")).toBeVisible();
+  // Simulate a change in total between reads (mutations are not available in H.2).
+  // The next page is out of range; the application must request page one again.
+  await page.getByRole("button",{name:"Limpiar filtro: Estado"}).click();
+  await expect(page.getByText("1–5 de 12 registros")).toBeVisible();
+  await page.route(/\/api\/customers\?/,async route=>{
+    const params=new URL(route.request().url()).searchParams;
+    if(params.get("page")==="2"){
+      await route.fulfill({status:200,json:{rows:[],totalItems:3}});
+    }else await route.continue();
+  });
+  const corrected=page.waitForRequest(r=>r.url().includes("/api/customers?")&&new URL(r.url()).searchParams.get("page")==="1");
+  await page.getByRole("button",{name:"Siguiente",exact:true}).click();
+  await corrected;
+  await expect(page.getByText("1–5 de 12 registros")).toBeVisible();
+});
+test("no muestra una respuesta obsoleta al cambiar búsqueda o abandonar detalle",async({page})=>{
+  await page.goto("/#/clientes");
+  const search=page.getByRole("searchbox",{name:"Buscar registros"});
+  await search.fill("ana");
+  await search.fill("Bruno");
+  await expect(page.getByRole("grid").getByText("Bruno Costa")).toBeVisible();
+  await expect(page.getByText("Ana García")).toHaveCount(0);
+  // Start a real detail request; navigate away before the server latency has elapsed.
+  await page.getByRole("button",{name:"Acciones de c002"}).click();
+  const request=page.waitForRequest(r=>r.url().endsWith("/api/customers/c002"));
+  await page.getByRole("menuitem",{name:"Ver detalle"}).click();
+  await request;
+  await page.getByRole("navigation",{name:"Navegación principal"}).getByRole("link",{name:"Nuevo cliente"}).click();
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Nuevo cliente");
+  await expect(page.getByRole("textbox",{name:"Nombre",exact:true})).toHaveValue("");
 });

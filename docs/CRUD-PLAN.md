@@ -1,6 +1,6 @@
 # Fase H — Aplicación CRUD empresarial de referencia
 
-Plan fijado en G.3. H.1 está implementada: consulta la [guía del workspace](../apps/crud/README.md). H.2–H.4 siguen siendo objetivos previstos. El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operarán contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
+Plan fijado en G.3. H.1 y H.2 están implementadas: consulta la [guía del workspace](../apps/crud/README.md). H.3–H.4 siguen siendo objetivos previstos. El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operarán contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
 
 ## Alcance funcional
 
@@ -63,7 +63,7 @@ Alta y edición comparten un tipo NewCustomer/CustomerInput sin id. El servidor 
 
 La consulta del listado representa CraftRemoteTableQuery: page, pageSize, search, filtro status y sortColumn/sortDirection cuando se solicita orden. El adaptador serializará con URLSearchParams. Los parámetros no reconocidos, inválidos o fuera de los límites definidos devolverán un error controlado. La colección se filtra primero, ordena con criterio estable y pagina por último. totalItems es la cantidad filtrada anterior al recorte. Una búsqueda sin resultados devuelve 200 con rows vacío y totalItems 0.
 
-Errores previstos: 400 para entrada inválida, 404 para id inexistente, 409 para conflicto de negocio (si se incluye), 500 para fallo interno controlado. Forma de error JSON: code (estable para lógica), message (mensaje seguro), fieldErrors opcional por clave de formulario. La app no muestra stack traces ni considera cualquier respuesta HTTP resuelta como un éxito; comprueba el estado y valida el JSON. No se asume que TypeScript valida datos en runtime.
+Errores previstos: 400 para entrada inválida, 404 para id inexistente, 405 para métodos de escritura aún no habilitados, 409 para conflicto de negocio (si se incluye), 500 para fallo interno controlado. Forma de error JSON: code (estable para lógica), message (mensaje seguro), fieldErrors opcional por clave de formulario. La app no muestra stack traces ni considera cualquier respuesta HTTP resuelta como un éxito; comprueba el estado y valida el JSON. No se asume que TypeScript valida datos en runtime.
 
 La interfaz de servicio separará list(query, signal), get(id, signal), create(input), update(id, input) y remove(id). Las consultas admiten AbortSignal. El servicio HTTP es sustituible en pruebas por una implementación falsa. Los contratos no exponen clases de React Aria ni dependencias internas de CraftUI.
 

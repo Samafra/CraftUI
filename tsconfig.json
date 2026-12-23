@@ -4,6 +4,7 @@
     "apps/catalog/src",
     "apps/catalog/vite.config.ts",
     "apps/crud/src",
+    "apps/crud/server",
     "apps/crud/vite.config.ts",
     "tests/*.test.tsx",
     "e2e",

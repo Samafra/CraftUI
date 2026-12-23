@@ -30,3 +30,8 @@ export interface CustomerService {
 export const initialCustomerQuery:Readonly<CustomerQuery>={
   page:1,pageSize:10,search:"",status:null,sort:null
 };
+
+export function isSortColumn(value:unknown):value is CustomerSortColumn{
+  return value==="name"||value==="email"||value==="status"||value==="registrationDate"||value==="creditLimit";
+}
+export type CustomerReader=Pick<CustomerService,"list"|"get">;

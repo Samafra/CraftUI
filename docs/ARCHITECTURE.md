@@ -156,3 +156,7 @@ La [guía práctica](GETTING-STARTED.md) reúne los patrones públicos y los [ej
 ## Aplicación consumidora H.1
 
 El workspace @craftui/crud usa exports públicos de React y Theme, sin dependencia directa de React Aria ni del catálogo. La navegación sigue el hash nativo mediante useSyncExternalStore, sin router adicional; la tabla de demostración, el detalle y los borradores no se conectan a un servicio. Las rutas validan ids y escapes, sincronizan el título y enfocan el encabezado en navegación. Las preferencias de tema e idioma se almacenan bajo craftui.crud.*. Los tipos de dominio y CustomerService no dependen de React, y se preparan para un adaptador HTTP en H.2. Ver [guía CRUD](../apps/crud/README.md).
+
+## Lectura HTTP H.2
+
+El servidor Node es dueño de los doce registros ficticios. Vite dev/preview inicia un listener HTTP en 127.0.0.1 con puerto efímero y configura un proxy /api de mismo origen, cerrándolo con el servidor Vite. El build estático no inicia ni contiene el backend. El servicio valida parámetros, filtra antes de ordenar y paginar y responde con totalItems independiente de rows. El adaptador HTTP valida JSON desconocido, no confía en un cast TypeScript. useRequest asocia la respuesta a la identidad del intento y aborta al cambiar o desmontar; la tabla corrige consulta fuera de rango antes de presentar datos. Se distinguen HTTP 404, fallo, carga y vacío. Métodos de escritura devuelven 405 hasta H.3/H.4. Ver [contrato HTTP de lectura](../apps/crud/README.md).
