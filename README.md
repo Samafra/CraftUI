@@ -2,7 +2,7 @@
 
 Biblioteca independiente de componentes React para aplicaciones empresariales y futuras aplicaciones escritas en CraftScript. Identidad visual y API propias; no depende de ABSIS ni de recursos propietarios.
 
-**Estado:** F.2. Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
+**Estado:** F.3. Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
 
 ## Ejecutar en local
 
@@ -73,6 +73,7 @@ export function App() {
 - [Validación de E.5](docs/VALIDATION-E5.md).
 - [Validación de F.1](docs/VALIDATION-F1.md).
 - [Validación de F.2](docs/VALIDATION-F2.md).
+- [Validación de F.3](docs/VALIDATION-F3.md).
 
 
 ## Documentación
@@ -93,6 +94,7 @@ export function App() {
 - [Diálogos y paneles superpuestos](docs/OVERLAYS.md).
 - [Tabla avanzada de datos](docs/DATA-TABLE.md).
 - [Tabla de datos remotos](docs/DATA-TABLE-REMOTE.md).
+- [Listas y árboles](docs/COLLECTIONS.md).
 - [Catálogo y hoja de ruta](docs/ROADMAP.md).
 - [Guía de consumo](docs/CONSUMER.md).
 - [Normas de colaboración](AGENTS.md).

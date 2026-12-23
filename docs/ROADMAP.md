@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a E y las subfases F.1 y F.2 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a F están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -138,3 +138,15 @@ CraftDataTable conserva la API de selección simple y paginación compacta; aña
 ## F.2
 
 CraftDataTable incorpora un contrato remoto controlado con consulta atómica y datos ya paginados, estados de carga/error/vacío, reintento opcional, selección entre páginas y filtro/orden remotos sin predicados locales. El catálogo simula un servicio asíncrono cancelable. Próxima subfase: F.3 (List y Tree, selección y operaciones de colecciones).
+
+## F.3
+
+CraftList y CraftTree incorporan colecciones interactivas locales mediante GridList y Tree de React Aria, con selección simple/múltiple, expansión controlada o interna, acciones por elemento, contenido personalizado y estados vacío/deshabilitado. El catálogo demuestra retirada confirmada de documentos y ramas y restaura datos ficticios. Finaliza la implementación de F; sigue pendiente la confirmación local del usuario.
+
+## G (subdivisión propuesta)
+
+- G.1: revisión del catálogo y auditoría transversal de accesibilidad y adaptación.
+- G.2: contratos de internacionalización, textos y formatos.
+- G.3: documentación y ejemplos de consumo; preparación de la aplicación CRUD de H.
+
+Se concretará cada subfase según los hallazgos de la anterior.

@@ -142,11 +142,11 @@ test("Panel y separadores conservan tokens en ambos temas",async ({page})=>{
 });
 
 test("menú de acciones: teclado, opción deshabilitada, Escape y restauración del foco",async({page})=>{
-  const trigger=page.getByRole("button",{name:"Acciones de cliente"});
+  const trigger=page.getByRole("button",{name:"Acciones de cliente",exact:true});
   await expect(trigger).toHaveAttribute("aria-haspopup",/^(menu|true)$/);
   await trigger.focus();
   await page.keyboard.press("ArrowDown");
-  const menu=page.getByRole("menu",{name:"Acciones de cliente"});
+  const menu=page.getByRole("menu",{name:"Acciones de cliente",exact:true});
   await expect(menu).toBeVisible();
   await expect(menu.getByRole("menuitem",{name:"Consultar"})).toBeFocused();
   await expect(menu.getByRole("menuitem",{name:"Duplicar no disponible"})).toBeDisabled();
@@ -177,7 +177,7 @@ test("SplitButton, grupo e iconos: acciones independientes y menú oscuro",async
   await expect(page.getByText("Opción de guardado: borrador")).toBeVisible();
   await expect(page.getByRole("menu")).toHaveCount(0);
   await page.setViewportSize({width:390,height:844});
-  await page.getByRole("button",{name:"Acciones de cliente"}).click();
+  await page.getByRole("button",{name:"Acciones de cliente",exact:true}).click();
   await expect(page.getByRole("menuitem",{name:"Eliminar registro de ejemplo"})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
@@ -857,5 +857,61 @@ test("tabla remota carga, error y reintento sin filas obsoletas; vacío en tema 
   await section.getByRole("searchbox",{name:"Buscar expedientes remotos"}).fill("No existe");
   await expect(table.getByText("No hay registros que coincidan con los filtros.")).toBeVisible();
   await expect(pagination.getByText("0–0 de 0 registros")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test("lista interactiva: teclado, multiselección, acción y retirada confirmada",async({page})=>{
+  const section=page.locator("#colecciones");
+  const list=section.getByRole("grid",{name:"Documentos de expediente"});
+  const first=list.getByRole("row",{name:/Contrato inicial/});
+  await first.focus();
+  await expect(first).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(section.getByText("Detalle: Contrato inicial")).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(section.getByText("Documentos seleccionados: 1")).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await expect(list.getByRole("row",{name:/Justificante/})).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(section.getByText("Documentos seleccionados: 2")).toBeVisible();
+  await expect(list.getByRole("checkbox",{name:/^Seleccionar Archivo protegido/})).toBeDisabled();
+  await list.getByRole("button",{name:"Acciones de Contrato inicial"}).click();
+  await page.getByRole("menuitem",{name:"Retirar elemento",exact:true}).click();
+  const confirm=page.getByRole("alertdialog",{name:"Retirar elemento"});
+  await confirm.getByRole("button",{name:"Confirmar retirada"}).click();
+  await expect(first).toHaveCount(0);
+  await expect(section.getByText("Documentos seleccionados: 1")).toBeVisible();
+});
+
+test("árbol: teclado, selección contraída, acciones de rama y tema oscuro móvil",async({page})=>{
+  await page.getByLabel("Tema",{exact:true}).selectOption("dark");
+  await page.setViewportSize({width:390,height:844});
+  const section=page.locator("#colecciones");
+  const tree=section.getByRole("treegrid",{name:"Categorías de clientes"});
+  const parent=tree.getByRole("row",{name:"Clientes",exact:true});
+  await parent.focus();
+  await expect(parent).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const child=tree.getByRole("row",{name:"Particulares",exact:true});
+  await expect(child).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(child).toHaveAttribute("aria-expanded","true");
+  await page.keyboard.press("ArrowDown");
+  const leaf=tree.getByRole("row",{name:/^Activos(?: |$)/});
+  await expect(leaf).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(section.getByText("Categorías seleccionadas: 1")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await expect(child).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(leaf).toHaveCount(0);
+  await expect(section.getByText("Categorías seleccionadas: 1")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(tree.getByRole("checkbox",{name:/^Seleccionar Activos/})).toBeChecked();
+  await tree.getByRole("button",{name:"Acciones de Particulares"}).click();
+  await page.getByRole("menuitem",{name:"Retirar elemento",exact:true}).click();
+  await page.getByRole("alertdialog",{name:"Retirar elemento"}).getByRole("button",{name:"Confirmar retirada"}).click();
+  await expect(child).toHaveCount(0);
+  await expect(section.getByText("Categorías seleccionadas: 0")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

@@ -83,3 +83,5 @@ Consulta también [tabla avanzada de datos](DATA-TABLE.md) para búsqueda, filtr
 Las declaraciones `.d.ts`, los exports y la API son la base del futuro consumidor CraftScript. En esta fase solo se ha validado TypeScript y React; no se ha probado aún el compilador CraftScript.
 
 Para servicios asíncronos, consulta el [contrato de datos remotos](DATA-TABLE-REMOTE.md): consulta controlada, resultados parciales y estados de solicitud sin dependencia de un cliente HTTP.
+
+Para listas interactivas y jerarquías con selección, expansión y acciones, consulta [CraftList y CraftTree](COLLECTIONS.md).

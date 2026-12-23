@@ -522,3 +522,20 @@
 
 /* Remote request feedback stays outside the busy grid so it can be announced. */
 .craft-table-status { display:flex; flex-wrap:wrap; align-items:center; gap:var(--craft-space-3); padding:var(--craft-space-3); background:var(--craft-color-soft); color:var(--craft-color-ink); border-block-end:1px solid var(--craft-color-divider); }
+
+/* F.3: interactive grid list / treegrid, with shared scoped item presentation. */
+.craft-collection { min-inline-size:0; border:1px solid var(--craft-color-line); border-radius:var(--craft-radius-panel); background:var(--craft-color-surface); color:var(--craft-color-ink); padding:var(--craft-space-1); }
+.craft-collection-row { display:flex; align-items:center; gap:var(--craft-space-2); padding:var(--craft-space-2); min-inline-size:0; border-radius:var(--craft-radius-small); border-block-end:1px solid var(--craft-color-divider); font-size:var(--craft-font-sm); }
+.craft-collection-row[data-hovered]:not([data-disabled]):not([data-selected]) { background:var(--craft-color-soft); }
+.craft-collection-row[data-selected] { background:var(--craft-color-selected); }
+.craft-collection-row[data-focus-visible] { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:-2px; }
+.craft-collection-row[data-disabled] { color:var(--craft-color-muted); cursor:not-allowed; }
+.craft-collection-row[data-selection-mode]:not([data-disabled]) { cursor:pointer; }
+.craft-collection-check,.craft-collection-icon { flex:none; }
+.craft-collection-copy { flex:1; min-inline-size:0; overflow-wrap:anywhere; display:flex; flex-direction:column; gap:var(--craft-space-1); }
+.craft-collection-label { font-weight:var(--craft-weight-semibold); }
+.craft-collection-description { color:var(--craft-color-muted); font-size:var(--craft-font-xs); }
+.craft-collection-empty { display:block; padding:var(--craft-space-4); text-align:center; }
+.craft-tree-content { display:flex; box-sizing:border-box; align-items:center; gap:var(--craft-space-2); width:100%; min-inline-size:0; }
+.craft-tree-chevron,.craft-tree-spacer { flex:none; inline-size:var(--craft-control-sm); }
+.craft-tree-chevron[data-disabled] { cursor:not-allowed; }

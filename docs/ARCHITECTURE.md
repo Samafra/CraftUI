@@ -136,3 +136,7 @@ CraftDataTable mantiene React Aria Table como motor de interacciones de cuadríc
 ## Tabla remota F.2
 
 La opción remote define una consulta completa controlada, total de coincidencias, estado de solicitud y filtros declarativos. La rama remota del DataTable entrega las filas recibidas directamente a React Aria, sin ejecutar filtros, ordenación o paginación local. Cada interacción emite una consulta indivisible; solo la aplicación decide cómo obtener datos y reconciliar la última página o los ids eliminados. Estados de carga/error ocultan filas antiguas y deshabilitan navegación; los mensajes viven fuera de la región aria-busy. El catálogo demuestra cancelación y asociación entre petición y respuesta por identidad de intento. Ver [contrato remoto](DATA-TABLE-REMOTE.md).
+
+## Colecciones F.3
+
+GridList y Tree de React Aria proporcionan navegación y celdas que admiten botones de acción. Los tipos públicos usan ids string y arrays readonly, sin exponer claves ni el sentinel all de React Aria. Un índice único normaliza los elementos, sus permisos y las ramas; los ids ya visitados cortan referencias repetidas. La selección múltiple del árbol mergea claves visibles con las de descendientes contraídos; la expansión conserva las ramas internas al cerrar sus ancestros. Las operaciones de negocio pertenecen al consumidor. Los estilos están acotados a las clases CraftUI y la sangría es lógica y limitada. Ver [colecciones](COLLECTIONS.md).
