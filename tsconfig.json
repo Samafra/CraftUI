@@ -3,6 +3,8 @@
   "include": [
     "apps/catalog/src",
     "apps/catalog/vite.config.ts",
+    "apps/crud/src",
+    "apps/crud/vite.config.ts",
     "tests/*.test.tsx",
     "e2e",
     "vite.config.ts",

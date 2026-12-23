@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a G están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a G y H.1 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -171,3 +171,7 @@ Guía práctica de uso, ejemplos completos para construir un consumidor React in
 - H.4: baja confirmada remota, integración y auditoría del flujo completo.
 
 El plan detallado y los criterios están en [CRUD-PLAN.md](CRUD-PLAN.md). I abordará la integración del compilador CraftScript sobre el consumidor y servicio de H, con pruebas reales de compatibilidad. Próxima subfase: H.1.
+
+## H.1
+
+Workspace independiente @craftui/crud, navegación nativa por fragmentos, Inicio/Clientes/Nuevo/Detalle/Editar y recuperación de rutas inválidas; shell responsive, tema e idioma persistentes, contratos de dominio y servicio. Las tres filas son datos de demostración locales y los formularios borradores sin guardado. No se ha implementado HTTP ni mutaciones. Ver [guía del workspace](../apps/crud/README.md) y [validación](VALIDATION-H1.md). Próxima subfase: H.2, servicio HTTP y lectura remota.

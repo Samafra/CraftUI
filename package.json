@@ -9,12 +9,13 @@
     "dev:catalog": "npm run dev -w @craftui/catalog --",
     "typecheck": "npm run build:packages && npm run typecheck:built",
     "typecheck:built": "tsc --noEmit",
-    "build": "npm run clean && npm run build:packages && npm run build -w @craftui/catalog",
+    "build": "npm run clean && npm run build:packages && npm run build -w @craftui/catalog && npm run build -w @craftui/crud",
     "test": "npm run build:packages && vitest run",
     "test:consumer": "node scripts/test-consumer.mjs",
     "test:e2e": "npm run build:packages && playwright test",
     "test:e2e:built": "playwright test",
-    "validate": "npm run build && npm run typecheck:built && vitest run && npm run test:consumer"
+    "validate": "npm run build && npm run typecheck:built && vitest run && npm run test:consumer",
+    "dev:crud": "npm run dev -w @craftui/crud --"
   },
   "type": "module",
   "devDependencies": {

@@ -152,3 +152,7 @@ CraftProvider delimita el contexto propio y el I18nProvider de React Aria sin in
 ## Documentación y preparación del consumidor G.3
 
 La [guía práctica](GETTING-STARTED.md) reúne los patrones públicos y los [ejemplos](EXAMPLES.md) permiten practicar estado controlado y consultas asíncronas sin integrar aún un servicio real. El [plan de H](CRUD-PLAN.md) separa dominio, servicio HTTP y aplicación consumidora; fija el contrato de consulta atómica y las reglas de reconciliación de las escrituras. No se modifica la API ni el runtime de CraftUI en G.3.
+
+## Aplicación consumidora H.1
+
+El workspace @craftui/crud usa exports públicos de React y Theme, sin dependencia directa de React Aria ni del catálogo. La navegación sigue el hash nativo mediante useSyncExternalStore, sin router adicional; la tabla de demostración, el detalle y los borradores no se conectan a un servicio. Las rutas validan ids y escapes, sincronizan el título y enfocan el encabezado en navegación. Las preferencias de tema e idioma se almacenan bajo craftui.crud.*. Los tipos de dominio y CustomerService no dependen de React, y se preparan para un adaptador HTTP en H.2. Ver [guía CRUD](../apps/crud/README.md).

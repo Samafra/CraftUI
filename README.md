@@ -2,7 +2,7 @@
 
 Biblioteca independiente de componentes React para aplicaciones empresariales y futuras aplicaciones escritas en CraftScript. Identidad visual y API propias; no depende de ABSIS ni de recursos propietarios.
 
-**Estado:** G.3. Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
+**Estado:** H.1. Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
 
 ## Empezar
 
@@ -41,6 +41,10 @@ La validación de Vitest limita la concurrencia a dos workers y el tiempo máxim
 
 El catálogo muestra botones, grupos y menús de acción, campos de texto, texto multilínea, número, moneda, contraseña, búsqueda, checkbox, radio, switch, selector simple, combobox, selector múltiple, fecha, diálogo, tabla, fundamentos visuales y siete componentes de layout. El selector Tema permite elegir Claro, Oscuro o Sistema y guarda la preferencia en el navegador. Usa registros ficticios en memoria; no se comunica con un servicio ni persiste datos. `npm run dev` compila previamente la biblioteca. Si cambias un paquete, vuelve a compilarlo para actualizar el catálogo; las modificaciones del propio catálogo se recargan con Vite.
 
+## Aplicación CRUD (H.1)
+
+Después de compilar los paquetes, ejecuta `npm run dev:crud` y abre <http://127.0.0.1:5174>. En H.1 se puede navegar, consultar registros ficticios y explorar borradores de alta y edición; todavía no se realizan escrituras ni peticiones HTTP. Consulta [su guía](apps/crud/README.md).
+
 ## Paquetes
 
 | Workspace | Responsabilidad |
@@ -49,7 +53,8 @@ El catálogo muestra botones, grupos y menús de acción, campos de texto, texto
 | `@craftui/theme` | Temas claro/oscuro y variables CSS |
 | `@craftui/icons` | API de iconografía independiente de Lucide |
 | `@craftui/react` | Componentes y provider React |
-| `@craftui/catalog` | Aplicación de ejemplo que usa exclusivamente las APIs públicas |
+| `@craftui/catalog` | Catálogo interactivo que usa exclusivamente las APIs públicas |
+| `@craftui/crud` | Aplicación empresarial de referencia, independiente del catálogo (H.1) |
 
 Ejemplo en aplicación React (tras instalar los paquetes; consultar [guía de consumo](docs/CONSUMER.md)):
 
@@ -85,6 +90,7 @@ export function App() {
 - [Validación de G.1: accesibilidad y adaptación](docs/VALIDATION-G1.md).
 - [Validación de G.2: internacionalización](docs/VALIDATION-G2.md).
 - [Validación de G.3: documentación y ejemplos](docs/VALIDATION-G3.md).
+- [Validación de H.1: aplicación y navegación](docs/VALIDATION-H1.md).
 
 
 ## Documentación

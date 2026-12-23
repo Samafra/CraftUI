@@ -1,6 +1,6 @@
 # Fase H — Aplicación CRUD empresarial de referencia
 
-Propuesta de ejecución fijada en G.3. No es una descripción de código ya implementado. El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operarán contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
+Plan fijado en G.3. H.1 está implementada: consulta la [guía del workspace](../apps/crud/README.md). H.2–H.4 siguen siendo objetivos previstos. El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operarán contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
 
 ## Alcance funcional
 
