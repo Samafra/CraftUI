@@ -1,4 +1,5 @@
-import {useEffect,useMemo,useState} from "react";
+import {useCraftI18n} from "../i18n.js";
+import {useCallback,useEffect,useMemo,useState} from "react";
 import {Cell,Checkbox,Column,Row,Table,TableBody,TableHeader} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
 import type {ReactNode} from "react";
@@ -91,8 +92,6 @@ export interface CraftDataTableProps<T extends {id:string}> {
 type InternalColumn<T>={id:string;kind:"data";column:CraftColumn<T>}|
   {id:string;kind:"selection"}|{id:string;kind:"actions"};
 const emptyFilters:readonly CraftTableFilter<never>[]=[];
-const defaultRowSelectionLabel=(row:{id:string})=>"Seleccionar "+row.id;
-const defaultRowActionLabel=(row:{id:string})=>"Acciones de "+row.id;
 function normalize(value:string){return value.normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase().trim();}
 function uniqueColumnId(ids:Set<string>,base:string){
   let id=base;
@@ -111,10 +110,17 @@ function SelectionCheckbox({label,disabled}:{label:string;disabled?:boolean}){
 /** Local collection or controlled remote page; the consumer owns network and business actions. */
 export function CraftDataTable<T extends {id:string}>({label,rows,columns,remote,pageSize=3,pageSizeOptions,onPageSizeChange,
   paginationVariant="compact",selectedId,onSelectionChange,selectionMode,selectedIds,onSelectedIdsChange,isRowSelectable,
-  rowSelectionLabel=defaultRowSelectionLabel,searchable=false,searchValue,onSearchChange,searchLabel="Buscar registros",
+  rowSelectionLabel:customSelectionLabel,searchable=false,searchValue,onSearchChange,searchLabel:customSearchLabel,
   filters=emptyFilters as readonly CraftTableFilter<T>[],filterValues,onFilterChange,sort,onSortChange,
-  rowActions,onRowAction,rowActionLabel=defaultRowActionLabel,emptyLabel="No hay registros.",
-  filteredEmptyLabel="No hay registros que coincidan con los filtros."}:CraftDataTableProps<T>){
+  rowActions,onRowAction,rowActionLabel:customActionLabel,emptyLabel:customEmptyLabel,
+  filteredEmptyLabel:customFilteredEmptyLabel}:CraftDataTableProps<T>){
+  const {t,formatNumber:n}=useCraftI18n();
+  const searchLabel=customSearchLabel??t("searchRecords");
+  const emptyLabel=customEmptyLabel??t("noRecords");
+  const filteredEmptyLabel=customFilteredEmptyLabel??t("filteredEmpty");
+  const defaultSelection=useCallback((row:T)=>t("selectItem",{label:row.id}),[t]);
+  const defaultAction=useCallback((row:T)=>t("itemActions",{label:row.id}),[t]);
+  const rowSelectionLabel=customSelectionLabel??defaultSelection,rowActionLabel=customActionLabel??defaultAction;
   const [ownQuery,setOwnQuery]=useState("");
   const [ownFilters,setOwnFilters]=useState<CraftTableFilterValues>({});
   const [ownSort,setOwnSort]=useState<CraftTableSort|null>(null);
@@ -200,28 +206,28 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,remote
       ...(hasActions?[{id:uniqueColumnId(ids,"__craft_actions"),kind:"actions" as const}]:[]),
     ];
   },[columns,mode,hasActions]);
-  if(!columns.length) return <div className="craft-table-wrapper"><p role="status">No hay columnas configuradas.</p></div>;
+  if(!columns.length) return <div className="craft-table-wrapper"><p role="status">{t("noColumns")}</p></div>;
   const filtering=Boolean(normalized||activeFilters.some(filter=>filter.value!==null));
   return <div className="craft-table-wrapper">
     {(showSearch||filterDefinitions.length>0)&&<div className="craft-table-filters">
-      {showSearch&&<CraftSearchField label={searchLabel} placeholder="Buscar…" value={query} onChange={value=>{
+      {showSearch&&<CraftSearchField label={searchLabel} placeholder={t("searchPlaceholder")} value={query} onChange={value=>{
         if(remote) requestQuery({search:value,page:1});
         else {if(searchValue===undefined) setOwnQuery(value);onSearchChange?.(value);}
       }}/>}
       {activeFilters.map(({filter,value})=><CraftSelect key={filter.id} label={filter.label} options={filter.options}
-        placeholder="Todos" value={value} clearable clearLabel={"Limpiar filtro: "+filter.label} onChange={next=>{
+        placeholder={t("all")} value={value} clearable clearLabel={t("clearFilter",{label:filter.label})} onChange={next=>{
           if(remote) requestQuery({filters:{...values,[filter.id]:next},page:1});
           else {if(filterValues===undefined) setOwnFilters(current=>({...current,[filter.id]:next}));onFilterChange?.(filter.id,next);}
         }}/>)}
     </div>}
     {mode==="multiple"&&<div className="craft-table-selection">
-      <span role="status">{multiple.length} {multiple.length===1?"seleccionado":"seleccionados"}</span>
-      <CraftButton variant="tertiary" size="small" disabled={!multiple.length} onPress={()=>updateMultiple([])}>Limpiar selección de tabla</CraftButton>
+      <span role="status">{t(multiple.length===1?"selectedOne":"selectedMany",{count:n(multiple.length)})}</span>
+      <CraftButton variant="tertiary" size="small" disabled={!multiple.length} onPress={()=>updateMultiple([])}>{t("clearTableSelection")}</CraftButton>
     </div>}
-    {loading&&<div className="craft-table-status" role="status">{remote?.loadingLabel??"Cargando registros…"}</div>}
+    {loading&&<div className="craft-table-status" role="status">{remote?.loadingLabel??t("loadingRecords")}</div>}
     {failure&&<div className="craft-table-status">
-      <span role="alert">{failure.message??"No se han podido cargar los registros."}</span>
-      {failure.onRetry&&<CraftButton variant="secondary" size="small" onPress={failure.onRetry}>{remote?.retryLabel??"Reintentar"}</CraftButton>}
+      <span role="alert">{failure.message??t("loadError")}</span>
+      {failure.onRetry&&<CraftButton variant="secondary" size="small" onPress={failure.onRetry}>{remote?.retryLabel??t("retry")}</CraftButton>}
     </div>}
     <div className="craft-table-scroll" aria-busy={loading||undefined}>
       <Table aria-label={label} className="craft-table"
@@ -243,13 +249,13 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,remote
             onSelectionChange?.(next);
           }
         }}>
-        <TableHeader columns={tableColumns} dependencies={[selectablePage.length,remoteMode]}>
+        <TableHeader columns={tableColumns} dependencies={[selectablePage.length,remoteMode,t]}>
           {col=><Column id={col.id} isRowHeader={col.kind==="data"&&col.id===columns[0]?.id}
             allowsSorting={col.kind==="data"&&canSort(col.column)}
             className={"craft-column"+(col.kind!=="data"?" craft-table-utility":"")}>
             {({sortDirection})=>col.kind==="selection"
-              ?<SelectionCheckbox label="Seleccionar página" disabled={!selectablePage.length}/>
-              :col.kind==="actions"?"Acciones"
+              ?<SelectionCheckbox label={t("selectPage")} disabled={!selectablePage.length}/>
+              :col.kind==="actions"?t("actions")
               :<>{col.column.label}{sortDirection&&<span aria-hidden="true"> {sortDirection==="ascending"?"↑":"↓"}</span>}</>}
           </Column>}
         </TableHeader>
@@ -265,9 +271,9 @@ export function CraftDataTable<T extends {id:string}>({label,rows,columns,remote
         </TableBody>
       </Table>
     </div>
-    <CraftPagination label={"Paginación de "+label} totalItems={total} page={page} pageSize={size}
+    <CraftPagination label={t("tablePagination",{label})} totalItems={total} page={page} pageSize={size}
       onPageChange={next=>remote?requestQuery({page:next}):setPageState({key:pageKey,page:next})} variant={paginationVariant}
-      disabled={!ready} rangeLabel={!ready?"Total pendiente de actualización":undefined}
+      disabled={!ready} rangeLabel={!ready?t("pendingTotal"):undefined}
       pageSizeOptions={pageSizeOptions} onPageSizeChange={remote?next=>requestQuery({pageSize:next,page:1}):onPageSizeChange}/>
   </div>;
 }

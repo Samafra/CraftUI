@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Button} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
 import type {ReactNode} from "react";
@@ -23,14 +24,15 @@ export interface CraftStepperProps {
 }
 
 function StepContent({step,index,current}:{step:CraftStepItem;index:number;current:boolean}) {
+  const {t,formatNumber:n}=useCraftI18n();
   const status=step.status??"pending";
-  const marker:ReactNode=status==="complete"?<CraftIcon name="check" size={18}/>:status==="error"?<CraftIcon name="warning" size={18}/>:index+1;
+  const marker:ReactNode=status==="complete"?<CraftIcon name="check" size={18}/>:status==="error"?<CraftIcon name="warning" size={18}/>:n(index+1);
   return <>
     <span className="craft-step-marker" aria-hidden="true">{marker}</span>
     <span className="craft-step-copy">
-      <span className="craft-step-label"><span className="craft-nav-sr-only">Paso {index+1}: </span>{step.label}</span>
+      <span className="craft-step-label"><span className="craft-nav-sr-only">{t("step",{step:n(index+1)})}</span>{step.label}</span>
       {step.description&&<span className="craft-step-description">{step.description}</span>}
-      <span className="craft-step-status">{current?"Actual · ":""}{status==="complete"?"Completado":status==="error"?"Error":"Pendiente"}{step.disabled?" · No disponible":""}</span>
+      <span className="craft-step-status">{[current?t("current"):null,t(status),step.disabled?t("unavailable"):null].filter(Boolean).join(" · ")}</span>
     </span>
   </>;
 }

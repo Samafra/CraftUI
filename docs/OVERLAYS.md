@@ -124,4 +124,4 @@ Recibe un elemento enfocable único (CraftButton, CraftIconButton o CraftLink), 
 
 ## Límites
 
-El consumidor controla operaciones de negocio, errores, transiciones de estado y acciones de formulario. La restauración automática de foco depende de que el origen siga disponible. El catálogo demuestra operaciones ficticias, sin servicio real. La internacionalización integral y certificación CraftScript/Safari/VoiceOver siguen pendientes.
+El consumidor controla operaciones de negocio, errores, transiciones de estado y acciones de formulario. La restauración automática de foco depende de que el origen siga disponible. El catálogo demuestra operaciones ficticias, sin servicio real. G.2 localiza los textos internos ([internacionalización](I18N.md)). La certificación CraftScript/Safari/VoiceOver sigue pendiente.

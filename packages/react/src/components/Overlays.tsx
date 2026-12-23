@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useRef,useState} from "react";
 import type {ReactElement,ReactNode} from "react";
 import {DialogTrigger,Dialog,Heading,Popover,TooltipTrigger,Tooltip} from "react-aria-components";
@@ -32,7 +33,9 @@ export interface CraftPopoverProps {
 
 /** Anchored dialog for interactive content; the motor owns placement, dismissal and focus. */
 export function CraftPopover({label,title,children,open,defaultOpen=false,onOpenChange,disabled,
-  placement="bottom-start",variant,size,icon,iconOnly=false,closeLabel="Cerrar información",id,className}:CraftPopoverProps) {
+  placement="bottom-start",variant,size,icon,iconOnly=false,closeLabel:customCloseLabel,id,className}:CraftPopoverProps) {
+  const {t,locale}=useCraftI18n();
+  const closeLabel=customCloseLabel??t("closePopover");
   const state=useActionDefaults({disabled,variant,size});
   const [own,setOwn]=useState(defaultOpen);
   const controlled=open!==undefined;
@@ -51,7 +54,7 @@ export function CraftPopover({label,title,children,open,defaultOpen=false,onOpen
   return <DialogTrigger isOpen={!state.disabled&&requested} onOpenChange={change}>
     {iconOnly?<CraftIconButton id={id} label={label} icon={icon??"info"} variant={state.variant} size={state.size} disabled={state.disabled}/>
       :<CraftButton id={id} variant={state.variant} size={state.size} disabled={state.disabled} startIcon={icon}>{label}</CraftButton>}
-    <Popover className={"craft-popover craft-content-popover"+(className?" "+className:"")} placement={placements[placement]}>
+    <Popover lang={locale} className={"craft-popover craft-content-popover"+(className?" "+className:"")} placement={placements[placement]}>
       <Dialog className="craft-popover-dialog">
         {({close})=><>
           <div className="craft-dialog-header">
@@ -77,9 +80,10 @@ export interface CraftTooltipProps {
 }
 /** Supplemental, non-interactive text. Essential information must not be hidden in a tooltip. */
 export function CraftTooltip({children,content,placement="top",delay=700,closeDelay=100,disabled=false,className}:CraftTooltipProps) {
+  const {locale}=useCraftI18n();
   return <TooltipTrigger isDisabled={disabled} delay={Math.max(0,Number.isFinite(delay)?delay:700)}
     closeDelay={Math.max(0,Number.isFinite(closeDelay)?closeDelay:100)}>
     {children}
-    <Tooltip className={"craft-tooltip"+(className?" "+className:"")} placement={placements[placement]}>{content}</Tooltip>
+    <Tooltip lang={locale} className={"craft-tooltip"+(className?" "+className:"")} placement={placements[placement]}>{content}</Tooltip>
   </TooltipTrigger>;
 }

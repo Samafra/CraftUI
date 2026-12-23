@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Button} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
 import type {CraftIconName} from "@craftui/icons";
@@ -22,7 +23,9 @@ const variants=cva("craft-button craft-action-icon",{
     size:{small:"craft-action-icon-small",medium:"craft-action-icon-medium",large:"craft-action-icon-large"},
   }
 });
-export function CraftIconButton({icon,label,variant,size,disabled,autoFocus,loading=false,loadingLabel="Procesando…",type="button",onPress,id,className,ref,"aria-describedby":ariaDescribedby}:CraftIconButtonProps) {
+export function CraftIconButton({icon,label,variant,size,disabled,autoFocus,loading=false,loadingLabel:customLoadingLabel,type="button",onPress,id,className,ref,"aria-describedby":ariaDescribedby}:CraftIconButtonProps) {
+  const {t}=useCraftI18n();
+  const loadingLabel=customLoadingLabel??t("processing");
   const state=useActionDefaults({disabled,variant,size});
   const iconSize={small:16,medium:20,large:24}[state.size];
   return <Button id={id} ref={ref} type={type} onPress={onPress} isDisabled={state.disabled} autoFocus={autoFocus} isPending={loading}

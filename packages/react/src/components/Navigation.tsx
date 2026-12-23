@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useId,useState} from "react";
 import type {ReactNode} from "react";
 import {Button} from "react-aria-components";
@@ -104,7 +105,10 @@ export function CraftNavigationBar({label,items,currentId,id,className}:CraftNav
 
 /** Inline sidebar, not a modal drawer. Hidden content is excluded from keyboard navigation. */
 export function CraftSidebar({label,items,currentId,id,className,header,footer,collapsible=false,
-  collapsed,defaultCollapsed=false,onCollapsedChange,expandLabel="Expandir menú",collapseLabel="Contraer menú"}:CraftSidebarProps) {
+  collapsed,defaultCollapsed=false,onCollapsedChange,expandLabel:customExpandLabel,collapseLabel:customCollapseLabel}:CraftSidebarProps) {
+  const {t}=useCraftI18n();
+  const expandLabel=customExpandLabel??t("expandMenu");
+  const collapseLabel=customCollapseLabel??t("collapseMenu");
   const panelId=useId();
   const [internal,setInternal]=useState(defaultCollapsed);
   const closed=collapsible&&(collapsed??internal);

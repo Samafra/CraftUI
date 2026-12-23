@@ -1,3 +1,5 @@
+import {useCraftI18n} from "../i18n.js";
+import type {CraftI18n,CraftMessageKey} from "../i18n.js";
 import {useEffect,useId,useRef,useState} from "react";
 import {CraftButton} from "./Button.js";
 import {RequiredMark} from "./fieldParts.js";
@@ -23,31 +25,41 @@ function accepts(file:File,accept?:string) {
   return rules.length===0 || rules.some(rule=>rule.startsWith(".")?name.endsWith(rule):
     rule.endsWith("/*")?mime.startsWith(rule.slice(0,-1)):mime===rule);
 }
-function validateFiles(files:readonly File[],props:CraftFileUploadProps):string {
+type FileIssue={key:CraftMessageKey;name?:string;count?:number};
+function validateFiles(files:readonly File[],props:CraftFileUploadProps):FileIssue|null {
   const max=props.multiple?props.maxFiles:1;
-  if(max!==undefined && files.length>max) return "Selecciona como máximo "+max+" archivo(s).";
+  if(max!==undefined && files.length>max) return {key:"fileCount",count:max};
   for(const file of files) {
-    if(!accepts(file,props.accept)) return "Tipo de archivo no permitido: "+file.name+".";
-    if(props.maxFileSize!==undefined && file.size>props.maxFileSize) return "El archivo supera el tamaño máximo: "+file.name+".";
+    if(!accepts(file,props.accept)) return {key:"fileType",name:file.name};
+    if(props.maxFileSize!==undefined && file.size>props.maxFileSize) return {key:"fileSize",name:file.name};
   }
   if(props.maxTotalSize!==undefined && files.reduce((total,file)=>total+file.size,0)>props.maxTotalSize)
-    return "La selección supera el tamaño total permitido.";
-  return "";
+    return {key:"fileTotal"};
+  return null;
+}
+
+function issueMessage(issue:FileIssue|null,i18n:CraftI18n):string {
+  return issue?i18n.t(issue.key,{
+    ...(issue.name!==undefined?{name:issue.name}:{}),
+    ...(issue.count!==undefined?{count:i18n.formatNumber(issue.count)}:{})
+  }):"";
 }
 
 /** Native input owns the FileList: do not fake a file path or set a File[] as its value.
  *  Native form submission then preserves real files, including repeated names. */
 export function CraftFileUpload(props:CraftFileUploadProps) {
-  const {label,id,name,className,description,error,required,disabled,multiple,accept,onChange,clearLabel="Quitar archivos"}=props;
+  const i18n=useCraftI18n();
+  const {t,formatNumber}=i18n;
+  const {label,id,name,className,description,error,required,disabled,multiple,accept,onChange,clearLabel=t("removeFiles")}=props;
   const generated=useId(),inputId=id??generated,helpId=useId(),errorId=useId();
   const inputRef=useRef<HTMLInputElement>(null);
   const resetProps=useRef({error,onChange});
   useEffect(()=>{resetProps.current={error,onChange};},[error,onChange]);
   const [files,setFiles]=useState<readonly File[]>([]);
-  const [rejected,setRejected]=useState("");
+  const [rejected,setRejected]=useState<FileIssue|null>(null);
   const [nativeError,setNativeError]=useState("");
   const policyError=validateFiles(files,props);
-  const customError=error||rejected||policyError;
+  const customError=error||issueMessage(rejected??policyError,i18n);
   const message=customError||nativeError;
   const describedBy=[description?helpId:undefined,message?errorId:undefined].filter(Boolean).join(" ")||undefined;
   useEffect(()=>{inputRef.current?.setCustomValidity(customError);},[customError]);
@@ -61,7 +73,7 @@ export function CraftFileUpload(props:CraftFileUploadProps) {
         if(!active||event.defaultPrevented) return;
         input!.value="";
         input!.setCustomValidity(resetProps.current.error||"");
-        setFiles([]);setRejected("");setNativeError("");resetProps.current.onChange?.([]);
+        setFiles([]);setRejected(null);setNativeError("");resetProps.current.onChange?.([]);
       });
     }
     form.addEventListener("reset",reset);
@@ -72,7 +84,7 @@ export function CraftFileUpload(props:CraftFileUploadProps) {
     if(!input) return;
     input.value="";
     input.setCustomValidity(error||"");
-    setFiles([]);setRejected("");setNativeError("");onChange?.([]);
+    setFiles([]);setRejected(null);setNativeError("");onChange?.([]);
     input.focus();
   }
   return <div className={"craft-field craft-file-field"+(className?" "+className:"")}
@@ -88,12 +100,12 @@ export function CraftFileUpload(props:CraftFileUploadProps) {
         // Reject the whole new selection rather than submitting an invisible subset.
         if(issue) input.value="";
         const valid=issue?[]:selected;
-        input.setCustomValidity(error||issue);
+        input.setCustomValidity(error||issueMessage(issue,i18n));
         setFiles(valid);setRejected(issue);setNativeError("");onChange?.([...valid]);
       }}/>
     {description && <span id={helpId} className="craft-description">{description}</span>}
-    {files.length>0 && <ul className="craft-file-list" aria-label="Archivos seleccionados">
-      {files.map((file,index)=><li className="craft-file-item" key={index}><span>{file.name}</span><span>{file.size} B</span></li>)}
+    {files.length>0 && <ul className="craft-file-list" aria-label={t("selectedFiles")}>
+      {files.map((file,index)=><li className="craft-file-item" key={index}><span>{file.name}</span><span>{formatNumber(file.size)} B</span></li>)}
     </ul>}
     {(files.length>0||rejected) && <div><CraftButton variant="secondary" size="small" startIcon="close"
       disabled={disabled} onPress={clear}>{clearLabel}</CraftButton></div>}

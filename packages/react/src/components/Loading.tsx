@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {ProgressBar} from "react-aria-components";
 import {cva} from "class-variance-authority";
 
@@ -24,6 +25,7 @@ export interface CraftProgressProps extends LoadingBase {
   showValue?:boolean;
 }
 export function CraftProgress({label,value,min=0,max=100,showValue=true,id,className}:CraftProgressProps) {
+  const {t}=useCraftI18n();
   // Avoid invalid, degenerate or overflowing ranges before passing the values to React Aria.
   const valid=Number.isFinite(min)&&Number.isFinite(max)&&max>min&&Number.isFinite(max-min);
   const low=valid?min:0,high=valid?max:100;
@@ -32,7 +34,7 @@ export function CraftProgress({label,value,min=0,max=100,showValue=true,id,class
   return <ProgressBar id={id} aria-label={label} minValue={low} maxValue={high} value={current}
     isIndeterminate={indeterminate} className={"craft-progress"+(className?" "+className:"")}>
     {({percentage,valueText})=><>
-      <div className="craft-progress-heading"><span>{label}</span>{showValue&&<span>{indeterminate?"En curso":valueText}</span>}</div>
+      <div className="craft-progress-heading"><span>{label}</span>{showValue&&<span>{indeterminate?t("inProgress"):valueText}</span>}</div>
       <div className="craft-progress-track" aria-hidden="true">
         <div className="craft-progress-fill" style={indeterminate?undefined:{inlineSize:(percentage??0)+"%"}}/>
       </div>

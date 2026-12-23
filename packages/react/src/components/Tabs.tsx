@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useState} from "react";
 import {Tabs,TabList,Tab,TabPanel} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
@@ -30,7 +31,9 @@ export interface CraftTabsProps {
 /** React Aria owns roving focus, keyboard handling and accessible tab/panel associations.
  * Resolve stale ids before rendering so a changed collection never shows a missing panel. */
 export function CraftTabs({label,items,selectedId,defaultSelectedId,onSelectionChange,orientation="horizontal",
-  activation="automatic",keepMounted=false,emptyLabel="No hay pestañas disponibles.",id,className}:CraftTabsProps) {
+  activation="automatic",keepMounted=false,emptyLabel:customEmptyLabel,id,className}:CraftTabsProps) {
+  const {t}=useCraftI18n();
+  const emptyLabel=customEmptyLabel??t("noTabs");
   const [ownId,setOwnId]=useState(defaultSelectedId);
   const controlled=selectedId!==undefined;
   const requested=controlled?selectedId:ownId;

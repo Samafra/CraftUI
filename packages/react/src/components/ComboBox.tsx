@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Button,ComboBox,Group,Input} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
 import {FieldLabel,FieldMessages,fieldProps} from "./fieldParts.js";
@@ -14,8 +15,9 @@ export interface CraftComboBoxProps extends CraftSelectorProps {
 }
 /** The query is internal: it is not the committed option id. Free text is not a valid selection. */
 export function CraftComboBox(props:CraftComboBoxProps) {
-  const {label,options,value,onChange,onInputChange,placeholder="Buscar o seleccionar",
-    emptyLabel="No hay coincidencias",required,description,error,menuTrigger="input"}=props;
+  const {t}=useCraftI18n();
+  const {label,options,value,onChange,onInputChange,placeholder=t("searchSelect"),
+    emptyLabel=t("noMatches"),required,description,error,menuTrigger="input"}=props;
   return <ComboBox<CraftOption> {...fieldProps(props)} value={value} onChange={key=>onChange(key===null?null:String(key))}
     onInputChange={onInputChange} menuTrigger={menuTrigger} allowsEmptyCollection allowsCustomValue={false} formValue="key">
     <FieldLabel label={label} required={required}/>

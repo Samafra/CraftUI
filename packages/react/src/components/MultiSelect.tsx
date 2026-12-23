@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useRef} from "react";
 import {Select} from "react-aria-components";
 import {FieldLabel,FieldMessages,fieldProps} from "./fieldParts.js";
@@ -10,8 +11,9 @@ export interface CraftMultiSelectProps extends CraftClearableSelectorProps {
   closeOnSelect?:boolean;
 }
 export function CraftMultiSelect(props:CraftMultiSelectProps) {
-  const {label,options,value,onChange,placeholder="Seleccionar opciones",emptyLabel="No hay opciones",disabled,required,
-    description,error,clearable=true,clearLabel="Limpiar selección múltiple",closeOnSelect=false}=props;
+  const {t}=useCraftI18n();
+  const {label,options,value,onChange,placeholder=t("selectMultiple"),emptyLabel=t("noOptions"),disabled,required,
+    description,error,clearable=true,clearLabel=t("clearMultiple"),closeOnSelect=false}=props;
   const trigger=useRef<HTMLButtonElement>(null);
   return <Select<CraftOption,"multiple"> {...fieldProps(props)} selectionMode="multiple" value={value}
     onChange={keys=>onChange(keys.map(String))} placeholder={placeholder} allowsEmptyCollection shouldCloseOnSelect={closeOnSelect}>

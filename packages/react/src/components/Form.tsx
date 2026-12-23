@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useRef,useState} from "react";
 import {Form} from "react-aria-components";
 import type {ReactNode} from "react";
@@ -18,7 +19,9 @@ export interface CraftFormProps {
 
 /** Compose native validation with cross-field rules. Keep cross-field errors at form
  * level so a stale field-level constraint cannot prevent rechecking another field. */
-export function CraftForm({children,label,id,className,validate,onSubmit,onReset,errorTitle="Revisa los datos del formulario"}:CraftFormProps) {
+export function CraftForm({children,label,id,className,validate,onSubmit,onReset,errorTitle:customErrorTitle}:CraftFormProps) {
+  const {t}=useCraftI18n();
+  const errorTitle=customErrorTitle??t("formError");
   const [issues,setIssues]=useState<readonly string[]>([]);
   const summary=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(issues.length) summary.current?.focus();},[issues]);

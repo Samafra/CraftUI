@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useState} from "react";
 import {Button,Input,TextField} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
@@ -10,8 +11,9 @@ export interface CraftPasswordFieldProps extends CraftTextValueProps {
   hideLabel?:string;
 }
 export function CraftPasswordField(props:CraftPasswordFieldProps) {
+  const {t}=useCraftI18n();
   const {label,value,onChange,required,description,error,placeholder,minLength,maxLength,pattern,
-    autoComplete="current-password",showLabel="Mostrar contraseña",hideLabel="Ocultar contraseña",disabled,readOnly}=props;
+    autoComplete="current-password",showLabel=t("showPassword"),hideLabel=t("hidePassword"),disabled,readOnly}=props;
   const [revealed,setRevealed]=useState(false);
   const inactive=Boolean(disabled || readOnly);
   // A temporarily inactive control must not reveal a previously visible secret again.

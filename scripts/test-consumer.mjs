@@ -34,11 +34,13 @@ try {
     import assert from 'node:assert/strict';
     import {createElement} from 'react';
     import {renderToStaticMarkup} from 'react-dom/server';
-    import {CraftList,CraftTree,CraftDataTable,CraftDialog,CraftConfirmDialog,CraftDrawer,CraftPopover,CraftTooltip,CraftAlert,CraftBadge,CraftEmptyState,CraftProgress,CraftSkeleton,CraftSpinner,CraftToast,CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
+    import {createCraftI18n,CraftList,CraftTree,CraftDataTable,CraftDialog,CraftConfirmDialog,CraftDrawer,CraftPopover,CraftTooltip,CraftAlert,CraftBadge,CraftEmptyState,CraftProgress,CraftSkeleton,CraftSpinner,CraftToast,CraftPagination,CraftStepper,CraftMenu,CraftSidebar,CraftNavigationBar,CraftLink,CraftBreadcrumb,CraftTabs,CraftSlider,CraftFileUpload,CraftForm,CraftDatePicker,CraftDateRangePicker,CraftTimeField,CraftSelect,CraftComboBox,CraftMultiSelect,CraftCurrencyField,CraftPasswordField,CraftSearchField,CraftTextField,CraftTextArea,CraftNumberField,CraftCheckbox,CraftRadioGroup,CraftSwitch,CraftButton,CraftIconButton,CraftButtonGroup,CraftDropdownMenu,CraftSplitButton,CraftProvider,CraftIcon,CraftContainer,CraftGrid,CraftGridItem,CraftStack,CraftSpacer,CraftDivider,CraftPanel} from '@craftui/react';
     import {applyCraftTheme,craftDarkTheme} from '@craftui/theme';
     applyCraftTheme('system'); // SSR: no document must be safe.
     assert.equal(craftDarkTheme['--craft-color-scheme'],'dark');
     assert.match(renderToStaticMarkup(createElement(CraftProvider,null,createElement(CraftButton,null,'Aceptar'))),/Aceptar/);
+    assert.equal(createCraftI18n('en-US').formatDate('2026-12-21',{dateStyle:'short'}),'12/21/26');
+    assert.match(renderToStaticMarkup(createElement(CraftProvider,{locale:'en-US',messages:{previous:'Back'}},createElement(CraftPagination,{totalItems:20,page:2,pageSize:10,onPageChange:()=>{}}))),/Back/);
     const actions=renderToStaticMarkup(createElement(CraftButtonGroup,{label:'Acciones'},createElement(CraftIconButton,{icon:'add',label:'Crear'}),createElement(CraftDropdownMenu,{label:'Menú',items:[{id:'x',label:'X'}],onAction:()=>{}}),createElement(CraftSplitButton,{label:'Guardar',items:[{id:'x',label:'X'}],onPress:()=>{},onAction:()=>{}})));
     assert.match(actions,/aria-label="Crear"/);
     assert.match(actions,/aria-haspopup="(menu|true)"/);

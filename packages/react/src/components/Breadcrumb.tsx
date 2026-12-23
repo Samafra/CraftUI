@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Breadcrumb,Breadcrumbs} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
 import type {CraftIconName} from "@craftui/icons";
@@ -19,7 +20,9 @@ export interface CraftBreadcrumbProps {
 }
 
 /** One hierarchy; no menus or routing state. An ordinary nav landmark owns an ordered list. */
-export function CraftBreadcrumb({items,label="Ruta de navegación",id,className}:CraftBreadcrumbProps) {
+export function CraftBreadcrumb({items,label:customLabel,id,className}:CraftBreadcrumbProps) {
+  const {t}=useCraftI18n();
+  const label=customLabel??t("breadcrumbs");
   if(!items.length) return null;
   return <nav id={id} aria-label={label} className={"craft-breadcrumb"+(className?" "+className:"")}>
     <Breadcrumbs className="craft-breadcrumb-list">

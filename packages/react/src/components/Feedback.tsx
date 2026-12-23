@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import type {ReactNode} from "react";
 import {CraftIcon} from "@craftui/icons";
 import type {CraftIconName} from "@craftui/icons";
@@ -20,7 +21,9 @@ export interface CraftAlertProps extends FeedbackBase {
   onDismiss?:()=>void;
   dismissLabel?:string;
 }
-export function CraftAlert({title,children,tone="info",icon,announce="off",onDismiss,dismissLabel="Cerrar aviso",id,className}:CraftAlertProps) {
+export function CraftAlert({title,children,tone="info",icon,announce="off",onDismiss,dismissLabel:customDismissLabel,id,className}:CraftAlertProps) {
+  const {t}=useCraftI18n();
+  const dismissLabel=customDismissLabel??t("closeAlert");
   return <div id={id} className={"craft-alert "+feedbackTone({tone})+(className?" "+className:"")}>
     <CraftIcon name={icon??toneIcon[tone]} size={20} className="craft-feedback-icon"/>
     <div className="craft-feedback-copy" role={announce==="assertive"?"alert":announce==="polite"?"status":undefined}>

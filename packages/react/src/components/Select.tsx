@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useRef} from "react";
 import {Select} from "react-aria-components";
 import {FieldLabel,FieldMessages,fieldProps} from "./fieldParts.js";
@@ -11,8 +12,9 @@ export interface CraftSelectProps extends CraftClearableSelectorProps {
 }
 
 export function CraftSelect(props:CraftSelectProps) {
-  const {label,options,value,onChange,placeholder="Seleccionar",emptyLabel="No hay opciones",disabled,required,
-    description,error,clearable=false,clearLabel="Limpiar selección"}=props;
+  const {t}=useCraftI18n();
+  const {label,options,value,onChange,placeholder=t("select"),emptyLabel=t("noOptions"),disabled,required,
+    description,error,clearable=false,clearLabel=t("clearSelection")}=props;
   const trigger=useRef<HTMLButtonElement>(null);
   return <Select<CraftOption> {...fieldProps(props)} value={value}
     onChange={key=>onChange(key===null?null:String(key))} placeholder={placeholder} allowsEmptyCollection>

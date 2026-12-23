@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {isCraftThemeMode} from "@craftui/theme";
 import {readThemePreference, updateThemePreference} from "./themePreference";
+import {I18nExamples} from "./I18nExamples";
 import {Foundations} from "./Foundations";
 import {NavigationExamples} from "./NavigationExamples";
 import {NavigationShellExamples} from "./NavigationShellExamples";
@@ -42,7 +43,7 @@ const catalogSections=[
   {id:"datos",label:"Datos"},{id:"tabla-avanzada",label:"Tabla avanzada"},{id:"tabla-remota",label:"Tabla remota"},
   {id:"colecciones",label:"Listas y árboles"},{id:"navegacion",label:"Navegación"},{id:"menus",label:"Menús y barras"},
   {id:"paginacion-pasos",label:"Paginación y pasos"},{id:"feedback",label:"Feedback y estados"},
-  {id:"overlays",label:"Diálogos y paneles"},{id:"fundamentos",label:"Fundamentos"},{id:"layout",label:"Layout"},
+  {id:"overlays",label:"Diálogos y paneles"},{id:"fundamentos",label:"Fundamentos"},{id:"layout",label:"Layout"},{id:"internacionalizacion",label:"Internacionalización"},
 ];
 const currentHash=()=>window.location.hash.slice(1)||"inicio";
 export function App() {
@@ -71,7 +72,7 @@ export function App() {
           {catalogSections.map(section=><a key={section.id} href={"#"+section.id}
             aria-current={currentSection===section.id?"location":undefined}>{section.label}</a>)}
         </nav>
-        <div className="sidebar-footer">Fase G.1 · Catálogo</div>
+        <div className="sidebar-footer">Fase G.2 · Catálogo</div>
       </aside>
 
       <main id="inicio" tabIndex={-1}>
@@ -141,6 +142,7 @@ export function App() {
         <OverlayExamples/>
         <Foundations/>
         <LayoutExamples/>
+        <I18nExamples/>
       </main>
 
       <CraftDialog open={dialog} onOpenChange={setDialog} title="Confirmar registro" confirmLabel="Confirmar"

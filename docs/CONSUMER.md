@@ -46,7 +46,7 @@ export function App() {
 }
 ```
 
-Importa ambos CSS una sola vez en la entrada de la aplicación, primero tema y luego componentes. Las variables del tema se aplican al documento; los modos oscuro y sistema se seleccionan a través de `applyCraftTheme` de `@craftui/theme`. Puedes personalizarlas con reglas posteriores de especificidad equivalente al modo utilizado. Consulta [sistema de diseño](DESIGN-SYSTEM.md). El provider configura el locale de React Aria; los textos de controles siguen en español hasta la fase de internacionalización completa.
+Importa ambos CSS una sola vez en la entrada de la aplicación, primero tema y luego componentes. Las variables del tema se aplican al documento; los modos oscuro y sistema se seleccionan a través de `applyCraftTheme` de `@craftui/theme`. Puedes personalizarlas con reglas posteriores de especificidad equivalente al modo utilizado. Consulta [sistema de diseño](DESIGN-SYSTEM.md). El provider coordina el locale de React Aria y los mensajes internos de CraftUI; consulta [internacionalización y formatos](I18N.md) para idiomas, sustituciones y valores de negocio.
 
 Consulta [layout](LAYOUT.md) para utilizar los siete componentes estructurales sin herramientas CSS adicionales.
 

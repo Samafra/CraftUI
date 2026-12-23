@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import { Button } from "react-aria-components";
 import { cva } from "class-variance-authority";
 import type { ReactNode, Ref } from "react";
@@ -53,9 +54,11 @@ const iconSize:Record<CraftButtonSize,number>={small:16,medium:18,large:20};
 
 export function CraftButton({
   children, variant, size, disabled, autoFocus, loading = false,
-  loadingLabel = "Procesando…", type = "button", onPress, startIcon,endIcon,fullWidth=false,
+  loadingLabel:customLoadingLabel, type = "button", onPress, startIcon,endIcon,fullWidth=false,
   id,className,ref,"aria-label":ariaLabel,"aria-labelledby":ariaLabelledby,"aria-describedby":ariaDescribedby,
 }: CraftButtonProps) {
+  const {t}=useCraftI18n();
+  const loadingLabel=customLoadingLabel??t("processing");
   const state=useActionDefaults({disabled,variant,size});
   return (
     <Button

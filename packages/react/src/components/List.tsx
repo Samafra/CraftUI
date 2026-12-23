@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useMemo} from "react";
 import {GridList,GridListItem} from "react-aria-components";
 import {CollectionContent,useCollectionSelection} from "./collectionParts.js";
@@ -10,7 +11,8 @@ export interface CraftListProps<T extends CraftCollectionItem> extends CraftColl
 
 /** A grid list allows interactive row controls without placing buttons inside a listbox option. */
 export function CraftList<T extends CraftCollectionItem>(props:CraftListProps<T>){
-  const {items,emptyLabel="No hay elementos.",label,id,className}=props;
+  const {t}=useCraftI18n();
+  const {items,emptyLabel=t("noItems"),label,id,className}=props;
   const {unique,allowed,disabled}=useMemo(()=>{
     const seen=new Set<string>(),allowed=new Set<string>(),disabled=new Set<string>();
     const unique=items.filter(item=>{

@@ -82,4 +82,4 @@ import {CraftEmptyState, CraftButton} from "@craftui/react";
 
 CraftEmptyState requiere title; description, icon (layers por defecto) y action (ReactNode) son opcionales. La acción pertenece a la aplicación. Puede representar una búsqueda sin resultados, una lista vacía o un estado inicial. No sustituye a la representación de errores ni a la carga.
 
-Todos estos componentes admiten id y className. Los ejemplos de catálogo son locales, no realizan llamadas a servicios. La internacionalización integral, CraftScript y la certificación Safari/VoiceOver siguen pendientes.
+Todos estos componentes admiten id y className. Los ejemplos de catálogo son locales, no realizan llamadas a servicios. G.2 localiza los textos internos ([internacionalización](I18N.md)); CraftScript y la certificación Safari/VoiceOver siguen pendientes.

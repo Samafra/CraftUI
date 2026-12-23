@@ -47,7 +47,7 @@ const [time,setTime]=useState<string|null>("09:30:00");
   minValue="08:00:00" maxValue="18:00:00" hourCycle={24} required/>
 ```
 
-El formulario envía time como HH:mm:ss. El servidor debe validar de nuevo las reglas de negocio. No se implementan reservas reales, fechas con hora y zona, recurrencias, zonas horarias ni internacionalización completa de los textos auxiliares de la biblioteca.
+El formulario envía time como HH:mm:ss. El servidor debe validar de nuevo las reglas de negocio. No se implementan reservas reales, fechas con hora y zona, recurrencias ni zonas horarias. G.2 localiza los textos auxiliares de la biblioteca ([internacionalización](I18N.md)).
 
 ## Catálogo
 

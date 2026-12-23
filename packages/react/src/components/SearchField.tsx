@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Button,Input,SearchField} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
 import {FieldLabel,FieldMessages,fieldProps} from "./fieldParts.js";
@@ -10,8 +11,9 @@ export interface CraftSearchFieldProps extends CraftTextValueProps {
   clearLabel?:string;
 }
 export function CraftSearchField(props:CraftSearchFieldProps) {
+  const {t}=useCraftI18n();
   const {label,value,onChange,required,description,error,placeholder,minLength,maxLength,autoComplete,
-    onSearch,onClear,clearLabel="Limpiar búsqueda"}=props;
+    onSearch,onClear,clearLabel=t("clearSearch")}=props;
   const hasValue=value.length>0;
   return <SearchField {...fieldProps(props)} value={value} onChange={onChange} onSubmit={onSearch}
     onClear={onClear} autoComplete={autoComplete} minLength={minLength} maxLength={maxLength}>

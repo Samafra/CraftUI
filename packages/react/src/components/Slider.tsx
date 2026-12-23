@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useId} from "react";
 import {Label,Slider,SliderFill,SliderOutput,SliderThumb,SliderTrack} from "react-aria-components";
 
@@ -24,6 +25,7 @@ export type CraftSliderProps=CraftSliderBaseProps & (
 
 /** A controlled, always-valued slider. React Aria owns the drag/keyboard semantics. */
 export function CraftSlider(props:CraftSliderProps) {
+  const {t}=useCraftI18n();
   const {min=0,max=100,step=1,disabled,label,id,className,description,error,name,formatOptions}=props;
   const helpId=useId(),errorId=useId();
   const describedBy=[description?helpId:undefined,error?errorId:undefined].filter(Boolean).join(" ")||undefined;
@@ -47,10 +49,10 @@ export function CraftSlider(props:CraftSliderProps) {
       <SliderTrack className="craft-slider-track">
         <SliderFill offset={min} className="craft-slider-fill" style={{height:8,top:"50%",transform:"translateY(-50%)"}}/>
         <SliderThumb index={0} className="craft-slider-thumb" aria-describedby={describedBy} isInvalid={Boolean(error)}
-          aria-label={props.range?props.startLabel??"Mínimo":undefined}
+          aria-label={props.range?props.startLabel??t("minimum"):undefined}
           name={props.range?props.startName??(name?name+".min":undefined):name}/>
         {props.range && <SliderThumb index={1} className="craft-slider-thumb"
-          aria-label={props.endLabel??"Máximo"} aria-describedby={describedBy} isInvalid={Boolean(error)}
+          aria-label={props.endLabel??t("maximum")} aria-describedby={describedBy} isInvalid={Boolean(error)}
           name={props.endName??(name?name+".max":undefined)}/>}
       </SliderTrack>
     </div>

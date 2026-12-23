@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useState,useEffect,useRef} from "react";
 import {MenuTrigger,Popover,Menu,MenuItem,Separator} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
@@ -39,6 +40,7 @@ const placements={"bottom-start":"bottom start","bottom-end":"bottom end","top-s
 /** A single-level action menu. React Aria owns focus, keyboard and dismissal. */
 export function CraftDropdownMenu({label,items,onAction,disabled,variant,size,iconOnly=false,startIcon,placement="bottom-start",
   open,defaultOpen=false,onOpenChange,className,id}:CraftDropdownMenuProps) {
+  const {locale}=useCraftI18n();
   const state=useActionDefaults({disabled,variant,size});
   const actionable=items.some(item=>item.kind!=="separator" && !item.disabled);
   const inactive=state.disabled || !actionable;
@@ -62,7 +64,7 @@ export function CraftDropdownMenu({label,items,onAction,disabled,variant,size,ic
     {iconOnly
       ? <CraftIconButton id={id} label={label} icon={startIcon ?? "chevron-down"} disabled={inactive} variant={state.variant} size={state.size} className={className}/>
       : <CraftButton id={id} disabled={inactive} variant={state.variant} size={state.size} startIcon={startIcon} endIcon="chevron-down" className={className}>{label}</CraftButton>}
-    <Popover className="craft-popover craft-action-popover" placement={placements[placement]}>
+    <Popover lang={locale} className="craft-popover craft-action-popover" placement={placements[placement]}>
       <Menu aria-label={label} className="craft-action-menu" onAction={key=>{
         const item=items.find(value=>value.id===key);
         if(!inactive && item && item.kind!=="separator" && !item.disabled) onAction(item.id);

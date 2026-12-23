@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {DateRangePicker,Group} from "react-aria-components";
 import {parseDate} from "@internationalized/date";
 import {FieldLabel,FieldMessages,fieldProps} from "./fieldParts.js";
@@ -15,6 +16,7 @@ export interface CraftDateRangePickerProps extends CraftCalendarProps {
 }
 
 export function CraftDateRangePicker(props:CraftDateRangePickerProps) {
+  const {t}=useCraftI18n();
   const {name,...semantic}=fieldProps(props);
   const {value,onChange}=props;
   return <DateRangePicker {...semantic} {...calendarProps(props)}
@@ -29,7 +31,7 @@ export function CraftDateRangePicker(props:CraftDateRangePickerProps) {
         <span aria-hidden="true">–</span>
         <DateSegments slot="end"/>
       </div>
-      <CalendarTrigger label={props.calendarLabel??"Abrir calendario de intervalo"}/>
+      <CalendarTrigger label={props.calendarLabel??t("calendarRangeOpen")}/>
     </Group>
     <CalendarPopup range/>
     <FieldMessages description={props.description} error={props.error}/>

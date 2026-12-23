@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Button,ListBox,ListBoxItem,Popover,SelectValue,Text} from "react-aria-components";
 import {CraftIcon} from "@craftui/icons";
 import type {Ref} from "react";
@@ -16,7 +17,8 @@ export interface CraftClearableSelectorProps extends CraftSelectorProps {
 
 /** Shared collection; React Aria implements selection, keyboard and disabled keys. */
 export function SelectorOptions({options,emptyLabel}:{options:readonly CraftOption[];emptyLabel:string}) {
-  return <Popover className="craft-popover craft-selector-popover">
+  const {locale}=useCraftI18n();
+  return <Popover lang={locale} className="craft-popover craft-selector-popover">
     <ListBox className="craft-listbox craft-selector-listbox" items={options}
       renderEmptyState={()=><div className="craft-selector-empty">{emptyLabel}</div>}>
       {option=><ListBoxItem id={option.id} textValue={option.label} isDisabled={option.disabled} className="craft-option">

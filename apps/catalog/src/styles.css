@@ -98,3 +98,8 @@ h1 { margin:0; font-size:clamp(1.7rem,3vw,2.4rem); line-height:var(--craft-leadi
 .sidebar nav a[aria-current="location"] { background:var(--craft-color-sidebar-hover); font-weight:var(--craft-weight-semibold); text-decoration:underline; text-underline-offset:3px; }
 .demo-card[id] { scroll-margin-block-start:var(--craft-space-3); }
 main:focus-visible > .page-heading, .demo-card:focus-visible { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:var(--craft-focus-offset); }
+
+#internacionalizacion summary { cursor:pointer; min-height:24px; }
+#internacionalizacion summary:focus-visible { outline:var(--craft-focus-width) solid var(--craft-color-focus); outline-offset:var(--craft-focus-offset); }
+#internacionalizacion .theme-picker { margin-block:var(--craft-space-4); max-width:20rem; }
+#internacionalizacion code { overflow-wrap:anywhere; }

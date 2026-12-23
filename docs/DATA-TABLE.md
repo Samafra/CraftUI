@@ -90,4 +90,4 @@ Los arrays y objetos de entrada, incluidas las columnas y filtros, deben actuali
 
 ## Límites de F.1
 
-No se incluye modo de servidor, carga/error remoto, paginación de registros parciales, virtualización, columnas redimensionables ni servicios CRUD reales. F.2 añade un modo independiente para [datos remotos](DATA-TABLE-REMOTE.md). No se ha certificado CraftScript, Safari/VoiceOver ni toda la internacionalización. El catálogo utiliza datos ficticios locales.
+No se incluye modo de servidor, carga/error remoto, paginación de registros parciales, virtualización, columnas redimensionables ni servicios CRUD reales. F.2 añade un modo independiente para [datos remotos](DATA-TABLE-REMOTE.md). G.2 localiza los textos internos ([internacionalización](I18N.md)). No se ha certificado CraftScript, Safari/VoiceOver ni todas las combinaciones regionales. El catálogo utiliza datos ficticios locales.

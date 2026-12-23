@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Link} from "react-aria-components";
 import {cva} from "class-variance-authority";
 import {CraftIcon} from "@craftui/icons";
@@ -27,7 +28,9 @@ const style=cva("craft-link",{variants:{variant:{default:"craft-link-default",qu
 /** Preserve native anchor navigation (including modifier keys and context menus).
  * Explicitly prevent opener access for every new-tab link. */
 export function CraftLink({children,href,target,rel,download,disabled,current,variant,startIcon,id,className,
-  "aria-label":ariaLabel,newTabLabel="abre en una pestaña nueva"}:CraftLinkProps) {
+  "aria-label":ariaLabel,newTabLabel:customNewTabLabel}:CraftLinkProps) {
+  const {t}=useCraftI18n();
+  const newTabLabel=customNewTabLabel??t("newTab");
   const newTab=target==="_blank";
   const safeRel=newTab?[...new Set([...(rel??"").split(/\s+/).filter(token=>token&&token.toLowerCase()!=="opener"),"noopener","noreferrer"])].join(" "):rel;
   return <Link id={id} href={href} target={target} rel={safeRel} download={download} isDisabled={disabled}

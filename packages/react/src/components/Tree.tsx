@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useMemo,useState} from "react";
 import type {ReactNode} from "react";
 import {Button,Tree,TreeItem,TreeItemContent} from "react-aria-components";
@@ -35,7 +36,8 @@ function indexTree<T extends RecursiveNode<T>>(items:readonly T[]){
   return {roots:visit(items),allowed,disabled,branches};
 }
 export function CraftTree<T extends RecursiveNode<T>>(props:CraftTreeProps<T>){
-  const {items,label,id,className,emptyLabel="No hay elementos."}=props;
+  const {t}=useCraftI18n();
+  const {items,label,id,className,emptyLabel=t("noItems")}=props;
   const {roots,allowed,disabled,branches}=useMemo(()=>indexTree(items),[items]);
   const [ownExpanded,setOwnExpanded]=useState<readonly string[]>(props.defaultExpandedIds??[]);
   const expanded=validIds(props.expandedIds??ownExpanded,branches);
@@ -59,7 +61,7 @@ export function CraftTree<T extends RecursiveNode<T>>(props:CraftTreeProps<T>){
       onAction={props.onActivate&&!blocked?()=>props.onActivate?.(item):undefined}>
       <TreeItemContent>
         {({isExpanded,level,hasChildItems})=><div className="craft-tree-content" style={{paddingInlineStart:`min(calc(var(--craft-space-4) * ${Math.min(level-1,12)}), 28%)`}}>
-          {hasChildItems?<Button slot="chevron" aria-label={(isExpanded?"Contraer ":"Expandir ")+item.label}
+          {hasChildItems?<Button slot="chevron" aria-label={t(isExpanded?"collapseItem":"expandItem",{label:item.label})}
             className="craft-button craft-button-tertiary craft-action-icon craft-action-icon-small craft-tree-chevron" isDisabled={blocked}>
             <CraftIcon name={isExpanded?"chevron-down":"chevron-right"} size={16}/>
           </Button>:<span className="craft-tree-spacer" aria-hidden="true"/>}

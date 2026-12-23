@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {Button,Calendar,CalendarCell,CalendarGrid,DateInput,DateSegment,Dialog,Heading,Popover,RangeCalendar} from "react-aria-components";
 import {parseDate} from "@internationalized/date";
 import {CraftIcon} from "@craftui/icons";
@@ -24,22 +25,26 @@ export function DateSegments({slot,control=false}:{slot?:"start"|"end";control?:
     {segment=><DateSegment segment={segment} className="craft-segment"/>}
   </DateInput>;
 }
-export function CalendarTrigger({label="Abrir calendario"}:{label?:string}) {
+export function CalendarTrigger({label:customLabel}:{label?:string}) {
+  const {t}=useCraftI18n();
+  const label=customLabel??t("calendarOpen");
   return <Button className="craft-icon-button" aria-label={label}><CraftIcon name="calendar" size={18}/></Button>;
 }
 function CalendarContent() {
+  const {t}=useCraftI18n();
   return <>
     <header className="craft-calendar-header">
-      <Button slot="previous" className="craft-icon-button" aria-label="Mes anterior"><CraftIcon name="chevron-left" size={18}/></Button>
+      <Button slot="previous" className="craft-icon-button" aria-label={t("previousMonth")}><CraftIcon name="chevron-left" size={18}/></Button>
       <Heading className="craft-calendar-title"/>
-      <Button slot="next" className="craft-icon-button" aria-label="Mes siguiente"><CraftIcon name="chevron-right" size={18}/></Button>
+      <Button slot="next" className="craft-icon-button" aria-label={t("nextMonth")}><CraftIcon name="chevron-right" size={18}/></Button>
     </header>
     <CalendarGrid className="craft-calendar-grid">{date=><CalendarCell date={date} className="craft-calendar-cell"/>}</CalendarGrid>
   </>;
 }
 /** One calendar month at a time: fits narrow layouts and retains React Aria keyboard navigation. */
 export function CalendarPopup({range=false}:{range?:boolean}) {
-  return <Popover className="craft-popover craft-calendar-popover">
+  const {locale}=useCraftI18n();
+  return <Popover lang={locale} className="craft-popover craft-calendar-popover">
     <Dialog className="craft-calendar-dialog">
       {range?<RangeCalendar><CalendarContent/></RangeCalendar>:<Calendar><CalendarContent/></Calendar>}
     </Dialog>

@@ -1,0 +1,36 @@
+import {test,expect} from "@playwright/test";
+import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);
+test("muestra regional: cambio en vivo, valores estables, diálogos accesibles",async({page})=>{
+  await page.goto("/");
+  const section=page.locator("#internacionalizacion");
+  await section.getByText("Probar idiomas y formatos").click();
+  const locale=section.getByLabel("Idioma de la muestra");
+  await expect(section.getByLabel("Importe de prueba")).toHaveValue(/1[.\s]?234,56/);
+  const business=section.locator("code");
+  const original=await business.textContent();
+  await locale.selectOption("en-US");
+  await expect(section.getByLabel("Sample amount")).toHaveValue(/1,234\.56/);
+  await expect(section.getByRole("textbox",{name:"Sample quantity",exact:true})).toHaveValue("1,234.5");
+  await expect(business).toHaveText(original!);
+  await section.getByRole("button",{name:"Next",exact:true}).click();
+  await expect(section.getByText("Page 2 of 124")).toBeVisible();
+  await section.getByRole("button",{name:"Open demonstration"}).click();
+  const dialog=page.getByRole("dialog",{name:"Sample dialog"});
+  await expect(dialog).toHaveAttribute("lang","en-US");
+  await expect(dialog.getByRole("button",{name:"Cancel"})).toBeVisible();
+  await expect(dialog.getByRole("button",{name:"Confirm"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await locale.selectOption("ca-ES");
+  await expect(section.getByRole("button",{name:"Mostra la contrasenya"})).toBeVisible();
+  await expect(section.getByText("Pàgina 2 de 124")).toBeVisible();
+  await expect(business).toHaveText(original!);
+  await page.setViewportSize({width:320,height:640});
+  await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+  const violations=await page.evaluate(async()=>{
+    const axe=(window as unknown as {axe:{run:(context:unknown,options:unknown)=>Promise<{violations:unknown[]}>}}).axe;
+    return (await axe.run("#internacionalizacion",{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}})).violations;
+  });
+  expect(violations).toEqual([]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useRef,useState} from "react";
 import {CraftIcon} from "@craftui/icons";
 import {CraftIconButton} from "./IconButton.js";
@@ -59,7 +60,10 @@ function ToastItem({item,dismissLabel,onDismiss}:{item:CraftToastItem;dismissLab
 
 /** A controlled, non-modal notification region. Keep mounted so live announcements can be updated.
  * The application owns the queue; no global singleton, experimental engine APIs or business actions. */
-export function CraftToast({items,onDismiss,label="Notificaciones",dismissLabel="Cerrar notificación",position="bottom-end",id,className}:CraftToastProps) {
+export function CraftToast({items,onDismiss,label:customLabel,dismissLabel:customDismissLabel,position="bottom-end",id,className}:CraftToastProps) {
+  const {t}=useCraftI18n();
+  const label=customLabel??t("notifications");
+  const dismissLabel=customDismissLabel??t("closeToast");
   const region=useRef<HTMLDivElement>(null);
   const previous=useRef(new Set<string>());
   const outside=useRef<HTMLElement|null>(null);

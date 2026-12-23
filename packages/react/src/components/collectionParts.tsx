@@ -1,3 +1,4 @@
+import {useCraftI18n} from "../i18n.js";
 import {useEffect,useState} from "react";
 import type {ReactNode} from "react";
 import {Checkbox,Text} from "react-aria-components";
@@ -56,8 +57,9 @@ export function useCollectionSelection<T extends CraftCollectionItem>(props:Craf
   return {mode,selected,visibleSelected:selected.filter(id=>visible.has(id)),change};
 }
 export function CollectionContent<T extends CraftCollectionItem>({item,props,disabled}:{item:T;props:CraftCollectionProps<T>;disabled:boolean}){
+  const {t}=useCraftI18n();
   return <>
-    {props.selectionMode==="multiple"&&<Checkbox slot="selection" aria-label={"Seleccionar "+item.label} className="craft-choice craft-checkbox craft-collection-check" isDisabled={disabled}>
+    {props.selectionMode==="multiple"&&<Checkbox slot="selection" aria-label={t("selectItem",{label:item.label})} className="craft-choice craft-checkbox craft-collection-check" isDisabled={disabled}>
       {({isSelected})=><span className="craft-choice-mark" aria-hidden="true">{isSelected&&<CraftIcon name="check" size={16}/>}</span>}
     </Checkbox>}
     {item.icon&&<CraftIcon name={item.icon} size={20} className="craft-collection-icon"/>}
@@ -65,7 +67,7 @@ export function CollectionContent<T extends CraftCollectionItem>({item,props,dis
       {props.renderItem?props.renderItem(item):<span className="craft-collection-label">{item.label}</span>}
       {item.description&&<Text slot="description" className="craft-collection-description">{item.description}</Text>}
     </div>
-    {props.itemActions&&props.onItemAction&&<CraftDropdownMenu label={"Acciones de "+item.label} iconOnly startIcon="menu" variant="tertiary" size="small"
+    {props.itemActions&&props.onItemAction&&<CraftDropdownMenu label={t("itemActions",{label:item.label})} iconOnly startIcon="menu" variant="tertiary" size="small"
       disabled={disabled} items={props.itemActions(item)} onAction={id=>{if(!disabled)props.onItemAction?.(id,item);}}/>}
   </>;
 }
