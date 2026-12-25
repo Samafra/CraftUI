@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a H están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a H y I.1 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -189,3 +189,8 @@ Alta POST y modificación PUT mediante el servicio HTTP de demostración, almace
 ## H.4
 
 CRUD completo React/TypeScript mediante HTTP: baja DELETE 204 desde tabla y detalle con CraftConfirmDialog, selección controlada reconciliada, conservación de consulta (filtros, orden y página válida), bloqueo compartido de mutaciones, tratamiento de 404 concurrente y respuesta incierta. El usuario confirmó H.3 en macOS Monterey; H.4 queda pendiente de su validación local. No se reutilizan ids durante la sesión. Sin nuevas dependencias, publicación npm ni persistencia real. Ver [guía del workspace](../apps/crud/README.md) y [validación](VALIDATION-H4.md). La fase H queda implementada; próxima: I.1, prueba de compatibilidad CraftScript con los paquetes reales. Ver [plan](CRUD-PLAN.md#paso-posterior-i--craftscript).
+
+
+## I.1
+
+Prueba de interoperabilidad sobre CraftScript 1.2.0, commit 04dc12369789363144ef99078efdd674be78b2ac (I.5.I del compilador). Dos módulos CSC reales ejecutan React.createElement, hooks, callbacks, tabla y lectura HTTP asíncrona con Vite y exports públicos de CraftUI. El perfil compatible admite la sintaxis de tipos probada y elimina anotaciones; JSX/TSX siguen sin soportarse y los contratos npm se delegan. Una prop incorrecta externa no es detectada por el checker CSC, por lo que se incorpora comprobación independiente tsc --noEmit contra declaraciones reales, sin generar JS TypeScript. H.4 fue validada en macOS por el usuario; I.1 requiere su validación local. Ver [prueba](../examples/craftscript-probe/README.md) y [matriz](VALIDATION-I1.md). Siguiente I.2.A: dominio y adaptador de servicio CSC, conservando el contrato HTTP.

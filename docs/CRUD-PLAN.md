@@ -102,4 +102,15 @@ Después, sustituir progresivamente el consumidor TypeScript por el equivalente 
 - I.2 — Consumidor CRUD CraftScript: adaptar progresivamente las páginas y servicios de H, conservando el contrato HTTP, navegación y controles.
 - I.3 — Validación integral y ejemplo didáctico: compilación, ejecución, pruebas de CRUD y documentación de la sintaxis realmente soportada. Subdividir según los resultados de I.1.
 
-No se ha iniciado I en H.4.
+## Resultado I.1 y desglose de I.2
+
+I.1 confirma una ruta viable con el compilador fijado: React.createElement sin JSX y comprobación de contratos externos con tsc --noEmit (no emisión), más Vite para los paquetes y CSS. No se presupone que el checker CSC valida declaraciones de otros paquetes. Ver [matriz técnica](VALIDATION-I1.md).
+
+Propuesta de I.2, revisable si evoluciona el compilador:
+
+- I.2.A: modelos de dominio y adaptador HTTP en CSC (lectura, alta, edición, baja, decodificación, errores).
+- I.2.B: navegación, Inicio, listado remoto y detalle CSC.
+- I.2.C: formulario, alta, edición y baja confirmada CSC.
+- I.2.D: integración y regresión de paridad con H.4, sin reemplazar el consumidor TypeScript validado hasta verificar el nuevo.
+
+I.3 consolida las pruebas y documentación didáctica. No se modificará el compilador CraftScript desde este repositorio ni se utilizará un fallback silencioso a TypeScript para emitir los módulos CSC.

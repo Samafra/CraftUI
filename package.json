@@ -15,7 +15,11 @@
     "test:e2e": "npm run build:packages && playwright test",
     "test:e2e:built": "playwright test",
     "validate": "npm run build && npm run typecheck:built && vitest run && npm run test:consumer",
-    "dev:crud": "npm run dev -w @craftui/crud --"
+    "dev:crud": "npm run dev -w @craftui/crud --",
+    "test:craftscript": "npm run build:packages && node scripts/test-craftscript.mjs",
+    "dev:craftscript": "vite --config examples/craftscript-probe/vite.config.mjs",
+    "preview:craftscript": "vite preview --config examples/craftscript-probe/vite.config.mjs",
+    "test:craftscript:browser": "node scripts/test-craftscript-browser.mjs"
   },
   "type": "module",
   "devDependencies": {

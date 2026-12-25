@@ -2,7 +2,7 @@
 
 Biblioteca independiente de componentes React para aplicaciones empresariales y futuras aplicaciones escritas en CraftScript. Identidad visual y API propias; no depende de ABSIS ni de recursos propietarios.
 
-**Estado:** H.4 (CRUD React/TypeScript completo). Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
+**Estado:** I.1 (CRUD React/TypeScript completo y prueba de interoperabilidad CraftScript). Paquetes reutilizables, sistema de diseño, tres preferencias de tema (claro, oscuro y sistema) y catálogo interactivo. Los paquetes son privados, todavía no publicados en npm.
 
 ## Empezar
 
@@ -40,6 +40,14 @@ Abre la URL que muestra Vite (habitualmente <http://localhost:5173>). Finaliza e
 La validación de Vitest limita la concurrencia a dos workers y el tiempo máximo individual a 15 segundos para reducir fallos por saturación en equipos Intel antiguos. No se omiten pruebas ni se reintentan fallos automáticamente. Si el equipo continúa agotando el tiempo, prueba de forma aislada con `npx vitest run tests/dataTableAdvanced.test.tsx --maxWorkers=1` después de compilar.
 
 El catálogo muestra botones, grupos y menús de acción, campos de texto, texto multilínea, número, moneda, contraseña, búsqueda, checkbox, radio, switch, selector simple, combobox, selector múltiple, fecha, diálogo, tabla, fundamentos visuales y siete componentes de layout. El selector Tema permite elegir Claro, Oscuro o Sistema y guarda la preferencia en el navegador. Usa registros ficticios en memoria; no se comunica con un servicio ni persiste datos. `npm run dev` compila previamente la biblioteca. Si cambias un paquete, vuelve a compilarlo para actualizar el catálogo; las modificaciones del propio catálogo se recargan con Vite.
+
+## Prueba de interoperabilidad CraftScript (I.1)
+
+Se ha compilado y ejecutado un consumidor CSC mínimo con el compilador real
+CraftScript 1.2.0, perfil compatible, React sin JSX y paquetes CraftUI reales.
+La prueba carga datos HTTP del servidor de H.4. No certifica compatibilidad
+JSX ni comprobación nativa de declaraciones npm: se usa un control separado
+tsc --noEmit, sin emisión TypeScript de la interfaz. Ver [guía reproducible](examples/craftscript-probe/README.md).
 
 ## Aplicación CRUD (H.4)
 
@@ -94,6 +102,7 @@ export function App() {
 - [Validación de H.2: lectura HTTP](docs/VALIDATION-H2.md).
 - [Validación de H.3: alta y modificación](docs/VALIDATION-H3.md).
 - [Validación de H.4: baja e integración completa](docs/VALIDATION-H4.md).
+- [Validación de I.1: compatibilidad CraftScript](docs/VALIDATION-I1.md).
 
 
 ## Documentación
