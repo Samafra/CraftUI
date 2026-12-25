@@ -1,6 +1,6 @@
 import {isCustomerId,validateCustomer} from "../domain/customer";
 import type {Customer,CustomerInput,CustomerFieldErrors} from "../domain/customer";
-import type {CustomerPage,CustomerQuery,CustomerReader,CustomerWriter} from "./customerService";
+import type {CustomerPage,CustomerQuery,CustomerService} from "./customerService";
 
 function object(value:unknown):value is Record<string,unknown>{
   return typeof value==="object"&&value!==null&&!Array.isArray(value);
@@ -48,8 +48,8 @@ function safeFieldErrors(body:unknown):CustomerFieldErrors{
   }
   return errors;
 }
-export function createHttpCustomerReader(base="/api/customers",fail=false):CustomerReader&CustomerWriter{
-  async function requestJson(url:string,init:RequestInit,expected:number):Promise<unknown>{
+export function createHttpCustomerReader(base="/api/customers",fail=false):CustomerService{
+  async function request(url:string,init:RequestInit,expected:number):Promise<Response>{
     const response=await fetch(url,{...init,headers:{Accept:"application/json",...init.headers,...(fail?{"X-CraftUI-demo-failure":"1"}:{})}});
     if(!response.ok){
       let fields:CustomerFieldErrors={};
@@ -59,6 +59,10 @@ export function createHttpCustomerReader(base="/api/customers",fail=false):Custo
       throw new CustomerHttpError(response.status,response.status===404?"customer_not_found":"http_error",fields);
     }
     if(response.status!==expected)return invalidResponse();
+    return response;
+  }
+  async function requestJson(url:string,init:RequestInit,expected:number):Promise<unknown>{
+    const response=await request(url,init,expected);
     try{return await response.json();}catch(error){
       if(init.signal?.aborted)throw error;
       return invalidResponse();
@@ -80,7 +84,12 @@ export function createHttpCustomerReader(base="/api/customers",fail=false):Custo
       return customer;
     },
     create:input=>write("POST",input),
-    update:(id,input)=>write("PUT",input,id)
+    update:(id,input)=>write("PUT",input,id),
+    async remove(id){
+      if(!isCustomerId(id))throw new CustomerHttpError(400,"invalid_id");
+      // 204 contains no JSON. Other success statuses are not the DELETE contract.
+      await request(base+"/"+encodeURIComponent(id),{method:"DELETE"},204);
+    }
   };
 }
 export const customerReader=createHttpCustomerReader();

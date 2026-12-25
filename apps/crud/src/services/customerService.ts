@@ -35,4 +35,4 @@ export function isSortColumn(value:unknown):value is CustomerSortColumn{
   return value==="name"||value==="email"||value==="status"||value==="registrationDate"||value==="creditLimit";
 }
 export type CustomerReader=Pick<CustomerService,"list"|"get">;
-export type CustomerWriter=Pick<CustomerService,"create"|"update">;
+export type CustomerWriter=Pick<CustomerService,"create"|"update"|"remove">;

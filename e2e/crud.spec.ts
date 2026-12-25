@@ -220,3 +220,133 @@ test("alta y edición reales: validación, conflicto, error recuperable, bloqueo
   await page.goto("/#/clientes/"+result.id);
   await expect(page.getByRole("heading",{name:"Guardado al navegar H3"})).toBeVisible();
 });
+
+test("baja confirmada: cancelación, error, selección y corrección de página sin perder filtros",async({page,request})=>{
+  // Six isolated fictional records make the last filtered page exactly one row,
+  // regardless of the mutations performed by previous tests.
+  const ids:string[]=[];
+  for(let i=1;i<=6;i++){
+    const response=await request.post("http://127.0.0.1:4174/api/customers",{data:{
+      name:"Baja H4 "+i,email:"baja-h4-"+i+"@example.test",status:"inactive",registrationDate:"2026-12-01",creditLimit:null}});
+    expect(response.status()).toBe(201);ids.push((await response.json()).id);
+  }
+  await page.goto("/#/clientes");
+  let deletes=0;
+  page.on("request",r=>{if(r.method()==="DELETE")deletes++;});
+  const search=page.getByRole("searchbox",{name:"Buscar registros"});
+  await search.fill("Baja H4");
+  await page.getByRole("button",{name:"Todos Estado"}).click();
+  await page.getByRole("option",{name:"Inactivo",exact:true}).click();
+  await page.getByRole("columnheader",{name:"Nombre"}).click();
+  await expect(page.getByText("1–5 de 6 registros")).toBeVisible();
+  const row1=page.getByRole("row").filter({hasText:"Baja H4 1"});
+  const check1=row1.getByRole("checkbox");
+  await check1.focus();await page.keyboard.press("Space");await expect(check1).toBeChecked();
+  await page.getByRole("button",{name:"Siguiente",exact:true}).click();
+  await expect(page.getByText("6–6 de 6 registros")).toBeVisible();
+  const row6=page.getByRole("row").filter({hasText:"Baja H4 6"});
+  const check6=row6.getByRole("checkbox");
+  await check6.focus();await page.keyboard.press("Space");await expect(check6).toBeChecked();
+  await expect(page.getByText("2 seleccionados", {exact:true})).toBeVisible();
+  async function open(){
+    await page.getByRole("button",{name:"Acciones de "+ids[5],exact:true}).click();
+    await page.getByRole("menuitem",{name:"Eliminar",exact:true}).click();
+  }
+  const dialog=page.getByRole("alertdialog",{name:"Eliminar cliente"});
+  await open();await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button",{name:"Cancelar"})).toBeFocused();
+  await expect(dialog.getByText("Baja H4 6")).toBeVisible();
+  await dialog.getByRole("button",{name:"Cancelar"}).click();
+  await expect(dialog).toHaveCount(0);expect(deletes).toBe(0);
+  await open();
+  const simulate=dialog.getByRole("checkbox",{name:"Simular error HTTP al eliminar"});
+  await simulate.focus();await page.keyboard.press("Space");await expect(simulate).toBeChecked();
+  const confirm=dialog.getByRole("button",{name:"Eliminar",exact:true});
+  const failure=page.waitForResponse(r=>r.request().method()==="DELETE"&&r.status()===500,{timeout:6000});
+  await confirm.click();await failure;
+  await expect(dialog.getByText("Error HTTP simulado. No se ha eliminado el cliente.")).toBeVisible();
+  expect(deletes).toBe(1);await expect(simulate).not.toBeChecked();
+  // Delay the real response to verify pending cannot be dismissed or repeated.
+  let release:()=>void=()=>{};
+  const held=new Promise<void>(resolve=>{release=resolve;});
+  await page.route("**/api/customers/"+ids[5],async route=>{
+    if(route.request().method()!=="DELETE"){await route.continue();return;}
+    const response=await route.fetch();await held;await route.fulfill({response});
+  });
+  const corrected=page.waitForRequest(r=>r.method()==="GET"&&r.url().includes("/api/customers?")&&
+    new URL(r.url()).searchParams.get("page")==="1"&&new URL(r.url()).searchParams.get("search")==="Baja H4",{timeout:6000});
+  try{
+    await confirm.click();
+    await expect(dialog.getByRole("button",{name:"Cancelar"})).toBeDisabled();
+    await page.keyboard.press("Escape");await expect(dialog).toBeVisible();
+    expect(deletes).toBe(2);
+  }finally{release();}
+  await corrected;
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText("Cliente eliminado correctamente.")).toBeVisible();
+  await expect(page.getByText("1–5 de 5 registros")).toBeVisible();
+  await expect(search).toHaveValue("Baja H4");
+  await expect(page.getByRole("button",{name:"Inactivo Estado"})).toBeVisible();
+  await expect(page.getByRole("columnheader",{name:"Nombre"})).toHaveAttribute("aria-sort","ascending");
+  await expect(page.getByText("1 seleccionado",{exact:true})).toBeVisible();
+  await expect(check1).toBeChecked();
+  expect((await request.get("http://127.0.0.1:4174/api/customers/"+ids[5])).status()).toBe(404);
+  // Delete from detail; failed refresh must not cause another DELETE.
+  await page.getByRole("button",{name:"Acciones de "+ids[0],exact:true}).click();
+  await page.getByRole("menuitem",{name:"Ver detalle"}).click();
+  await expect(page.getByRole("heading",{name:"Baja H4 1"})).toBeVisible();
+  await page.getByRole("button",{name:"Eliminar",exact:true}).click();
+  await expect(dialog).toBeVisible();
+  let failRefresh=true;
+  await page.route(/\/api\/customers\?/,async route=>{
+    if(failRefresh){failRefresh=false;await route.fulfill({status:500,json:{code:"demo_failure"}});}
+    else await route.continue();
+  });
+  await dialog.getByRole("button",{name:"Eliminar",exact:true}).click();
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Clientes");
+  await expect(page.getByText("Cliente eliminado correctamente.")).toBeVisible();
+  await expect(page.getByText("No se han podido cargar los datos.")).toBeVisible();
+  await page.getByRole("button",{name:"Reintentar"}).click();
+  await expect(page.getByRole("grid").getByText("Ana García")).toBeVisible();
+  expect(deletes).toBe(3);
+  await page.goto("/#/clientes/"+ids[0]);
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Cliente no encontrado");
+});
+
+test("baja concurrente o respuesta perdida: información honesta y diálogo accesible en móvil",async({page,request})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.goto("/#/clientes/c003");
+  await page.getByRole("combobox",{name:"Tema",exact:true}).selectOption("dark");
+  await expect(page.getByRole("heading",{name:"Laura Martín"})).toBeVisible();
+  await page.getByRole("button",{name:"Eliminar",exact:true}).click();
+  const dialog=page.getByRole("alertdialog",{name:"Eliminar cliente"});
+  await expect(dialog.getByRole("button",{name:"Cancelar"})).toBeFocused();
+  await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+  const report=await page.evaluate(async()=>{
+    const axe=(window as unknown as {axe:{run:(options:unknown)=>Promise<{violations:unknown[]}>}}).axe;
+    return (await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}})).violations;
+  });
+  expect(report).toEqual([]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  // Another client removes the record after the dialog opens.
+  expect((await request.delete("http://127.0.0.1:4174/api/customers/c003")).status()).toBe(204);
+  await dialog.getByRole("button",{name:"Eliminar",exact:true}).click();
+  await expect(page.getByText("El cliente ya no existe. Se ha actualizado la consulta.")).toBeVisible();
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Clientes");
+  await page.goto("/#/clientes/c004");
+  await expect(page.getByRole("heading",{name:"David Ruiz"})).toBeVisible();
+  let deletes=0;
+  await page.route("**/api/customers/c004",async route=>{
+    if(route.request().method()!=="DELETE"){await route.continue();return;}
+    deletes++;
+    const response=await route.fetch();
+    expect(response.status()).toBe(204);
+    await route.abort("failed"); // The server performed it, but the client did not receive confirmation.
+  });
+  await page.getByRole("button",{name:"Eliminar",exact:true}).click();
+  await dialog.getByRole("button",{name:"Eliminar",exact:true}).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText("No se ha podido confirmar la eliminación.")).toBeVisible();
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Cliente no encontrado");
+  expect(deletes).toBe(1);
+});

@@ -1,11 +1,12 @@
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from "react";
-import {CraftAlert,CraftBreadcrumb,CraftContainer,CraftIcon,CraftNavigationBar,CraftProvider,CraftSidebar} from "@craftui/react";
+import {CraftAlert,CraftCheckbox,CraftConfirmDialog,CraftStack,CraftBreadcrumb,CraftContainer,CraftIcon,CraftNavigationBar,CraftProvider,CraftSidebar} from "@craftui/react";
 import type {CraftBreadcrumbItem,CraftNavigationLinkItem} from "@craftui/react";
 import {applyCraftTheme,isCraftThemeMode} from "@craftui/theme";
 import {appCopy} from "./copy";
 import {isAppLocale,readLocale,readTheme,savePreference} from "./preferences";
 import {parseRoute,paths} from "./routes";
 import {useRequest} from "../features/useRequest";
+import type {Customer} from "../domain/customer";
 import {loadCustomer} from "../features/customerRead";
 import {createHttpCustomerReader,customerReader,CustomerHttpError} from "../services/httpCustomerReader";
 import {CustomersPage,DetailPage,HomePage,MissingPage,ReadFeedback} from "../pages/CustomerPages";
@@ -18,6 +19,8 @@ function subscribe(callback:()=>void){
   return ()=>window.removeEventListener("hashchange",callback);
 }
 const getHash=()=>window.location.hash;
+type DeleteTarget={customer:Customer;hash:string};
+type Notice="created"|"updated"|"saveError"|"deleted"|"alreadyDeleted"|"deleteError";
 export function App(){
   const hash=useSyncExternalStore(subscribe,getHash,()=>"");
   const route=parseRoute(hash);
@@ -27,14 +30,25 @@ export function App(){
   const id="id" in route?route.id:null;
   const [attempt,setAttempt]=useState(0);
   const [revision,setRevision]=useState(0);
-  const [pending,setPending]=useState(false);
-  const [notice,setNotice]=useState<"created"|"updated"|"saveError"|null>(null);
+  const [pending,setPending]=useState<"save"|"delete"|null>(null);
+  const [notice,setNotice]=useState<Notice|null>(null);
+  const [selectedIds,setSelectedIds]=useState<readonly string[]>([]);
+  const [target,setTarget]=useState<DeleteTarget|null>(null);
+  const targetRef=useRef<DeleteTarget|null>(null);
+  const [simulateDelete,setSimulateDelete]=useState(false);
+  const [deleteDemoError,setDeleteDemoError]=useState(false);
+  function closeDelete(){targetRef.current=null;setTarget(null);}
+  function openDelete(customer:Customer){
+    if(locked.current)return;
+    const next={customer,hash:getHash()};
+    targetRef.current=next;setTarget(next);setSimulateDelete(false);setDeleteDemoError(false);
+  }
   const locked=useRef(false);
   // Writes are not aborted on route change. Keep one lock across all forms,
   // refresh the active read and only navigate if the originating form is still current.
   const save:SaveCustomer=async(input,id,simulate,isCurrent)=>{
     if(locked.current)throw new Error("write_pending");
-    locked.current=true;setPending(true);setNotice(null);
+    locked.current=true;setPending("save");setNotice(null);
     try{
       const writer=simulate?createHttpCustomerReader("/api/customers",true):customerReader;
       if(id===undefined)await writer.create(input);else await writer.update(id,input);
@@ -45,8 +59,39 @@ export function App(){
     }catch(error){
       if(!isCurrent())setNotice("saveError");
       throw error;
-    }finally{locked.current=false;setPending(false);}
+    }finally{locked.current=false;setPending(null);}
   };
+  async function remove(){
+    if(!target||targetRef.current!==target||target.hash!==getHash()||locked.current)return;
+    const requested=target;
+    locked.current=true;setPending("delete");setNotice(null);setDeleteDemoError(false);
+    const simulate=simulateDelete;setSimulateDelete(false);
+    const isCurrent=()=>targetRef.current===requested&&requested.hash===getHash();
+    function reconcile(message:Notice,absent:boolean){
+      const current=isCurrent();
+      if(current)closeDelete();
+      setSelectedIds(ids=>ids.filter(id=>id!==requested.customer.id));
+      setRevision(value=>value+1);setNotice(message);
+      if(absent&&current&&parseRoute(requested.hash).kind==="detail")window.location.hash=paths.customers;
+    }
+    try{
+      await (simulate?createHttpCustomerReader("/api/customers",true):customerReader).remove(requested.customer.id);
+      reconcile("deleted",true);
+    }catch(error){
+      if(error instanceof CustomerHttpError&&error.status===404){
+        // A concurrent client may already have removed it. Reconcile without
+        // claiming that this request was the one that deleted the record.
+        reconcile("alreadyDeleted",true);
+      }else if(simulate&&error instanceof CustomerHttpError&&error.status===500&&isCurrent()){
+        // The local demo failure is known to happen before any mutation.
+        setDeleteDemoError(true);
+      }else{
+        // A lost response is ambiguous. Close, refresh, and require a fresh
+        // selection/confirmation rather than offer a blind repeat.
+        reconcile("deleteError",false);
+      }
+    }finally{locked.current=false;setPending(null);}
+  }
   const request=useMemo(()=>id===null?null:{id,hash,attempt,revision},[id,hash,attempt,revision]);
   const result=useRequest(request,loadCustomer);
   const customer=result.status==="ready"?result.data:undefined;
@@ -66,8 +111,19 @@ export function App(){
   useEffect(()=>{
     // Leave the first keyboard stop available for skip navigation on initial load.
     // On subsequent native hash/history navigation, focus the new page heading.
-    if(lastHash.current!==hash){lastHash.current=hash;heading.current?.focus();}
+    if(lastHash.current!==hash){
+      lastHash.current=hash;
+      closeDelete();setSelectedIds([]);
+      heading.current?.focus();
+    }
   },[hash]);
+  // The deleted row/trigger may no longer be present for focus restoration.
+  useEffect(()=>{
+    if(notice!=="deleted"&&notice!=="alreadyDeleted"&&notice!=="deleteError")return;
+    if(route.kind!=="customers")return;
+    const frame=requestAnimationFrame(()=>heading.current?.focus());
+    return ()=>cancelAnimationFrame(frame);
+  },[revision,notice]);
   const links:readonly CraftNavigationLinkItem[]=[
     {id:"home",label:copy.home,href:paths.home,icon:"home"},
     {id:"customers",label:copy.customers,href:paths.customers,icon:"layers"},
@@ -99,20 +155,31 @@ export function App(){
       <CraftContainer as="main" id="crud-main" size="xl" padding={0} className="crud-main">
         <CraftBreadcrumb items={crumbs} label={copy.breadcrumb}/>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
-        {notice&&<CraftAlert title={copy[notice]} tone={notice==="saveError"?"error":"success"}
-          announce={notice==="saveError"?"assertive":"polite"} onDismiss={()=>setNotice(null)}>
-          {notice==="saveError"?copy.checkBeforeRetry:undefined}
+        {notice&&<CraftAlert title={copy[notice]} tone={notice==="saveError"||notice==="deleteError"?"error":notice==="alreadyDeleted"?"info":"success"}
+          announce={notice==="saveError"||notice==="deleteError"?"assertive":"polite"} onDismiss={()=>setNotice(null)}>
+          {notice==="saveError"?copy.checkBeforeRetry:notice==="deleteError"?copy.deleteCheck:undefined}
         </CraftAlert>}
-        {pending&&<CraftAlert title={copy.savePending} announce="polite"/>}
+        {pending&&<CraftAlert title={pending==="delete"?copy.deletePending:copy.savePending} announce="polite"/>}
         <div key={hash}>
           {route.kind==="home"?<HomePage key={revision} copy={copy}/>:
-            route.kind==="customers"?<CustomersPage key={revision} copy={copy}/>:
-            route.kind==="new"?<CustomerForm copy={copy} pending={pending} save={save}/>:
-            route.kind==="detail"&&customer?<DetailPage customer={customer} copy={copy}/>:
-            route.kind==="edit"&&customer?<CustomerForm customer={customer} copy={copy} pending={pending} save={save}/>:
+            route.kind==="customers"?<CustomersPage copy={copy} revision={revision} pending={pending!==null} selectedIds={selectedIds}
+              onSelectionChange={setSelectedIds} onRemove={openDelete}/>:
+            route.kind==="new"?<CustomerForm copy={copy} pending={pending!==null} save={save}/>:
+            route.kind==="detail"&&customer?<DetailPage customer={customer} copy={copy} pending={pending!==null} onRemove={openDelete}/>:
+            route.kind==="edit"&&customer?<CustomerForm customer={customer} copy={copy} pending={pending!==null} save={save}/>:
             missing||route.kind==="notFound"?<MissingPage copy={copy} customer={missing}/>:
             <ReadFeedback copy={copy} failed={result.status==="error"} retry={()=>setAttempt(a=>a+1)}/>}
         </div>
+        {target&&target.hash===hash&&<CraftConfirmDialog open onOpenChange={open=>{if(!open&&!locked.current)closeDelete();}}
+          title={copy.deleteTitle} description={copy.deleteDescription} confirmLabel={copy.remove} cancelLabel={copy.cancel}
+          confirmVariant="danger" closeOnConfirm={false} confirmLoading={pending==="delete"} loadingLabel={copy.deleting}
+          onConfirm={()=>void remove()}>
+          <CraftStack gap={3}>
+            <p><strong>{target.customer.name}</strong> · {target.customer.email}</p>
+            {deleteDemoError&&<CraftAlert title={copy.deleteDemoError} tone="error" announce="assertive"/>}
+            <CraftCheckbox label={copy.simulateDelete} value={simulateDelete} disabled={pending!==null} onChange={setSimulateDelete}/>
+          </CraftStack>
+        </CraftConfirmDialog>}
       </CraftContainer>
     </div>
   </CraftProvider>;

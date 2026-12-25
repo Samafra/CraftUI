@@ -1,4 +1,4 @@
-import {useEffect,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
 import {
   CraftAlert,CraftButton,CraftSpinner,CraftBadge,CraftContainer,CraftDataTable,
   CraftGrid,CraftGridItem,CraftLink,CraftPanel,CraftStack,useCraftI18n
@@ -47,9 +47,15 @@ export function HomePage({copy}:{copy:AppCopy}){
     <CraftAlert title={copy.preview}>{copy.previewText}</CraftAlert>
   </CraftStack>;
 }
-export function CustomersPage({copy}:{copy:AppCopy}){
+export function CustomersPage({copy,revision,pending,selectedIds,onSelectionChange,onRemove}:{
+  copy:AppCopy;revision:number;pending:boolean;selectedIds:readonly string[];
+  onSelectionChange:(ids:readonly string[])=>void;onRemove:(customer:Customer)=>void;
+}){
   const [request,setRequest]=useState<ListRequest>({query:{...initialCustomerQuery,pageSize:5},fail:false});
-  const result=useRequest(request,loadCustomers);
+  // Refresh the same atomic query, not the component: retain search/filter/sort
+  // and let the existing last-page correction handle a reduced total.
+  const effective=useMemo(()=>({...request,revision}),[request,revision]);
+  const result=useRequest(effective,loadCustomers);
   const last=result.status==="ready"?Math.max(1,Math.ceil(result.data.totalItems/request.query.pageSize)):request.query.page;
   const needsCorrection=result.status==="ready"&&request.query.page>last;
   useEffect(()=>{
@@ -71,22 +77,28 @@ export function CustomersPage({copy}:{copy:AppCopy}){
       <CraftLink className="crud-primary-link" href={paths.new} startIcon="add">{copy.new}</CraftLink>
     </CraftStack>}>
       <CraftDataTable label={copy.customers} rows={result.status==="ready"&&ready?result.data.rows:[]} columns={columns} searchable
+        selectionMode="multiple" selectedIds={selectedIds} onSelectedIdsChange={onSelectionChange}
         pageSizeOptions={[5,10,20]} paginationVariant="numbered"
         remote={{query:toTableQuery(request.query),totalItems:result.status==="ready"&&ready?result.data.totalItems:0,state,
           filters:[{id:"status",label:copy.status,options:[{id:"active",label:copy.activeOne},{id:"inactive",label:copy.inactiveOne}]}],
           onQueryChange:query=>setRequest({query:fromTableQuery(query),fail:false})}}
-        rowActions={()=>[{id:"detail",label:copy.viewDetail,icon:"info"},{id:"edit",label:copy.editAction,icon:"edit"}]}
+        rowActions={()=>[{id:"detail",label:copy.viewDetail,icon:"info"},{id:"edit",label:copy.editAction,icon:"edit"},
+          {id:"delete",label:copy.remove,icon:"delete",danger:true,disabled:pending}]}
         onRowAction={(action,row)=>{
           if(action==="detail")window.location.hash=paths.detail(row.id);
           else if(action==="edit")window.location.hash=paths.edit(row.id);
+          else if(action==="delete")onRemove(row);
         }}/>
     </CraftPanel>
   </CraftStack>;
 }
-export function DetailPage({customer,copy}:{customer:Customer;copy:AppCopy}){
+export function DetailPage({customer,copy,pending,onRemove}:{customer:Customer;copy:AppCopy;pending:boolean;onRemove:(customer:Customer)=>void}){
   const {formatDate,formatCurrency}=useCraftI18n();
   return <CraftStack gap={4}>
-    <CraftPanel as="section" heading={customer.name} actions={<CraftLink className="crud-primary-link" href={paths.edit(customer.id)} startIcon="edit">{copy.editAction}</CraftLink>}>
+    <CraftPanel as="section" heading={customer.name} actions={<CraftStack direction="row" wrap>
+      <CraftLink className="crud-primary-link" href={paths.edit(customer.id)} startIcon="edit">{copy.editAction}</CraftLink>
+      <CraftButton variant="danger" startIcon="delete" disabled={pending} onPress={()=>onRemove(customer)}>{copy.remove}</CraftButton>
+    </CraftStack>}>
       <dl className="crud-detail">
         <div><dt>{copy.email}</dt><dd>{customer.email}</dd></div>
         <div><dt>{copy.status}</dt><dd><Status customer={customer} copy={copy}/></dd></div>

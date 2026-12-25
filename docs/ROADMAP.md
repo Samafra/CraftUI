@@ -1,6 +1,6 @@
 # Catálogo previsto y hoja de ruta CraftUI
 
-El alcance funcional se planifica por incrementos. Las fases A a G, H.1, H.2 y H.3 están implementadas; las fases posteriores son objetivos y podrán subdividirse.
+El alcance funcional se planifica por incrementos. Las fases A a H están implementadas; las fases posteriores son objetivos y podrán subdividirse.
 
 ## Catálogo
 
@@ -184,3 +184,8 @@ Servicio HTTP Node local con proxy Vite, doce clientes ficticios propiedad del s
 ## H.3
 
 Alta POST y modificación PUT mediante el servicio HTTP de demostración, almacenamiento en memoria por instancia, validación de JSON y dominio, correo único y rechazo de conflictos. Formulario CraftForm compartido, conservación del borrador ante error, bloqueo de múltiples envíos y confirmación separada del refresco de lectura. Sin nuevas dependencias. DELETE sigue devolviendo 405. Ver [guía del workspace](../apps/crud/README.md) y [validación](VALIDATION-H3.md). Próxima subfase: H.4, baja e integración completa.
+
+
+## H.4
+
+CRUD completo React/TypeScript mediante HTTP: baja DELETE 204 desde tabla y detalle con CraftConfirmDialog, selección controlada reconciliada, conservación de consulta (filtros, orden y página válida), bloqueo compartido de mutaciones, tratamiento de 404 concurrente y respuesta incierta. El usuario confirmó H.3 en macOS Monterey; H.4 queda pendiente de su validación local. No se reutilizan ids durante la sesión. Sin nuevas dependencias, publicación npm ni persistencia real. Ver [guía del workspace](../apps/crud/README.md) y [validación](VALIDATION-H4.md). La fase H queda implementada; próxima: I.1, prueba de compatibilidad CraftScript con los paquetes reales. Ver [plan](CRUD-PLAN.md#paso-posterior-i--craftscript).

@@ -1,6 +1,6 @@
 # Fase H — Aplicación CRUD empresarial de referencia
 
-Plan fijado en G.3. H.1, H.2 y H.3 están implementadas: consulta la [guía del workspace](../apps/crud/README.md). H.4 sigue siendo un objetivo previsto. El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operarán contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
+Plan fijado en G.3. H.1 a H.4 están implementadas: consulta la [guía del workspace](../apps/crud/README.md). El objetivo es tener un consumidor React real de CraftUI con navegación y un listado obtenido mediante una llamada HTTP asíncrona; las altas, modificaciones y bajas operan contra el mismo servicio. Servirá de base para el consumidor CraftScript de I.
 
 ## Alcance funcional
 
@@ -16,7 +16,7 @@ La aplicación de ejemplo gestionará clientes ficticios. El diseño visual, ico
 | Confirmar baja | Confirmación no destructiva por defecto | CraftConfirmDialog |
 | Navegación común | Inicio, clientes, ubicación actual, tema, idioma | CraftSidebar, CraftNavigationBar, CraftBreadcrumb, CraftProvider |
 
-La baja puede iniciarse en la tabla o detalle; no debe ejecutarse al seleccionar accidentalmente una fila. Los datos se mantienen durante la sesión del servicio de demostración en memoria; reiniciar el servicio restaura la colección ficticia. No se presupone persistencia en base de datos, autenticación, permisos productivos ni publicación.
+La baja se inicia en el menú de acciones de la tabla o en el detalle; seleccionar filas no borra registros. Los datos se mantienen durante la sesión del servicio de demostración en memoria; reiniciar el servicio restaura la colección ficticia. No se presupone persistencia en base de datos, autenticación, permisos productivos ni publicación.
 
 ## Arquitectura
 
@@ -63,7 +63,7 @@ Alta y edición comparten un tipo NewCustomer/CustomerInput sin id. El servidor 
 
 La consulta del listado representa CraftRemoteTableQuery: page, pageSize, search, filtro status y sortColumn/sortDirection cuando se solicita orden. El adaptador serializará con URLSearchParams. Los parámetros no reconocidos, inválidos o fuera de los límites definidos devolverán un error controlado. La colección se filtra primero, ordena con criterio estable y pagina por último. totalItems es la cantidad filtrada anterior al recorte. Una búsqueda sin resultados devuelve 200 con rows vacío y totalItems 0.
 
-Errores previstos: 400 para entrada inválida, 404 para id inexistente, 405 para métodos de escritura aún no habilitados, 409 para conflicto de negocio (si se incluye), 500 para fallo interno controlado. Forma de error JSON: code (estable para lógica), message (mensaje seguro), fieldErrors opcional por clave de formulario. La app no muestra stack traces ni considera cualquier respuesta HTTP resuelta como un éxito; comprueba el estado y valida el JSON. No se asume que TypeScript valida datos en runtime.
+Errores previstos: 400 para entrada inválida, 404 para id inexistente, 405 para métodos no admitidos, 409 para correo duplicado, 500 para fallo interno controlado. Forma de error JSON: code (estable para lógica), message (mensaje seguro), fieldErrors opcional por clave de formulario. La app no muestra stack traces ni considera cualquier respuesta HTTP resuelta como un éxito; comprueba el estado y valida el JSON. No se asume que TypeScript valida datos en runtime.
 
 La interfaz de servicio separará list(query, signal), get(id, signal), create(input), update(id, input) y remove(id). Las consultas admiten AbortSignal. El servicio HTTP es sustituible en pruebas por una implementación falsa. Los contratos no exponen clases de React Aria ni dependencias internas de CraftUI.
 
@@ -94,3 +94,12 @@ Se propondrán de dos a cuatro comprobaciones manuales agrupadas por fase; los e
 La entrega de H será React/TypeScript. Para evitar bloquearla por dependencias todavía no verificadas, I comenzará después de H con una prueba de integración sobre el compilador CraftScript y paquetes reales. Verificar los imports ESM, declaraciones .d.ts, arrays, genéricos, JSX/TSX, hooks de React, async/await, tipos de callbacks, eventos, módulos y empaquetado. No se debe asumir que el compilador ejecuta toda la sintaxis de TypeScript hasta probarlo. Si existe una diferencia, documentar la sintaxis real, validar una adaptación mínima y mantener el contrato de negocio e interacción.
 
 Después, sustituir progresivamente el consumidor TypeScript por el equivalente CraftScript, conservando el servicio HTTP de H y sus pruebas. La aceptación exige compilar y ejecutar una app que carga registros desde ese servicio, crea, modifica y borra, navega por sus páginas y consume controles CraftUI. Ningún código CraftScript ni compatibilidad de compilador se certifica en G.3.
+
+
+### Propuesta de ejecución de I
+
+- I.1 — Prueba de compatibilidad real: comprobar la versión del compilador CraftScript, las declaraciones de paquetes, imports, JSX/TSX, hooks, tipos y async/await con un consumidor mínimo reproducible. Registrar las incompatibilidades sin asumir equivalencia completa con TypeScript.
+- I.2 — Consumidor CRUD CraftScript: adaptar progresivamente las páginas y servicios de H, conservando el contrato HTTP, navegación y controles.
+- I.3 — Validación integral y ejemplo didáctico: compilación, ejecución, pruebas de CRUD y documentación de la sintaxis realmente soportada. Subdividir según los resultados de I.1.
+
+No se ha iniciado I en H.4.

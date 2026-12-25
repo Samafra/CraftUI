@@ -40,7 +40,7 @@ it("GET real pagina y filtra, obtiene detalle, 404, 400 y bloquea métodos no ad
   await expect(reader.get("no-existe",signal)).rejects.toMatchObject({status:404});
   expect((await fetch(base+"?page=0")).status).toBe(400);
   expect((await fetch(base,{method:"PATCH"})).status).toBe(405);
-  expect((await fetch(base+"/c001",{method:"DELETE"})).status).toBe(405);
+  expect((await fetch(base,{method:"DELETE"})).status).toBe(405);
   expect((await fetch(base+"/%ZZ")).status).toBe(400);
 });
 it("error real 500 aislado por petición, reintento y cancelación de lectura",async()=>{

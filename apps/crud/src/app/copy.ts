@@ -1,6 +1,6 @@
 import type {AppLocale} from "./preferences";
 const es={
-  app:"Gestión de clientes",demo:"Datos ficticios · H.3",home:"Inicio",customers:"Clientes",new:"Nuevo cliente",detail:"Detalle del cliente",edit:"Editar cliente",
+  app:"Gestión de clientes",demo:"Datos ficticios · H.4",home:"Inicio",customers:"Clientes",new:"Nuevo cliente",detail:"Detalle del cliente",edit:"Editar cliente",
   notFound:"Página no encontrada",missing:"Cliente no encontrado",back:"Volver al listado",view:"Ver clientes",skip:"Saltar al contenido principal",
   nav:"Navegación principal",theme:"Tema",locale:"Idioma",system:"Sistema",light:"Claro",dark:"Oscuro",
   homeIntro:"Consulta y organiza tus clientes en un espacio de trabajo.",total:"Clientes de muestra",active:"Activos",inactive:"Inactivos",
@@ -9,6 +9,11 @@ const es={
   save:"Guardar",cancel:"Cancelar",saving:"Guardando…",savePending:"Hay un guardado en curso. No se cancelará al navegar.",
   created:"Cliente creado correctamente.",updated:"Cliente modificado correctamente.",saveError:"No se ha podido confirmar el guardado.",
   checkBeforeRetry:"Comprueba el listado antes de volver a guardar: una escritura sin respuesta puede haberse aplicado.",
+  remove:"Eliminar",deleteTitle:"Eliminar cliente",deleteDescription:"Esta acción elimina el cliente del servicio de demostración y no se puede deshacer.",
+  deleting:"Eliminando…",deletePending:"Hay una eliminación en curso. No se cancelará al navegar.",
+  deleted:"Cliente eliminado correctamente.",alreadyDeleted:"El cliente ya no existe. Se ha actualizado la consulta.",
+  deleteError:"No se ha podido confirmar la eliminación.",deleteCheck:"Comprueba el listado actualizado antes de volver a eliminar.",
+  deleteDemoError:"Error HTTP simulado. No se ha eliminado el cliente.",simulateDelete:"Simular error HTTP al eliminar",
   fixFields:"Revisa los campos indicados.",simulateSave:"Simular error HTTP al guardar",
   invalid_name:"Introduce un nombre de hasta 120 caracteres.",invalid_email:"Introduce un correo válido de hasta 254 caracteres.",
   invalid_status:"Selecciona un estado válido.",invalid_date:"Introduce una fecha válida.",invalid_credit_limit:"Introduce un importe entre 0 y 1.000.000 EUR.",
@@ -20,7 +25,7 @@ const es={
 } as const;
 export type AppCopy=Readonly<Record<keyof typeof es,string>>;
 const ca:AppCopy={
-  app:"Gestió de clients",demo:"Dades fictícies · H.3",home:"Inici",customers:"Clients",new:"Nou client",detail:"Detall del client",edit:"Editar client",
+  app:"Gestió de clients",demo:"Dades fictícies · H.4",home:"Inici",customers:"Clients",new:"Nou client",detail:"Detall del client",edit:"Editar client",
   notFound:"Pàgina no trobada",missing:"Client no trobat",back:"Tornar al llistat",view:"Veure clients",skip:"Saltar al contingut principal",
   nav:"Navegació principal",theme:"Tema",locale:"Idioma",system:"Sistema",light:"Clar",dark:"Fosc",
   homeIntro:"Consulta i organitza els teus clients en un espai de treball.",total:"Clients de mostra",active:"Actius",inactive:"Inactius",
@@ -29,6 +34,11 @@ const ca:AppCopy={
   save:"Desar",cancel:"Cancel·lar",saving:"Desant…",savePending:"Hi ha un desament en curs. No es cancel·larà en navegar.",
   created:"Client creat correctament.",updated:"Client modificat correctament.",saveError:"No s'ha pogut confirmar el desament.",
   checkBeforeRetry:"Comprova el llistat abans de tornar a desar: una escriptura sense resposta pot haver-se aplicat.",
+  remove:"Eliminar",deleteTitle:"Eliminar client",deleteDescription:"Aquesta acció elimina el client del servei de demostració i no es pot desfer.",
+  deleting:"Eliminant…",deletePending:"Hi ha una eliminació en curs. No es cancel·larà en navegar.",
+  deleted:"Client eliminat correctament.",alreadyDeleted:"El client ja no existeix. S'ha actualitzat la consulta.",
+  deleteError:"No s'ha pogut confirmar l'eliminació.",deleteCheck:"Comprova el llistat actualitzat abans de tornar a eliminar.",
+  deleteDemoError:"Error HTTP simulat. No s'ha eliminat el client.",simulateDelete:"Simular error HTTP en eliminar",
   fixFields:"Revisa els camps indicats.",simulateSave:"Simular error HTTP en desar",
   invalid_name:"Introdueix un nom de fins a 120 caràcters.",invalid_email:"Introdueix un correu vàlid de fins a 254 caràcters.",
   invalid_status:"Selecciona un estat vàlid.",invalid_date:"Introdueix una data vàlida.",invalid_credit_limit:"Introdueix un import entre 0 i 1.000.000 EUR.",
@@ -39,7 +49,7 @@ const ca:AppCopy={
   unknownCustomer:"L'identificador no correspon a un registre de la mostra.",breadcrumb:"Ruta de navegació",notSet:"Sense indicar",
 };
 const en:AppCopy={
-  app:"Customer management",demo:"Fictional data · H.3",home:"Home",customers:"Customers",new:"New customer",detail:"Customer details",edit:"Edit customer",
+  app:"Customer management",demo:"Fictional data · H.4",home:"Home",customers:"Customers",new:"New customer",detail:"Customer details",edit:"Edit customer",
   notFound:"Page not found",missing:"Customer not found",back:"Back to list",view:"View customers",skip:"Skip to main content",
   nav:"Main navigation",theme:"Theme",locale:"Language",system:"System",light:"Light",dark:"Dark",
   homeIntro:"View and organise your customers in one workspace.",total:"Sample customers",active:"Active",inactive:"Inactive",
@@ -48,6 +58,11 @@ const en:AppCopy={
   save:"Save",cancel:"Cancel",saving:"Saving…",savePending:"A save is in progress. Navigation will not cancel it.",
   created:"Customer created successfully.",updated:"Customer updated successfully.",saveError:"The save could not be confirmed.",
   checkBeforeRetry:"Check the list before saving again: a write without a response may have been applied.",
+  remove:"Delete",deleteTitle:"Delete customer",deleteDescription:"This action removes the customer from the demonstration service and cannot be undone.",
+  deleting:"Deleting…",deletePending:"A deletion is in progress. Navigation will not cancel it.",
+  deleted:"Customer deleted successfully.",alreadyDeleted:"The customer no longer exists. The query has been refreshed.",
+  deleteError:"The deletion could not be confirmed.",deleteCheck:"Check the refreshed list before deleting again.",
+  deleteDemoError:"Simulated HTTP error. The customer was not deleted.",simulateDelete:"Simulate HTTP error on delete",
   fixFields:"Review the indicated fields.",simulateSave:"Simulate HTTP error on save",
   invalid_name:"Enter a name of up to 120 characters.",invalid_email:"Enter a valid email of up to 254 characters.",
   invalid_status:"Select a valid status.",invalid_date:"Enter a valid date.",invalid_credit_limit:"Enter an amount between 0 and 1,000,000 EUR.",

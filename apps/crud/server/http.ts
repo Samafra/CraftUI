@@ -39,6 +39,9 @@ async function readInput(request:IncomingMessage):Promise<CustomerInput|null>{
  * The check and mutation run synchronously together after body/latency awaits. */
 export function createCustomerServer(records:readonly Customer[]=demoCustomers,delayMs=250):Server{
   const rows=records.map(row=>({...row}));
+  // Reserve every issued id for this server session; a removed id must never
+  // point at an unrelated record if a stale detail link or DELETE is retried.
+  const issuedIds=new Set(rows.map(row=>row.id));
   let sequence=1;
   return createServer(async(request,response)=>{
     let url:URL;
@@ -49,8 +52,9 @@ export function createCustomerServer(records:readonly Customer[]=demoCustomers,d
     if(!list&&!detail){error(response,404,"not_found","Unknown endpoint");return;}
     const reading=request.method==="GET";
     const creating=list&&request.method==="POST",updating=Boolean(detail)&&request.method==="PUT";
-    if(!reading&&!creating&&!updating){
-      response.setHeader("Allow",list?"GET, POST":"GET, PUT");
+    const removing=Boolean(detail)&&request.method==="DELETE";
+    if(!reading&&!creating&&!updating&&!removing){
+      response.setHeader("Allow",list?"GET, POST":"GET, PUT, DELETE");
       error(response,405,"method_not_allowed","Unsupported method");return;
     }
     const query=list&&reading?parseCustomerQuery(url.searchParams):null;
@@ -61,7 +65,11 @@ export function createCustomerServer(records:readonly Customer[]=demoCustomers,d
     if((list&&reading&&!query)||((!reading||detail)&&url.searchParams.size>0)||(detail&&!isCustomerId(id))){
       error(response,400,"invalid_query","Invalid query or customer id");return;
     }
-    const input=reading?null:await readInput(request);
+    if(removing&&(request.headers["transfer-encoding"]||
+      (request.headers["content-length"]!==undefined&&request.headers["content-length"]!=="0"))){
+      request.resume();error(response,400,"invalid_input","DELETE does not accept a body");return;
+    }
+    const input=creating||updating?await readInput(request):null;
     if(response.destroyed)return;
     const timer=setTimeout(()=>{
       if(response.destroyed)return;
@@ -72,6 +80,11 @@ export function createCustomerServer(records:readonly Customer[]=demoCustomers,d
       const index=rows.findIndex(row=>row.id===id);
       if(!creating&&index<0){error(response,404,"customer_not_found","Customer not found");return;}
       if(reading){json(response,200,rows[index]);return;}
+      if(removing){
+        rows.splice(index,1);
+        response.writeHead(204,{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
+        response.end();return;
+      }
       if(!input){error(response,400,"invalid_input","Invalid JSON customer input");return;}
       const fieldErrors=validateCustomer(input);
       if(Object.keys(fieldErrors).length){
@@ -82,7 +95,8 @@ export function createCustomerServer(records:readonly Customer[]=demoCustomers,d
       }
       if(creating){
         let nextId:string;
-        do{nextId="c"+String(sequence++).padStart(3,"0");}while(rows.some(row=>row.id===nextId));
+        do{nextId="c"+String(sequence++).padStart(3,"0");}while(issuedIds.has(nextId));
+        issuedIds.add(nextId);
         const customer={...input,id:nextId};
         rows.push(customer);response.setHeader("Location","/api/customers/"+nextId);
         json(response,201,customer);
